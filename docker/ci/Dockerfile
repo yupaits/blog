@@ -1,6 +1,6 @@
 # CI 构建镜像：在 node:24-alpine 上预装 git 与 pnpm，
 # 避免每次流水线重复执行 apk add git / npm i -g corepack / corepack 下载 pnpm。
-# 由 CI 的「构建镜像」step 按本文件内容哈希构建；本地也可手动执行同一命令：
+# 由 runner 宿主机预置：流水线不再构建，Dockerfile 变更后手动执行：
 # docker build -f docker/ci/Dockerfile -t yupaits/blog-md-ci:node24 docker/ci
 # 升级 pnpm 时需同步修改下方 ARG 与 package.json 的 packageManager 字段。
 FROM node:24-alpine
