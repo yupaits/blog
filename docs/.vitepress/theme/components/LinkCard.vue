@@ -31,11 +31,13 @@
     </p>
     <span v-if="group.external" class="sr-only">（外部链接，将在新窗口打开）</span>
     <Teleport to="body">
-      <div v-if="tipVisible && fullIntro" ref="tipEl" class="linkcard-tooltip"
-           :class="{ 'is-follow': mode === 'pointer' }" role="tooltip" :style="tipStyle"
-           @mouseenter="cancelHide" @mouseleave="scheduleHide">
-        {{ fullIntro }}
-      </div>
+      <Transition name="tip-pop">
+        <div v-if="tipVisible && fullIntro" ref="tipEl" class="linkcard-tooltip"
+             :class="{ 'is-follow': mode === 'pointer' }" role="tooltip" :style="tipStyle"
+             @mouseenter="cancelHide" @mouseleave="scheduleHide">
+          {{ fullIntro }}
+        </div>
+      </Transition>
     </Teleport>
   </a>
 </template>
@@ -536,5 +538,30 @@ onBeforeUnmount(hideTip)
 .linkcard-tooltip.is-follow {
   pointer-events: none;
   overflow: hidden;
+}
+
+/* 进出动画只动 opacity 与 transform：跟随鼠标时定位仍由 left/top 实时更新，
+   两套属性互不覆盖，所以移动指针不会抖动，也不会在旧位置留下残影 */
+.tip-pop-enter-active,
+.tip-pop-leave-active {
+  transition:
+    opacity 160ms var(--blog-ease, ease),
+    transform 160ms var(--blog-ease, ease);
+  will-change: opacity, transform;
+}
+
+.tip-pop-leave-active {
+  transition-duration: 110ms;
+}
+
+/* 淡出期间不再接收指针事件，避免残影挡住下面的内容 */
+.linkcard-tooltip.tip-pop-leave-active {
+  pointer-events: none;
+}
+
+.tip-pop-enter-from,
+.tip-pop-leave-to {
+  opacity: 0;
+  transform: translateY(4px) scale(0.98);
 }
 </style>
