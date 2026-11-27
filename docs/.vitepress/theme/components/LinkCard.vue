@@ -110,6 +110,7 @@ const onCardClick = (event) => {
 }
 
 const TIP_WIDTH = 360
+const TIP_WIDTH_LONG = 480
 const TIP_GAP = 14
 const TIP_EDGE = 8
 
@@ -129,7 +130,12 @@ const mode = ref('pointer') // pointer：跟随鼠标 / card：键盘 focus、�
 let hSide = ''       // 当前横向展开方向，用于避免边缘反复翻转
 let vSide = ''       // 当前纵向展开方向
 
-const tipWidth = () => Math.min(TIP_WIDTH, window.innerWidth - TIP_EDGE * 2)
+// 跟随鼠标的浮层不可滚动：简介越长给越宽的浮层，减少竖向占用，尽量让全文完整显示
+const tipWidth = () => {
+  const chars = fullIntro.value.length
+  const preferred = chars > 300 ? TIP_WIDTH_LONG : chars > 120 ? 420 : TIP_WIDTH
+  return Math.min(preferred, window.innerWidth - TIP_EDGE * 2)
+}
 const clamp = (value, min, max) => Math.min(Math.max(value, min), Math.max(min, max))
 
 const cancelHide = () => {
@@ -236,6 +242,35 @@ const scheduleUpdate = () => {
   })
 }
 
+// 清掉上一次行截断留下的内联样式，交还给默认的块级排版
+const resetTipClamp = () => {
+  const el = tipEl.value
+  if (!el) return
+  el.style.display = ''
+  el.style.webkitBoxOrient = ''
+  el.style.webkitLineClamp = ''
+}
+
+// 跟随鼠标时浮层不吃指针事件、无法滚动，因此按行高折算能完整放下的行数，
+// 放不下就按整行截断并省略，避免出现一条看得见却滚不动的滚动条
+const fitFollowTip = () => {
+  const el = tipEl.value
+  if (!el || mode.value !== 'pointer') return
+  const cs = getComputedStyle(el)
+  const lineHeight = parseFloat(cs.lineHeight)
+  const maxHeight = parseFloat(cs.maxHeight)
+  if (!lineHeight || !maxHeight) return
+  const padY = parseFloat(cs.paddingTop) + parseFloat(cs.paddingBottom)
+  const borderY = parseFloat(cs.borderTopWidth) + parseFloat(cs.borderBottomWidth)
+  const available = maxHeight - padY - borderY
+  // overflow: hidden 不影响 scrollHeight，这里拿到的仍是内容完整高度
+  if (el.scrollHeight - padY <= available + 0.5) return
+  const lines = Math.max(1, Math.floor(available / lineHeight))
+  el.style.display = '-webkit-box'
+  el.style.webkitBoxOrient = 'vertical'
+  el.style.webkitLineClamp = String(lines)
+}
+
 // 先渲染到视口外量出真实高度，再定位，避免首次出现在错误位置
 const open = async (nextMode, event) => {
   cancelHide()
@@ -257,6 +292,8 @@ const open = async (nextMode, event) => {
   tipStyle.value = {left: '-9999px', top: '0px', width: `${tipWidth()}px`}
   tipVisible.value = true
   await nextTick()
+  resetTipClamp()
+  fitFollowTip()
   applyStyle()
   bind()
 }
@@ -494,8 +531,10 @@ onBeforeUnmount(hideTip)
   overscroll-behavior: contain;
 }
 
-/* 跟随鼠标时不吃指针事件，避免浮层截住指针让跟随中断 */
+/* 跟随鼠标时不吃指针事件，避免浮层截住指针让跟随中断；
+   也正因为不能滚动，overflow 改为 hidden，长文本由脚本按整行截断省略 */
 .linkcard-tooltip.is-follow {
   pointer-events: none;
+  overflow: hidden;
 }
 </style>
