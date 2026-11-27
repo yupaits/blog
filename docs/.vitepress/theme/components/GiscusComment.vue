@@ -65,9 +65,6 @@ onBeforeUnmount(() => {
   margin-top: 40px;
   border-top: 1px solid var(--vp-c-divider);
   padding-top: 20px;
-}
-
-.giscus-comment.gsc-comment-box {
-    width: calc(100% - 1px);
+  width: calc(100% - 8px);
 }
 </style>
