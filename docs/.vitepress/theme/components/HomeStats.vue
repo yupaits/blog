@@ -84,8 +84,9 @@ const items = computed(() => [
 <style scoped>
 .overview {
   display: grid;
-  grid-template-columns: minmax(0, 1.3fr) minmax(0, 1fr);
-  gap: var(--blog-space-3, 12px);
+  /* 列宽与列间距来自 .home-sections 的统一分栏 token，和精选、时间轴的边界保持同一条线 */
+  grid-template-columns: var(--home-split-columns, repeat(2, minmax(0, 1fr)));
+  gap: var(--home-split-gap, var(--blog-space-3, 12px));
   align-items: stretch;
 }
 
@@ -263,15 +264,31 @@ const items = computed(() => [
   opacity: 0.85;
 }
 
-@media (max-width: 860px) {
-  .overview {
-    grid-template-columns: 1fr;
+/* 分栏变窄后统计改用 2×2：≤640 的单列全宽、861-1009 的半宽都适用。
+   半宽下四列时每格内容区不足 84px，日期「2026.11.21」会被压缩，故提前换成两行 */
+@media (max-width: 640px), (min-width: 861px) and (max-width: 1009px) {
+  .overview-stats {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+
+  /* 竖线只留在偶数列，横线补在第二行上方 */
+  .stat-item:nth-child(odd)::before {
+    display: none;
+  }
+
+  .stat-item:nth-child(n+3)::after {
+    content: "";
+    position: absolute;
+    top: 0;
+    left: var(--blog-space-3, 12px);
+    right: var(--blog-space-3, 12px);
+    height: 1px;
+    background-color: var(--vp-c-divider);
   }
 }
 
 @media (max-width: 640px) {
   .overview-stats {
-    grid-template-columns: repeat(2, minmax(0, 1fr));
     padding: 0;
   }
 
@@ -296,21 +313,6 @@ const items = computed(() => [
 
   .stat-item-date .stat-value {
     font-size: 14px;
-  }
-
-  /* 两列布局下：第 3 项起另起一行，竖线只留在偶数列，横线补在第二行上方 */
-  .stat-item:nth-child(odd)::before {
-    display: none;
-  }
-
-  .stat-item:nth-child(n+3)::after {
-    content: "";
-    position: absolute;
-    top: 0;
-    left: var(--blog-space-3, 12px);
-    right: var(--blog-space-3, 12px);
-    height: 1px;
-    background-color: var(--vp-c-divider);
   }
 
   .overview-cats {

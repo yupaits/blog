@@ -318,8 +318,9 @@ const formatDate = (seconds) => {
 
 .featured-shell {
   display: grid;
-  grid-template-columns: minmax(0, 1.15fr) minmax(0, 1fr);
-  gap: var(--blog-space-3, 12px);
+  /* 列宽与列间距来自 .home-sections 的统一分栏 token，与概览、时间轴的边界对齐 */
+  grid-template-columns: var(--home-split-columns, repeat(2, minmax(0, 1fr)));
+  gap: var(--home-split-gap, var(--blog-space-3, 12px));
   align-items: stretch;
   /* 整块定高：左右两栏由网格拉伸到同一高度，切换文章/栏目都不改变版面 */
   height: 288px;
@@ -563,7 +564,6 @@ const formatDate = (seconds) => {
 
 @media (max-width: 860px) {
   .featured-shell {
-    grid-template-columns: 1fr;
     /* 窄屏改为上下堆叠，两栏各自定高，容器不再固定 */
     height: auto;
   }

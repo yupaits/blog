@@ -104,6 +104,16 @@
   max-width: 1152px;
   margin: 2.5rem auto 0;
   padding: 0;
+  /* 三个板块唯一的左右分栏定义：列宽与列间距只在这里维护，分栏边界自然上下对齐 */
+  --home-split-columns: repeat(2, minmax(0, 1fr));
+  --home-split-gap: var(--blog-space-3, 12px);
+}
+
+/* 窄屏三个板块统一改单列，避免只有部分板块还保留分栏 */
+@media (max-width: 860px) {
+  .home-sections {
+    --home-split-columns: minmax(0, 1fr);
+  }
 }
 
 .home-block {

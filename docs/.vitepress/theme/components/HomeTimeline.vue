@@ -345,16 +345,10 @@ const formatDay = (seconds) => {
 
 .timeline {
   display: grid;
-  /* 年份卡片并排两列，把纵向长度折半；窄屏回落到单列 */
-  grid-template-columns: minmax(0, 1fr);
+  /* 列宽与列间距来自 .home-sections 的统一分栏 token，与概览、精选的边界对齐 */
+  grid-template-columns: var(--home-split-columns, minmax(0, 1fr));
   align-items: start;
-  gap: var(--blog-space-2, 8px) var(--blog-space-3, 12px);
-}
-
-@media (min-width: 861px) {
-  .timeline {
-    grid-template-columns: repeat(2, minmax(0, 1fr));
-  }
+  gap: var(--blog-space-2, 8px) var(--home-split-gap, var(--blog-space-3, 12px));
 }
 
 .year-group {
