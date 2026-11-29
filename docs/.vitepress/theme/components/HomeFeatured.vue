@@ -212,7 +212,7 @@ const formatDate = (seconds) => {
   justify-content: space-between;
   flex-wrap: wrap;
   gap: var(--blog-space-3, 12px);
-  margin-bottom: var(--blog-space-4, 16px);
+  margin-bottom: var(--blog-space-3, 12px);
 }
 
 .featured-chips {
@@ -319,10 +319,10 @@ const formatDate = (seconds) => {
 .featured-shell {
   display: grid;
   grid-template-columns: minmax(0, 1.15fr) minmax(0, 1fr);
-  gap: var(--blog-space-4, 16px);
+  gap: var(--blog-space-3, 12px);
   align-items: stretch;
   /* 整块定高：左右两栏由网格拉伸到同一高度，切换文章/栏目都不改变版面 */
-  height: 352px;
+  height: 288px;
 }
 
 .featured-detail {
@@ -332,7 +332,7 @@ const formatDate = (seconds) => {
   /* 高度交给网格拉伸，与右侧列表严格等高 */
   min-height: 0;
   height: 100%;
-  padding: var(--blog-space-6, 24px);
+  padding: var(--blog-space-5, 20px);
   overflow: hidden;
   background:
     radial-gradient(120% 120% at 100% 0%, var(--vp-c-brand-soft), transparent 58%),
@@ -354,7 +354,7 @@ const formatDate = (seconds) => {
 .detail-inner {
   display: flex;
   flex-direction: column;
-  gap: var(--blog-space-3, 12px);
+  gap: var(--blog-space-2, 8px);
   flex: 1;
   min-height: 0;
 }
@@ -370,7 +370,7 @@ const formatDate = (seconds) => {
 .detail-title {
   flex: none;
   margin: 0;
-  font-size: 20px;
+  font-size: 19px;
   font-weight: 700;
   line-height: 1.5;
   letter-spacing: 0.2px;
@@ -455,10 +455,10 @@ const formatDate = (seconds) => {
   align-items: center;
   justify-content: space-between;
   gap: var(--blog-space-2, 8px);
-  min-height: 26px;
+  min-height: 24px;
   margin: 0 0 2px;
   /* 顶部留白放在吸顶标题自身，底色随标题一起延伸，滚动时不会透出条目 */
-  padding: var(--blog-space-2, 8px) var(--blog-space-3, 12px) 0;
+  padding: var(--blog-space-2, 8px) var(--blog-space-2, 8px) 0;
   background-color: var(--vp-c-bg);
   border-bottom: 1px solid var(--vp-c-divider);
   font-size: 11px;
@@ -478,10 +478,10 @@ const formatDate = (seconds) => {
   display: grid;
   grid-template-columns: auto minmax(0, 1fr);
   align-items: start;
-  gap: var(--blog-space-3, 12px);
+  gap: var(--blog-space-2, 8px);
   width: 100%;
-  min-height: 48px;
-  padding: 9px var(--blog-space-3, 12px);
+  min-height: 42px;
+  padding: 7px var(--blog-space-2, 8px);
   border: 1px solid transparent;
   border-radius: var(--blog-radius, 8px);
   background: transparent;
@@ -525,7 +525,7 @@ const formatDate = (seconds) => {
 }
 
 .item-title {
-  font-size: 14px;
+  font-size: 13.5px;
   font-weight: 600;
   line-height: 1.55;
   color: var(--vp-c-text-1);
@@ -539,7 +539,7 @@ const formatDate = (seconds) => {
 }
 
 .item-sub {
-  font-size: 12px;
+  font-size: 11.5px;
   line-height: 1.5;
   overflow: hidden;
   text-overflow: ellipsis;
@@ -570,13 +570,13 @@ const formatDate = (seconds) => {
 
   .featured-detail {
     /* 窄屏单独使用更紧凑的固定高度，避免桌面像素撑出空白 */
-    height: 260px;
+    height: 224px;
     min-height: 0;
-    padding: var(--blog-space-5, 20px);
+    padding: var(--blog-space-4, 16px);
   }
 
   .featured-list {
-    height: 320px;
+    height: 272px;
   }
 }
 
@@ -601,12 +601,12 @@ const formatDate = (seconds) => {
   }
 
   .featured-detail {
-    height: 220px;
+    height: 200px;
     padding: var(--blog-space-4, 16px);
   }
 
   .featured-list {
-    height: 300px;
+    height: 256px;
   }
 
   .detail-title {
@@ -620,8 +620,8 @@ const formatDate = (seconds) => {
   }
 
   .featured-item {
-    min-height: 46px;
-    padding: 10px var(--blog-space-2, 8px);
+    min-height: 42px;
+    padding: 7px var(--blog-space-2, 8px);
   }
 }
 </style>

@@ -24,6 +24,21 @@
   position: relative;
 }
 
+/* 收紧 hero 的上下留白：首屏更快进入内容，后面的板块不至于被推得太远 */
+@media (min-width: 640px) {
+  .VPHome .VPHero {
+    padding-top: calc(var(--vp-nav-height) + var(--vp-layout-top-height, 0px) + 60px);
+    padding-bottom: 40px;
+  }
+}
+
+@media (min-width: 960px) {
+  .VPHome .VPHero {
+    padding-top: calc(var(--vp-nav-height) + var(--vp-layout-top-height, 0px) + 56px);
+    padding-bottom: 40px;
+  }
+}
+
 /* 顶部一层极淡的品牌光晕，向下自然过渡到首页区块 */
 .VPHero::before {
   content: "";
@@ -78,16 +93,21 @@
   background-color: transparent;
 }
 
+/* 卡片内的留白略收，三张卡片不至于拉出一整屏高度 */
+.VPFeature .box {
+  padding: 20px;
+}
+
 /* ---------- 首页扩展板块 ---------- */
 /* 与 VitePress 首页内容区（.vp-doc.container 的内边距内沿）对齐，不再二次收窄 */
 .home-sections {
   max-width: 1152px;
-  margin: 4rem auto 0;
+  margin: 2.5rem auto 0;
   padding: 0;
 }
 
 .home-block {
-  margin-top: 3.5rem;
+  margin-top: 2.25rem;
 }
 
 /* 概览筛选后滚动到时间轴时，避开吸顶导航 */
@@ -106,10 +126,10 @@
   flex-wrap: wrap;
   justify-content: space-between;
   gap: var(--blog-space-2, 8px) var(--blog-space-3, 12px);
-  margin: 0 0 var(--blog-space-5, 20px);
+  margin: 0 0 var(--blog-space-4, 16px);
   padding: 0;
   border: none;
-  font-size: 19px;
+  font-size: 17px;
   font-weight: 600;
   line-height: 1.4;
   letter-spacing: 0.2px;
@@ -180,19 +200,19 @@
   white-space: nowrap;
 }
 
-/* 首页计数徽标：栏目分布与时间轴年份共用同一套视觉语言 */
+/* 首页计数徽标：时间轴年份与精选分组共用同一套视觉语言 */
 .home-count {
   display: inline-flex;
   align-items: baseline;
   justify-content: center;
   gap: 1px;
   flex: none;
-  min-width: 54px;
-  padding: 3px 8px;
+  min-width: 44px;
+  padding: 2px 7px;
   border-radius: var(--blog-radius-pill, 999px);
   background-color: var(--vp-c-bg-elv);
   white-space: nowrap;
-  font-size: 12px;
+  font-size: 11.5px;
   font-weight: 600;
   line-height: 1.5;
   font-variant-numeric: tabular-nums;
@@ -209,8 +229,9 @@
 }
 
 @media (max-width: 639px) {
-  .VPHero {
-    padding-bottom: 40px;
+  .VPHome .VPHero {
+    padding-top: calc(var(--vp-nav-height) + var(--vp-layout-top-height, 0px) + 36px);
+    padding-bottom: 28px;
   }
 
   .VPHero .name,
@@ -238,15 +259,19 @@
 
 @media (max-width: 640px) {
   .home-sections {
-    margin-top: 2.5rem;
+    margin-top: 1.75rem;
   }
 
   .home-block {
-    margin-top: 2.5rem;
+    margin-top: 1.75rem;
+  }
+
+  .VPFeature .box {
+    padding: 16px;
   }
 
   .home-sections .home-title {
-    margin-bottom: var(--blog-space-4, 16px);
+    margin-bottom: var(--blog-space-3, 12px);
   }
 
   /* 三个板块统一：窄屏下副标题另起一行，不再与标题挤在同一行 */

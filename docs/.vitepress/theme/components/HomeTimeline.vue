@@ -184,7 +184,7 @@ const formatDay = (seconds) => {
   justify-content: space-between;
   flex-wrap: wrap;
   gap: var(--blog-space-3, 12px);
-  margin-bottom: var(--blog-space-3, 12px);
+  margin-bottom: var(--blog-space-2, 8px);
 }
 
 .timeline-search {
@@ -340,26 +340,34 @@ const formatDay = (seconds) => {
 }
 
 .timeline-summary {
-  margin: 0 0 var(--blog-space-3, 12px);
+  margin: 0 0 var(--blog-space-2, 8px);
 }
 
 .timeline {
-  display: flex;
-  flex-direction: column;
-  gap: var(--blog-space-3, 12px);
+  display: grid;
+  /* 年份卡片并排两列，把纵向长度折半；窄屏回落到单列 */
+  grid-template-columns: minmax(0, 1fr);
+  align-items: start;
+  gap: var(--blog-space-2, 8px) var(--blog-space-3, 12px);
+}
+
+@media (min-width: 861px) {
+  .timeline {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
 }
 
 .year-group {
-  padding: 0 var(--blog-space-5, 20px);
+  padding: 0 var(--blog-space-3, 12px);
 }
 
 .year-head {
   display: flex;
   align-items: center;
-  gap: var(--blog-space-3, 12px);
+  gap: var(--blog-space-2, 8px);
   width: 100%;
-  min-height: 48px;
-  padding: 13px 0;
+  min-height: 40px;
+  padding: 9px 0;
   border: none;
   background: transparent;
   font: inherit;
@@ -393,8 +401,8 @@ const formatDay = (seconds) => {
 }
 
 .year-label {
-  min-width: 48px;
-  font-size: 18px;
+  min-width: 44px;
+  font-size: 16px;
   font-weight: 700;
   line-height: 1.4;
   color: var(--vp-c-brand-1);
@@ -412,11 +420,11 @@ const formatDay = (seconds) => {
 }
 
 .year-body {
-  padding-bottom: var(--blog-space-3, 12px);
+  padding-bottom: var(--blog-space-2, 8px);
 }
 
 .post-list {
-  max-height: 300px;
+  max-height: 236px;
   margin: 0;
   padding: 2px 0 0;
   list-style: none;
@@ -430,12 +438,12 @@ const formatDay = (seconds) => {
 .post-row {
   display: flex;
   align-items: baseline;
-  gap: var(--blog-space-3, 12px);
-  min-height: 34px;
+  gap: var(--blog-space-2, 8px);
+  min-height: 30px;
   margin: 0;
-  padding: 6px var(--blog-space-2, 8px);
+  padding: 4px var(--blog-space-2, 8px);
   border-radius: var(--blog-radius, 8px);
-  font-size: 14px;
+  font-size: 13.5px;
   transition: background-color var(--blog-duration-fast, 150ms) var(--blog-ease, ease);
 }
 
@@ -445,8 +453,8 @@ const formatDay = (seconds) => {
 
 .post-date {
   flex: none;
-  width: 42px;
-  font-size: 12px;
+  width: 40px;
+  font-size: 11.5px;
   line-height: 1.6;
   color: var(--vp-c-text-3);
   font-variant-numeric: tabular-nums;
@@ -527,21 +535,21 @@ const formatDay = (seconds) => {
   }
 
   .year-group {
-    padding: 0 var(--blog-space-4, 16px);
+    padding: 0 var(--blog-space-3, 12px);
   }
 
   .year-head {
-    min-height: 48px;
-    padding: 12px 0;
+    min-height: 42px;
+    padding: 8px 0;
   }
 
   .post-list {
-    max-height: 280px;
+    max-height: 240px;
   }
 
   .post-row {
-    min-height: 40px;
-    padding: 8px var(--blog-space-2, 8px);
+    min-height: 38px;
+    padding: 7px var(--blog-space-2, 8px);
     font-size: 13px;
   }
 
