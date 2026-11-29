@@ -137,15 +137,26 @@
     line-height: 1.8;
 }
 
+/* 标签与内容分列：内容换行后与首行文字左对齐（悬挂缩进），不回到标签下方 */
+.vp-doc .timeline .timeline-item__content ul li {
+    display: flex;
+    align-items: baseline;
+}
+
 .vp-doc .timeline .label {
+    flex: none;
     font-size: 13px;
     font-weight: 400;
     line-height: inherit;
     letter-spacing: 0.01em;
+    white-space: nowrap;
     color: var(--vp-c-text-2);
 }
 
 .vp-doc .timeline .content {
+    flex: 1 1 auto;
+    min-width: 0;
+    overflow-wrap: anywhere;
     font-weight: 400;
     color: var(--vp-c-text-1);
 }
