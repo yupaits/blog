@@ -13,9 +13,10 @@ const MAX_WIDTH = 1400        // 超过该宽度等比缩小，兼顾正文最�
 const MIN_BYTES = 200 * 1024  // 小于该体积且不超宽的原图直接复用，避免无意义转码
 const QUALITY = 78
 const STRICT = process.env.CI === 'true' || process.env.NODE_ENV === 'production'
-const EXTS = new Set(['.png', '.jpg', '.jpeg', '.webp', '.gif', '.avif'])
-// 只对静态位图做转码；GIF/AVIF 仅记录宽高，避免破坏动图或引入二次编码
+const EXTS = new Set(['.png', '.jpg', '.jpeg', '.webp', '.gif', '.avif', '.svg'])
+// 只对静态位图做转码；GIF/AVIF/SVG 原样直出，避免破坏动图、透明信息或矢量内容
 const OPTIMIZABLE = new Set(['.png', '.jpg', '.jpeg', '.webp'])
+const DIRECT_ONLY = new Set(['.gif', '.avif', '.svg'])
 
 const walk = async (dir, base = '') => {
     const entries = await fs.readdir(dir, {withFileTypes: true})
@@ -69,6 +70,17 @@ const copyOriginal = async (srcFile, outFile) => {
     return fs.stat(outFile)
 }
 
+const readSvgSize = async (file) => {
+    const text = await fs.readFile(file, 'utf8')
+    const tag = text.match(/<svg\b[^>]*>/i)?.[0] || ''
+    const attr = (name) => {
+        const match = tag.match(new RegExp(`\\b${name}\\s*=\\s*["']([^"']+)["']`, 'i'))
+        const value = match ? Number.parseFloat(match[1]) : 0
+        return Number.isFinite(value) ? value : 0
+    }
+    return {width: attr('width'), height: attr('height')}
+}
+
 const main = async () => {
     await fs.mkdir(OUT_DIR, {recursive: true})
     const files = await walk(SRC_DIR)
@@ -110,17 +122,22 @@ const main = async () => {
         }
 
         let meta = null
-        try {
-            meta = await sharp(srcFile).metadata()
-        } catch {
-            failed++
+        if (ext === '.svg') {
+            meta = await readSvgSize(srcFile)
+        } else {
+            try {
+                meta = await sharp(srcFile).metadata()
+            } catch {
+                // GIF/AVIF 直出即可，读不到元数据不影响显示，也不该让 CI 失败
+                if (!DIRECT_ONLY.has(ext)) failed++
+            }
         }
         const {width = 0, height = 0} = meta || {}
         const canOptimize = OPTIMIZABLE.has(ext)
         const needResize = canOptimize && width > MAX_WIDTH
         const needCompress = canOptimize && srcStat.size > MIN_BYTES
 
-        // 元数据读取失败、GIF/AVIF、以及无需重编码的图片：原样复制到 images-opt，
+        // 元数据读取失败、GIF/AVIF/SVG、以及无需重编码的图片：原样复制到 images-opt，
         // 保证 dist 裁剪掉 images/ 后所有页面引用仍然有效。
         if (!meta || !needResize && !needCompress) {
             const directFile = path.join(OUT_DIR, rel)

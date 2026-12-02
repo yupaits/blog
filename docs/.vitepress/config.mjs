@@ -320,8 +320,9 @@ export default defineConfig({
                 const optimized = lookupImage(src)
                 if (optimized) {
                     if (!hasSize) {
-                        token.attrSet('width', String(optimized.width))
-                        token.attrSet('height', String(optimized.height))
+                        // 矢量图或元数据缺失时尺寸为 0，不能写成 width="0"
+                        if (optimized.width) token.attrSet('width', String(optimized.width))
+                        if (optimized.height) token.attrSet('height', String(optimized.height))
                     }
                     if (optimized.src !== src) {
                         token.attrSet('src', optimized.src)
