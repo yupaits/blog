@@ -11,7 +11,7 @@
   "scripts": {
     "images:build": "node scripts/optimize-images.mjs",
     "docs:dev": "node scripts/optimize-images.mjs && vitepress dev docs",
-    "docs:build": "node scripts/optimize-images.mjs && vitepress build docs",
+    "docs:build": "node scripts/optimize-images.mjs && vitepress build docs && node scripts/prune-dist-images.mjs",
     "docs:preview": "vitepress preview docs",
     "check:links": "node scripts/check-links.mjs",
     "check:assets": "node scripts/check-assets.mjs",

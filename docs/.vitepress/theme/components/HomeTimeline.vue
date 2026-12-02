@@ -47,7 +47,7 @@
           <span class="year-label">{{ group.year }}</span>
           <span class="home-count year-count">{{ group.posts.length }}<span class="home-count-unit">篇</span></span>
         </button>
-        <div v-show="expanded.has(group.year)" class="year-body">
+        <div v-if="expanded.has(group.year)" class="year-body">
           <ul class="post-list">
             <li v-for="post in group.posts" :key="post[1]" class="post-row">
               <span class="post-date">{{ formatDay(post[2]) }}</span>

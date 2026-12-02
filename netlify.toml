@@ -2,7 +2,7 @@
 # 构建在仓库根执行，发布 docs/.vitepress/dist
 
 [build]
-  command = "pnpm run docs:build"
+  command = "pnpm run check:links && pnpm run check:assets && pnpm run docs:build && pnpm run check:bundle"
   publish = "docs/.vitepress/dist"
 
 [build.environment]
@@ -19,12 +19,6 @@
   for = "/assets/*"
   [headers.values]
     Cache-Control = "public, max-age=31536000, immutable"
-
-# 原图：文件名固定，给 7 天；若确认永不覆盖同名文件可改 1 年 immutable
-[[headers]]
-  for = "/images/*"
-  [headers.values]
-    Cache-Control = "public, max-age=604800"
 
 # 构建期压缩产物：优化参数变化时同名文件内容会变，7 天是上限容忍
 [[headers]]
@@ -49,3 +43,12 @@
   for = "/sitemap.xml"
   [headers.values]
     Cache-Control = "public, max-age=3600"
+
+# ---------- 安全头 ----------
+[[headers]]
+  for = "/*"
+  [headers.values]
+    Content-Security-Policy = "default-src 'self'; base-uri 'self'; object-src 'none'; frame-ancestors 'none'; script-src 'self' 'unsafe-inline' https://hm.baidu.com https://cdnjs.cloudflare.com https://giscus.app; style-src 'self' 'unsafe-inline' https://cdnjs.cloudflare.com; img-src 'self' data: blob: https: http:; media-src 'self' https:; font-src 'self' data:; connect-src 'self' https://hm.baidu.com https://giscus.app; frame-src https://hm.baidu.com https://giscus.app https://player.bilibili.com https://www.bilibili.com https://www.youtube.com https://www.youtube-nocookie.com; worker-src 'self' blob:; form-action 'self'"
+    Referrer-Policy = "strict-origin-when-cross-origin"
+    X-Content-Type-Options = "nosniff"
+    Permissions-Policy = "camera=(), microphone=(), geolocation=()"

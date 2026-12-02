@@ -1,12 +1,13 @@
 // @ts-nocheck
 import fs from 'node:fs'
+import path from 'node:path'
 import markdownItVideo from '@vrcd-community/markdown-it-video'
 import taskList from 'markdown-it-task-checkbox'
 import {defineConfig} from 'vitepress'
 import nav from './config/nav'
 import sidebar from './config/sidebar'
 
-// 构建期图片优化清单（scripts/optimize-images.mjs 生成）：原图不动，按需换成压缩版并补宽高
+// 构建期图片优化清单（scripts/optimize-images.mjs 生成）：源图供检查使用，页面统一访问 images-opt 并补宽高
 let imageManifest = {}
 try {
     imageManifest = JSON.parse(fs.readFileSync(new URL('../public/images-opt/image-manifest.json', import.meta.url), 'utf8'))
@@ -22,6 +23,48 @@ const lookupImage = (raw) => {
     } catch {
     }
     return imageManifest[decoded] || imageManifest[clean] || null
+}
+
+// 构建期统计阅读信息，避免客户端逐页 clone 正文 DOM
+const WORD_PATTERN = /[a-zA-Z0-9_\u0392-\u03c9\u00c0-\u00ff\u0600-\u06ff\u0400-\u04ff]+|[\u4e00-\u9fff\u3400-\u4dbf\uf900-\ufaff\u3040-\u309f\uac00-\ud7af]+/g
+const countWords = (content) => {
+    const matches = content.match(WORD_PATTERN)
+    if (!matches) return 0
+    let words = 0
+    for (const match of matches) {
+        words += match.charCodeAt(0) >= 19968 ? match.length : 1
+    }
+    return words
+}
+const formatWordCount = (count) => count >= 1000
+    ? Math.round((count / 1000) * 10) / 10 + 'k'
+    : count
+
+const collectReadingStats = (pageData, ctx) => {
+    if (!pageData.filePath) return null
+    const srcDir = ctx?.siteConfig?.srcDir || path.resolve('docs')
+    const file = path.join(srcDir, pageData.filePath)
+    if (!fs.existsSync(file)) return null
+    let source = fs.readFileSync(file, 'utf8')
+    source = source.replace(/^---\r?\n[\s\S]*?\r?\n---\r?\n?/, '')
+    const imageMatches = source.match(/!\[[^\]]*\]\([^)\n]+\)/g) || []
+    const images = imageMatches.length
+    const text = source
+        .replace(/!\[[^\]]*\]\([^)\n]+\)/g, ' ')
+        .replace(/\[([^\]]+)\]\([^)]+\)/g, '$1')
+        .replace(/^```[\s\S]*?^```/gm, ' ')
+        .replace(/`[^`\n]*`/g, ' ')
+        .replace(/<[^>]+>/g, ' ')
+    const words = countWords(text)
+    const wordSeconds = (words / 275) * 60
+    const imageSeconds = images <= 10
+        ? images * 13 + (images * (images - 1)) / 2
+        : 175 + (images - 10) * 3
+    return {
+        words,
+        wordLabel: formatWordCount(words),
+        minutes: Math.ceil((wordSeconds + imageSeconds) / 60)
+    }
 }
 
 // https://vitepress.dev/reference/site-config
@@ -172,7 +215,7 @@ export default defineConfig({
         },
 
         editLink: {
-            pattern: 'http://gitea.yupaits.top/yupaits/blog-md/src/branch/main/docs/:path',
+            pattern: 'https://gitea.yupaits.top/yupaits/blog-md/src/branch/main/docs/:path',
             text: '编辑此页'
         },
 
@@ -195,10 +238,12 @@ export default defineConfig({
         }
     },
     // 浅克隆 / 无 git 历史时，用 frontmatter.date 兜底最后更新时间
-    transformPageData(pageData) {
+    transformPageData(pageData, ctx) {
         if (!pageData.lastUpdated && pageData.frontmatter.date) {
             pageData.lastUpdated = new Date(pageData.frontmatter.date).getTime()
         }
+        const reading = collectReadingStats(pageData, ctx)
+        if (reading) pageData.readingTime = reading
     },
     // 按页生成 canonical、Open Graph 与 BlogPosting 结构化数据
     transformHead({pageData, siteData, title, description}) {

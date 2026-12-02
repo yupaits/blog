@@ -10,14 +10,11 @@
 </template>
 
 <script setup>
-import {computed, nextTick, onMounted, ref, watch} from 'vue'
+import {computed} from 'vue'
 import {useData, useRoute} from 'vitepress'
-import dayjs from 'dayjs'
 
 const {page} = useData()
 const route = useRoute()
-const wordcount = ref(0)
-const readTime = ref(0)
 
 const decode = (value) => {
   try {
@@ -34,73 +31,20 @@ const category = computed(() => {
 })
 const categoryLink = computed(() => `/${encodeURIComponent(category.value)}/`)
 
+const formatDate = (timestamp) => {
+  const date = new Date(timestamp)
+  const pad = (value) => String(value).padStart(2, '0')
+  return `${date.getFullYear()}-${pad(date.getMonth() + 1)}-${pad(date.getDate())}`
+}
+
 const updated = computed(() => {
   const timestamp = page.value.lastUpdated
-  return timestamp ? dayjs(timestamp).format('YYYY-MM-DD') : ''
+  return timestamp ? formatDate(timestamp) : ''
 })
 
-const pattern = /[a-zA-Z0-9_\u0392-\u03c9\u00c0-\u00ff\u0600-\u06ff\u0400-\u04ff]+|[\u4e00-\u9fff\u3400-\u4dbf\uf900-\ufaff\u3040-\u309f\uac00-\ud7af]+/g
-
-const calcWords = (content) => {
-  let words = 0
-  const matches = content?.match(pattern)
-  if (matches) {
-    for (let i = 0; i < matches.length; i++) {
-      const m = matches[i]
-      if (m.charCodeAt(0) >= 19968) {
-        words += m.length
-      } else {
-        words += 1
-      }
-    }
-  }
-  return words
-}
-
-const formatWordCount = (count) => {
-  if (count >= 1000) {
-    return Math.round((count / 1000) * 10) / 10 + 'k'
-  }
-  return count
-}
-
-// 计算原理参考：https://www.cnblogs.com/tnnyang/p/9140219.html
-const calcWordTime = (count) => {
-  return (count / 275) * 60
-}
-
-const calcImageTime = (count) => {
-  if (count <= 10) {
-    return count * 13 + (count * (count - 1)) / 2
-  }
-  return 175 + (count - 10) * 3
-}
-
-const analyse = () => {
-  const container = document.querySelector('.vp-doc')
-  if (!container) return
-  const clone = container.cloneNode(true)
-  clone.querySelectorAll('pre, code, .vp-code-group, .line-numbers-wrapper').forEach(el => el.remove())
-  const content = clone.textContent
-  let wordCount = calcWords(content)
-  wordcount.value = formatWordCount(wordCount)
-  let imageCount = container.querySelectorAll('img')?.length ?? 0
-  const wordTime = calcWordTime(wordCount)
-  const imageTime = calcImageTime(imageCount)
-  readTime.value = Math.ceil((wordTime + imageTime) / 60)
-}
-
-onMounted(() => {
-  analyse()
-})
-
-watch(
-    () => route.path,
-    async () => {
-      await nextTick()
-      analyse()
-    }
-)
+const readingTime = computed(() => page.value.readingTime || {wordLabel: 0, minutes: 0})
+const wordcount = computed(() => readingTime.value.wordLabel)
+const readTime = computed(() => readingTime.value.minutes)
 </script>
 
 <style>
