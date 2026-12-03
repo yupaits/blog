@@ -92,6 +92,7 @@
     --blog-fw-bold: 700;
 
     /* 行高：按文本密度分级，替换零散的 1.55/1.65/1.7 */
+    --blog-lh-display: 1.25;
     --blog-lh-tight: 1.35;
     --blog-lh-snug: 1.5;
     --blog-lh-base: 1.6;
