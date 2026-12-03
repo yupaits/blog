@@ -10,8 +10,6 @@
 
 ## oauth-casdoor 对接Casdoor
 
-> 基于已废弃的yutool-casdoor模块说明文档[《yutool-casdoor 对接Casdoor》](/个人项目/yutool-biz业务组件/yutool-casdoor%20对接Casdoor)进行修订。
-
 - Maven依赖
 
     `pom.xml`文件中添加`oauth-casdoor`依赖：
