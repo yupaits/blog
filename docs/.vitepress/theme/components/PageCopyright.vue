@@ -64,10 +64,7 @@ onBeforeUnmount(() => clearTimeout(copiedTimer))
 }
 
 .copyright-link-row {
-  display: flex;
-  flex-wrap: wrap;
-  align-items: baseline;
-  gap: 2px 8px;
+  display: block;
 }
 
 /* 版权标识：内联 SVG，跟随文字颜色，不单独响应 hover */
@@ -94,7 +91,9 @@ onBeforeUnmount(() => clearTimeout(copiedTimer))
 }
 
 .copy-link {
-  flex: none;
+  display: inline-block;
+  margin-left: 5px;
+  vertical-align: baseline;
   padding: 1px 8px;
   border: 1px solid var(--vp-c-divider);
   border-radius: var(--blog-radius-pill, 999px);
