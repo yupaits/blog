@@ -261,7 +261,7 @@ const items = computed(() => [
 
 /* 分栏变窄后统计改用 2×2：≤640 的单列全宽、861-1009 的半宽都适用。
    半宽下四列时每格内容区不足 84px，日期「2026.11.21」会被压缩，故提前换成两行 */
-@media (max-width: 640px), (min-width: 861px) and (max-width: 1009px) {
+@media (max-width: 639px), (min-width: 861px) and (max-width: 1009px) {
   .overview-stats {
     grid-template-columns: repeat(2, minmax(0, 1fr));
   }
@@ -282,7 +282,7 @@ const items = computed(() => [
   }
 }
 
-@media (max-width: 640px) {
+@media (max-width: 639px) {
   .overview-stats {
     padding: 0;
   }

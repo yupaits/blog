@@ -39,7 +39,8 @@
     </p>
     <div v-if="displayYears.length" class="timeline">
       <div v-for="group in displayYears" :key="group.year" class="year-group home-card">
-        <button type="button" class="year-head" :aria-expanded="expanded.has(group.year)" @click="toggle(group.year)">
+        <button type="button" class="year-head" :aria-expanded="expanded.has(group.year)"
+                :aria-controls="`year-body-${group.year}`" @click="toggle(group.year)">
           <svg class="year-chevron" :class="{open: expanded.has(group.year)}" viewBox="0 0 24 24" fill="none"
                stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
             <path d="M9 6l6 6-6 6"/>
@@ -47,18 +48,20 @@
           <span class="year-label">{{ group.year }}</span>
           <span class="home-count year-count">{{ group.posts.length }}<span class="home-count-unit">篇</span></span>
         </button>
-        <div v-if="expanded.has(group.year)" class="year-body">
-          <ul class="post-list">
-            <li v-for="post in group.posts" :key="post[1]" class="post-row">
-              <span class="post-date">{{ formatDay(post[2]) }}</span>
-              <a class="home-link post-title" :href="post[1]" :title="titleOf(post)">
-                <span v-for="(part, index) in highlight(titleOf(post))" :key="index"
-                      :class="{'post-hit': part.hit}">{{ part.text }}</span>
-              </a>
-              <span v-if="categoryName(post[3])" class="post-cat">{{ categoryName(post[3]) }}</span>
-            </li>
-          </ul>
-        </div>
+        <Transition name="year-body">
+          <div v-if="expanded.has(group.year)" :id="`year-body-${group.year}`" class="year-body">
+            <ul class="post-list">
+              <li v-for="post in group.posts" :key="post[1]" class="post-row">
+                <span class="post-date">{{ formatDay(post[2]) }}</span>
+                <a class="home-link post-title" :href="post[1]" :title="titleOf(post)">
+                  <span v-for="(part, index) in highlight(titleOf(post))" :key="index"
+                        :class="{'post-hit': part.hit}">{{ part.text }}</span>
+                </a>
+                <span v-if="categoryName(post[3])" class="post-cat">{{ categoryName(post[3]) }}</span>
+              </li>
+            </ul>
+          </div>
+        </Transition>
       </div>
     </div>
     <p v-else class="timeline-empty">没有匹配的文章，试试换个关键词或清除筛选条件。</p>
@@ -111,8 +114,17 @@ const isFiltering = computed(() => Boolean(query.value) || Boolean(props.activeC
 const allExpanded = computed(() => displayYears.value.length > 0
     && displayYears.value.every(group => expanded.value.has(group.year)))
 
-// 搜索或筛选后自动展开命中的年份，避免结果被折叠隐藏
+// 搜索或筛选后自动展开命中的年份；清空筛选时恢复用户原来的展开状态
+let expandedBeforeFilter = null
 watch([query, () => props.activeCategory, yearFilter], () => {
+    if (!isFiltering.value) {
+        if (expandedBeforeFilter) {
+            expanded.value = expandedBeforeFilter
+            expandedBeforeFilter = null
+        }
+        return
+    }
+    if (!expandedBeforeFilter) expandedBeforeFilter = new Set(expanded.value)
     const next = new Set(expanded.value)
     displayYears.value.forEach(group => next.add(group.year))
     expanded.value = next
@@ -363,6 +375,24 @@ const formatDay = (seconds) => formatCnDate(seconds, 'M/DD')
   padding-bottom: var(--blog-space-2, 8px);
 }
 
+.year-body-enter-active,
+.year-body-leave-active {
+  overflow: hidden;
+  transition: opacity var(--blog-duration-fast, 150ms) var(--blog-ease, ease),
+    transform var(--blog-duration-fast, 150ms) var(--blog-ease, ease);
+}
+
+.year-body-enter-from,
+.year-body-leave-to {
+  opacity: 0;
+  transform: translateY(-4px);
+}
+
+.timeline-search:focus-within {
+  border-color: var(--vp-c-brand-2);
+  box-shadow: 0 0 0 3px var(--vp-c-brand-soft);
+}
+
 .post-list {
   max-height: 236px;
   margin: 0;
@@ -371,8 +401,18 @@ const formatDay = (seconds) => formatCnDate(seconds, 'M/DD')
   overflow-y: auto;
   /* 只保留纵向滚动：负边距/长文本都不能把卡片撑出横向滚动条 */
   overflow-x: hidden;
+  overscroll-behavior: contain;
   scrollbar-width: thin;
-  scrollbar-color: var(--vp-c-divider) transparent;
+  scrollbar-color: var(--blog-scroll-thumb) transparent;
+}
+
+.post-list::-webkit-scrollbar {
+  width: 6px;
+}
+
+.post-list::-webkit-scrollbar-thumb {
+  border-radius: var(--blog-radius-pill, 999px);
+  background-color: var(--blog-scroll-thumb);
 }
 
 .post-row {
@@ -447,10 +487,10 @@ const formatDay = (seconds) => formatCnDate(seconds, 'M/DD')
   background-color: var(--vp-c-bg-soft);
   text-align: center;
   font-size: 13px;
-  color: var(--vp-c-text-3);
+  color: var(--vp-c-text-2);
 }
 
-@media (max-width: 640px) {
+@media (max-width: 639px) {
   .timeline-toolbar {
     align-items: stretch;
   }

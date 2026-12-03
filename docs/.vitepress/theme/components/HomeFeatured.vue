@@ -30,12 +30,12 @@
     </div>
     <div class="featured-shell">
       <div ref="detailEl" class="featured-detail home-card" aria-live="polite">
-        <div v-if="active" :key="active.url" class="detail-inner detail-enter">
+        <div v-if="active" :key="`${active.category}-${active.url}`" class="detail-inner detail-enter">
           <div class="detail-meta">
             <span class="home-pill">{{ active.category }}</span>
             <span class="home-muted">{{ formatCnDate(active.date) }}</span>
           </div>
-          <h3 class="detail-title">{{ active.title }}</h3>
+          <h3 class="detail-title" :title="active.title">{{ active.title }}</h3>
           <div v-if="active.note" ref="noteBoxEl" class="detail-note-box">
             <p ref="noteEl" class="detail-note" :style="noteStyle">{{ active.note }}</p>
           </div>
@@ -82,32 +82,32 @@ import {computed, nextTick, onBeforeUnmount, onMounted, ref, watch} from 'vue'
 import {formatCnDate} from '../utils/date.mjs'
 import {measureFittingLines} from '../utils/lineClamp.mjs'
 
-const {featured} = defineProps(['featured'])
+const props = defineProps(['featured', 'activeCategory'])
+const emit = defineEmits(['filter'])
 
-const activeCategory = ref('')
 const current = ref(0)
 const itemEls = ref([])
 
 // 数据已按栏目分组输出；这里再按栏目聚合，既支持“全部”分组浏览，也支持单栏目筛选
 const groups = computed(() => {
     const map = new Map()
-    for (const post of featured) {
+    for (const post of props.featured) {
         if (!map.has(post.category)) map.set(post.category, [])
         map.get(post.category).push(post)
     }
     return [...map.entries()].map(([category, posts]) => ({category, posts}))
 })
 
-const list = computed(() => activeCategory.value
-    ? groups.value.filter(group => group.category === activeCategory.value)
+const list = computed(() => props.activeCategory
+    ? groups.value.filter(group => group.category === props.activeCategory)
     : groups.value)
 
 const flatList = computed(() => list.value.flatMap(group => group.posts))
 
 // 分母始终是「当前筛选结果」的篇数，悬停时补一句总量说明，避免和全站精选数混淆
-const indexHint = computed(() => activeCategory.value
-    ? `当前栏目「${activeCategory.value}」共 ${flatList.value.length} 篇，精选文章共 ${featured.length} 篇`
-    : `精选文章共 ${featured.length} 篇`)
+const indexHint = computed(() => props.activeCategory
+    ? `当前栏目「${props.activeCategory}」共 ${flatList.value.length} 篇，精选文章共 ${props.featured.length} 篇`
+    : `精选文章共 ${props.featured.length} 篇`)
 
 // 渲染时把跨分组的全局序号一并算好，键盘上下切换和序号保持一致
 const renderGroups = computed(() => {
@@ -177,7 +177,7 @@ watch(list, () => {
 })
 
 const selectCategory = (name) => {
-    activeCategory.value = activeCategory.value === name ? '' : name
+    emit('filter', name)
 }
 
 const step = (delta) => {
@@ -308,10 +308,14 @@ const moveFocus = (index, delta) => {
   gap: var(--blog-space-3, 12px);
 }
 
-/* 标题完整显示，允许自然换行；不参与 flex 收缩，避免固定高度下被压掉最后一行 */
+/* 标题最多两行，长标题用原生 title 查看完整内容，避免挤掉简介与链接 */
 .detail-title {
+  display: -webkit-box;
   flex: none;
+  -webkit-box-orient: vertical;
+  -webkit-line-clamp: 2;
   margin: 0;
+  overflow: hidden;
   font-size: 19px;
   font-weight: 700;
   line-height: 1.5;
@@ -373,7 +377,7 @@ const moveFocus = (index, delta) => {
   overflow-x: hidden;
   overscroll-behavior: contain;
   scrollbar-width: thin;
-  scrollbar-color: var(--vp-c-divider) transparent;
+  scrollbar-color: var(--blog-scroll-thumb) transparent;
 }
 
 .featured-list::-webkit-scrollbar {
@@ -382,7 +386,7 @@ const moveFocus = (index, delta) => {
 
 .featured-list::-webkit-scrollbar-thumb {
   border-radius: var(--blog-radius-pill, 999px);
-  background-color: var(--vp-c-divider);
+  background-color: var(--blog-scroll-thumb);
 }
 
 .feature-group + .feature-group {
@@ -521,7 +525,7 @@ const moveFocus = (index, delta) => {
   }
 }
 
-@media (max-width: 640px) {
+@media (max-width: 639px) {
   .featured-toolbar {
     align-items: flex-start;
   }

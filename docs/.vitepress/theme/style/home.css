@@ -186,7 +186,7 @@
 }
 
 .home-muted {
-  color: var(--vp-c-text-3);
+  color: var(--vp-c-text-2);
   font-size: 12px;
   line-height: 1.6;
 }
@@ -267,7 +267,7 @@
   }
 }
 
-@media (max-width: 640px) {
+@media (max-width: 639px) {
   .home-sections {
     margin-top: 1.75rem;
   }
@@ -333,7 +333,7 @@
   font-size: 11px;
   font-weight: 400;
   font-variant-numeric: tabular-nums;
-  color: var(--vp-c-text-3);
+  color: var(--vp-c-text-2);
 }
 
 .home-sections .chip-unit {
@@ -347,7 +347,7 @@
   color: currentColor;
 }
 
-@media (max-width: 640px) {
+@media (max-width: 639px) {
   .home-sections .chip {
     height: 32px;
     padding: 0 13px;
