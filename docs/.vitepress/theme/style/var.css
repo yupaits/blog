@@ -151,12 +151,10 @@
     --blog-scroll-thumb-hover: rgba(255, 255, 255, 0.26);
 }
 
-/* Firefox：Chromium 支持 ::-webkit-scrollbar 时不写标准属性，
-   避免浏览器改用原生滚动条而忽略 6px 的细滚条 */
 @supports not selector(::-webkit-scrollbar) {
     html,
     .VPSidebar,
-    .VPDocAsideOutline .content,
+    .VPDocAsideOutline,
     .VPDoc .vp-doc [class*='language-'] pre,
     .VPDoc .vp-doc .vp-table-wrapper {
         scrollbar-width: thin;
@@ -166,7 +164,7 @@
 
 html::-webkit-scrollbar,
 .VPSidebar::-webkit-scrollbar,
-.VPDocAsideOutline .content::-webkit-scrollbar,
+.VPDocAsideOutline::-webkit-scrollbar,
 .VPDoc .vp-doc [class*='language-'] pre::-webkit-scrollbar,
 .VPDoc .vp-doc .vp-table-wrapper::-webkit-scrollbar {
     width: 6px;
@@ -175,7 +173,7 @@ html::-webkit-scrollbar,
 
 html::-webkit-scrollbar-track,
 .VPSidebar::-webkit-scrollbar-track,
-.VPDocAsideOutline .content::-webkit-scrollbar-track,
+.VPDocAsideOutline::-webkit-scrollbar-track,
 .VPDoc .vp-doc [class*='language-'] pre::-webkit-scrollbar-track,
 .VPDoc .vp-doc .vp-table-wrapper::-webkit-scrollbar-track {
     background-color: transparent;
@@ -183,7 +181,7 @@ html::-webkit-scrollbar-track,
 
 html::-webkit-scrollbar-thumb,
 .VPSidebar::-webkit-scrollbar-thumb,
-.VPDocAsideOutline .content::-webkit-scrollbar-thumb,
+.VPDocAsideOutline::-webkit-scrollbar-thumb,
 .VPDoc .vp-doc [class*='language-'] pre::-webkit-scrollbar-thumb,
 .VPDoc .vp-doc .vp-table-wrapper::-webkit-scrollbar-thumb {
     border-radius: 999px;
@@ -194,7 +192,7 @@ html::-webkit-scrollbar-thumb,
 
 html::-webkit-scrollbar-thumb:hover,
 .VPSidebar::-webkit-scrollbar-thumb:hover,
-.VPDocAsideOutline .content::-webkit-scrollbar-thumb:hover,
+.VPDocAsideOutline::-webkit-scrollbar-thumb:hover,
 .VPDoc .vp-doc [class*='language-'] pre::-webkit-scrollbar-thumb:hover,
 .VPDoc .vp-doc .vp-table-wrapper::-webkit-scrollbar-thumb:hover {
     background-color: var(--blog-scroll-thumb-hover);
@@ -202,7 +200,7 @@ html::-webkit-scrollbar-thumb:hover,
 
 html::-webkit-scrollbar-corner,
 .VPSidebar::-webkit-scrollbar-corner,
-.VPDocAsideOutline .content::-webkit-scrollbar-corner {
+.VPDocAsideOutline::-webkit-scrollbar-corner {
     background-color: transparent;
 }
 
@@ -215,6 +213,22 @@ html::-webkit-scrollbar-corner,
         animation-iteration-count: 1 !important;
         transition-duration: 0.01ms !important;
         scroll-behavior: auto !important;
+    }
+}
+
+/* 回到顶部按钮及其他悬浮层共用的位置变量 */
+:root {
+    --blog-backtop-right: 24px;
+    --blog-backtop-bottom: 24px;
+    --blog-backtop-size: 56px;
+    --blog-backtop-gap: 12px;
+}
+
+@media (max-width: 639px) {
+    :root {
+        --blog-backtop-right: 16px;
+        --blog-backtop-bottom: calc(16px + env(safe-area-inset-bottom, 0px));
+        --blog-backtop-size: 56px;
     }
 }
 

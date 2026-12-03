@@ -111,13 +111,21 @@
 }
 
 /* ---------- 右侧目录 ---------- */
-/* 滚动容器放在外层，.content 保持 overflow 可见：
-   这样 .content 的左侧基准线不会被横向裁剪，指示条 left:-1px 才能真正盖住基准线，
-   否则基准线会压在指示条最左侧一列上，形成一条灰色毛边 */
+.VPDoc .VPDocAside {
+  flex-grow: 0;
+  height: calc(100vh - var(--vp-nav-height) - var(--vp-layout-top-height, 0px) - var(--vp-doc-top-height, 0px) - 48px - 32px);
+  min-height: 0;
+}
+
+.VPDocAside > .spacer {
+  flex-grow: 0;
+}
+
 .VPDocAsideOutline {
-  max-height: calc(100vh - var(--vp-nav-height) - 96px);
+  flex: 1 1 auto;
+  min-height: 0;
+  max-height: none;
   overflow-y: auto;
-  overscroll-behavior: contain;
 }
 
 .VPDocAsideOutline::-webkit-scrollbar {

@@ -2,10 +2,12 @@
   <Transition name="back-top">
     <div v-show="showBackTop" class="back-top">
       <svg class="progress-ring" viewBox="0 0 56 56" shape-rendering="geometricPrecision" aria-hidden="true">
-        <circle class="progress-ring-track" cx="28" cy="28" r="26"/>
-        <circle class="progress-ring-circle" cx="28" cy="28" r="26"
-                :stroke-dasharray="circumference"
-                :stroke-dashoffset="circumference * (1 - scrollProgress)"/>
+        <g transform="rotate(-90 28 28)">
+          <circle class="progress-ring-track" cx="28" cy="28" r="25"/>
+          <circle class="progress-ring-circle" cx="28" cy="28" r="25"
+                  :stroke-dasharray="circumference"
+                  :stroke-dashoffset="circumference * (1 - scrollProgress)"/>
+        </g>
       </svg>
       <button type="button" class="back-top-button" aria-label="返回顶部" @click="scrollToTop()">
         <svg class="icon" viewBox="0 0 24 24" aria-hidden="true" focusable="false">
@@ -18,14 +20,18 @@
 </template>
 
 <script setup>
-import {computed, onBeforeUnmount, onMounted, ref} from 'vue'
+import {useRoute} from 'vitepress'
+import {computed, nextTick, onBeforeUnmount, onMounted, ref, watch} from 'vue'
 
+const route = useRoute()
 const showBackTop = ref(false)
 const scrollProgress = ref(0)
-const radius = 26
+const radius = 25
 const circumference = computed(() => 2 * Math.PI * radius)
-const SHOW_AFTER = 200
 let frame = 0
+let bodyObserver
+
+const showAfter = () => window.innerHeight * (window.innerWidth <= 639 ? 0.4 : 0.6)
 
 function scrollToTop() {
   const reduce = window.matchMedia('(prefers-reduced-motion: reduce)').matches
@@ -34,8 +40,9 @@ function scrollToTop() {
 
 const updateScrollProgress = () => {
   const totalScroll = document.documentElement.scrollHeight - window.innerHeight
-  scrollProgress.value = totalScroll > 0 ? Math.min(window.scrollY / totalScroll, 1) : 0
-  showBackTop.value = window.scrollY > SHOW_AFTER
+  const progress = totalScroll > 0 ? Math.min(Math.max(window.scrollY / totalScroll, 0), 1) : 0
+  scrollProgress.value = progress
+  showBackTop.value = window.scrollY > showAfter()
 }
 
 // passive 监听 + rAF 合并，避免滚动时反复触发布局计算
@@ -49,11 +56,20 @@ const onScroll = () => {
 
 onMounted(() => {
   window.addEventListener('scroll', onScroll, {passive: true})
-  updateScrollProgress()
+  window.addEventListener('resize', updateScrollProgress)
+  if (typeof ResizeObserver !== 'undefined') {
+    bodyObserver = new ResizeObserver(updateScrollProgress)
+    bodyObserver.observe(document.body)
+  }
+  nextTick(updateScrollProgress)
 })
+
+watch(() => route.path, () => nextTick(updateScrollProgress))
 
 onBeforeUnmount(() => {
   window.removeEventListener('scroll', onScroll)
+  window.removeEventListener('resize', updateScrollProgress)
+  bodyObserver?.disconnect()
   if (frame) cancelAnimationFrame(frame)
 })
 </script>
@@ -61,22 +77,21 @@ onBeforeUnmount(() => {
 <style scoped>
 .back-top {
   position: fixed;
-  right: 24px;
-  bottom: 24px;
+  right: var(--blog-backtop-right);
+  bottom: var(--blog-backtop-bottom);
   z-index: 30;
-  width: 56px;
-  height: 56px;
+  width: var(--blog-backtop-size);
+  height: var(--blog-backtop-size);
   display: grid;
   place-items: center;
 }
 
-/* 进度环：viewBox 与显示尺寸 1:1，圆心/半径/stroke 均为整数，边缘不产生半像素毛刺 */
+/* 进度环：保留描边外扩空间，并用 SVG 内部旋转，避免边缘半像素毛刺 */
 .progress-ring {
   position: absolute;
   inset: 0;
   width: 100%;
   height: 100%;
-  transform: rotate(-90deg);
   pointer-events: none;
   shape-rendering: geometricPrecision;
 }
@@ -96,7 +111,11 @@ onBeforeUnmount(() => {
 }
 
 .back-top-button {
-  position: relative;
+  position: absolute;
+  top: 50%;
+  left: 50%;
+  transform: translate(-50%, -50%);
+  box-sizing: border-box;
   cursor: pointer;
   width: 42px;
   height: 42px;
@@ -113,15 +132,13 @@ onBeforeUnmount(() => {
     color var(--blog-duration-fast, 150ms) var(--blog-ease, ease),
     background-color var(--blog-duration-fast, 150ms) var(--blog-ease, ease),
     border-color var(--blog-duration-fast, 150ms) var(--blog-ease, ease),
-    box-shadow var(--blog-duration-fast, 150ms) var(--blog-ease, ease),
-    transform var(--blog-duration-fast, 150ms) var(--blog-ease, ease);
+    box-shadow var(--blog-duration-fast, 150ms) var(--blog-ease, ease);
 }
 
 .back-top-button:hover {
   color: var(--vp-c-brand-1);
   border-color: var(--vp-c-brand-2);
   background-color: var(--vp-c-brand-soft);
-  transform: translateY(-1px);
 }
 
 .back-top-button:focus-visible {
@@ -149,17 +166,15 @@ onBeforeUnmount(() => {
 }
 
 @media (max-width: 639px) {
-  .back-top {
-    right: 16px;
-    bottom: calc(16px + env(safe-area-inset-bottom, 0px));
-    width: 52px;
-    height: 52px;
-  }
-
   .back-top-button {
-    width: 40px;
-    height: 40px;
+    width: 44px;
+    height: 44px;
   }
 }
 
+@media print {
+  .back-top {
+    display: none !important;
+  }
+}
 </style>

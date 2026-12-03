@@ -294,9 +294,8 @@ html.theme-transitioning #app {
 .copy-notice {
   position: fixed;
   z-index: 100;
-  right: 24px;
-  /* 回到顶部按钮：bottom 24 + height 56，这里再留 12px 间距 */
-  bottom: 92px;
+  right: var(--blog-backtop-right);
+  bottom: calc(var(--blog-backtop-bottom) + var(--blog-backtop-size) + var(--blog-backtop-gap));
   padding: 8px 14px;
   border: 1px solid var(--vp-c-brand-1);
   border-radius: var(--blog-radius-pill, 999px);
@@ -318,11 +317,4 @@ html.theme-transitioning #app {
   transform: translateY(6px);
 }
 
-@media (max-width: 639px) {
-  .copy-notice {
-    right: 16px;
-    /* 移动端回到顶部按钮：bottom 16 + height 52，再留 12px 间距 */
-    bottom: calc(80px + env(safe-area-inset-bottom, 0px));
-  }
-}
 </style>
