@@ -11,7 +11,7 @@ import {data} from './data/ABC谋杀案.data.js'
 ## 人物介绍
 
 | 人物                   | 身份                | 性格特点                                                    |
-|----------------------|-------------------|---------------------------------------------------------|
+|------------------------|---------------------|-------------------------------------------------------------|
 | 赫尔克里·波洛          | 比利时侦探          | 极度自信，注重细节，善于心理分析，对秩序和对称有强迫症般的执着 |
 | 亚瑟·黑斯廷斯          | 波洛的朋友兼助手    | 忠诚可靠但思维直接，常被表象迷惑，为读者提供普通人的视角      |
 | 亚历山大·波拿巴·卡斯特 | 连环杀手嫌疑人      | 表面温顺的书商，实则偏执狂，患有癫痫，自认为是"替天行道"       |
@@ -21,14 +21,13 @@ import {data} from './data/ABC谋杀案.data.js'
 
 ## 故事情节
 
-<timeline class='timeline'>
+<ul class='timeline'>
   <timeline-item
     v-for="e in data"
     :timestamp="e.timestamp"
     :type="e.type"
     :size="e.size"
-    :hollow="true"
-    placement="top">
+    :hollow="true">
     <h5 class='title'>{{e.title}}</h5>
     <ul>
       <li v-for="(v, k) in e.data">
@@ -37,7 +36,7 @@ import {data} from './data/ABC谋杀案.data.js'
       </li>
     </ul>
   </timeline-item>
-</timeline>
+</ul>
 
 ### 关键情节解析
 
