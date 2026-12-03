@@ -122,6 +122,8 @@ const readRaw = (relativePath) => {
 const stripInline = (text) => text
     .replace(/!\[[^\]]*\]\([^)]*\)/g, '')
     .replace(/\[([^\]]*)\]\([^)]*\)/g, '$1')
+    // VitePress 容器语法（::: tip / ::: code-group / :::）不进入摘要
+    .replace(/:::+[^\n]*/g, '')
     .replace(/[*_`>#]/g, '')
     .replace(/<[^>]+>/g, '')
     .replace(/\s+/g, ' ')
@@ -141,8 +143,8 @@ const readMeta = (relativePath) => {
     for (const line of body.split('\n')) {
         const text = line.trim()
         if (!text) continue
-        // 跳过标题、代码块、引用、表格、列表、图片、HTML 等非首段内容
-        if (/^(#{1,6}\s|```|>|\||<|!\[|---|[-*+]\s|\d+\.\s)/.test(text)) continue
+        // 跳过标题、代码块、VitePress 容器、引用、表格、列表、图片、HTML 等非首段内容
+        if (/^(#{1,6}\s|```|:::|>|\||<|!\[|---|[-*+]\s|\d+\.\s)/.test(text)) continue
         const plain = stripInline(text)
         if (!plain) continue
         excerpt = plain.length > FEATURED_CONFIG.excerptLength
