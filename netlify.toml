@@ -45,10 +45,11 @@
     Cache-Control = "public, max-age=3600"
 
 # ---------- 安全头 ----------
+# CSP 暂不强制下发：VitePress 动态 chunk / 第三方脚本依赖较多，
+# 确认各环境加载一致后再按实际资源白名单灰度启用，避免误拦首页交互脚本。
 [[headers]]
   for = "/*"
   [headers.values]
-    Content-Security-Policy = "default-src 'self'; base-uri 'self'; object-src 'none'; frame-ancestors 'none'; script-src 'self' 'unsafe-inline' https://hm.baidu.com https://cdnjs.cloudflare.com https://giscus.app; style-src 'self' 'unsafe-inline' https://cdnjs.cloudflare.com; img-src 'self' data: blob: https: http:; media-src 'self' https:; font-src 'self' data:; connect-src 'self' https://hm.baidu.com https://giscus.app; frame-src https://hm.baidu.com https://giscus.app https://player.bilibili.com https://www.bilibili.com https://www.youtube.com https://www.youtube-nocookie.com; worker-src 'self' blob:; form-action 'self'"
     Referrer-Policy = "strict-origin-when-cross-origin"
     X-Content-Type-Options = "nosniff"
     Permissions-Policy = "camera=(), microphone=(), geolocation=()"
