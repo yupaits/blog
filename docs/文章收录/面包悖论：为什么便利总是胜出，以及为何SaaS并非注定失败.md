@@ -2,7 +2,8 @@
 
 > 原文地址: [The bread paradox: why convenience always wins, and why SaaS isn’t doomed](https://www.joanwestenberg.com/p/the-bread-paradox-why-convenience)
 
-> 不，你不会自己编写 Jira 的代码
+::: info 不，你不会自己编写 Jira 的代码
+:::
 
 ![面包](/images/文章收录/面包悖论：为什么便利总是胜出，以及为何SaaS并非注定失败/面包.webp)
 
