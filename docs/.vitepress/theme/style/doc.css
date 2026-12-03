@@ -9,10 +9,10 @@
   margin: 2px 0 28px;
   padding: 0 0 20px;
   border-bottom: 1px solid var(--vp-c-divider);
-  font-size: clamp(26px, 2.4vw, 34px);
-  font-weight: 700;
-  line-height: 1.35;
-  letter-spacing: -0.3px;
+  font-size: var(--blog-fs-title);
+  font-weight: var(--blog-fw-bold);
+  line-height: var(--blog-lh-tight);
+  letter-spacing: var(--blog-ls-tight);
 }
 
 /* ---------- 正文排版 ---------- */
@@ -25,10 +25,10 @@
   margin: 44px 0 16px;
   padding: 0 0 0 14px;
   border-top: 0;
-  font-size: 22px;
-  font-weight: 600;
-  line-height: 1.5;
-  letter-spacing: -0.01em;
+  font-size: var(--blog-fs-3xl);
+  font-weight: var(--blog-fw-semibold);
+  line-height: var(--blog-lh-snug);
+  letter-spacing: var(--blog-ls-tight);
 }
 
 /* 与首页板块标题一致的小圆点，作为全站唯一的标题装饰 */
@@ -49,24 +49,24 @@
 
 .VPDoc .vp-doc h3 {
   margin: 32px 0 12px;
-  font-size: 18px;
-  line-height: 1.6;
-  letter-spacing: 0;
+  font-size: var(--blog-fs-2xl);
+  line-height: var(--blog-lh-base);
+  letter-spacing: var(--blog-ls-normal);
 }
 
 .VPDoc .vp-doc h4 {
   margin: 24px 0 10px;
-  font-size: 16px;
-  line-height: 1.6;
+  font-size: var(--blog-fs-xl);
+  line-height: var(--blog-lh-base);
 }
 
 .VPDoc .vp-doc p {
   margin: 18px 0;
-  line-height: 1.8;
+  line-height: var(--blog-lh-loose);
 }
 
 .VPDoc .vp-doc li {
-  line-height: 1.8;
+  line-height: var(--blog-lh-loose);
 }
 
 .VPDoc .vp-doc li + li {
@@ -80,7 +80,7 @@
 
 .VPDoc .vp-doc strong {
   color: var(--vp-c-text-1);
-  font-weight: 600;
+  font-weight: var(--blog-fw-semibold);
 }
 
 .VPDoc .vp-doc hr {
@@ -133,9 +133,9 @@
 }
 
 .VPDocAsideOutline .outline-title {
-  font-size: 12px;
-  font-weight: 600;
-  letter-spacing: 0.4px;
+  font-size: var(--blog-fs-sm);
+  font-weight: var(--blog-fw-semibold);
+  letter-spacing: var(--blog-ls-wider);
   color: var(--vp-c-text-3);
 }
 
@@ -143,7 +143,7 @@
   display: block;
   padding: 3px 0;
   color: var(--vp-c-text-2);
-  font-size: 13px;
+  font-size: var(--blog-fs-md);
   /* 26 + 3 + 3 = 32px，与默认行高一致：默认脚本按 offsetTop + 39 定位竖线，
      只有行高为 32px 时竖线才会和文字行框垂直居中，同时保证坐标是整数像素 */
   line-height: 26px;
@@ -156,7 +156,7 @@
 
 .VPDocAsideOutline .outline-link.active {
   color: var(--vp-c-brand-1);
-  font-weight: 500;
+  font-weight: var(--blog-fw-medium);
 }
 
 /* 沿用默认的滑动指示条：它挂在 .content 的左侧基准线上，所有层级共用同一个 x；
@@ -196,14 +196,14 @@
 
 .pager-link .desc {
   color: var(--vp-c-text-3);
-  font-size: 12px;
-  font-weight: 500;
+  font-size: var(--blog-fs-sm);
+  font-weight: var(--blog-fw-medium);
 }
 
 .pager-link .title {
   color: var(--vp-c-text-1);
-  font-size: 14px;
-  font-weight: 600;
+  font-size: var(--blog-fs-base);
+  font-weight: var(--blog-fw-semibold);
   transition: color var(--blog-duration-fast, 150ms) var(--blog-ease, ease);
 }
 
@@ -217,8 +217,8 @@
 }
 
 .edit-link-button {
-  font-size: 13px;
-  font-weight: 500;
+  font-size: var(--blog-fs-md);
+  font-weight: var(--blog-fw-medium);
 }
 
 /* ---------- 移动端正文 ---------- */
@@ -226,17 +226,17 @@
   .VPDoc .vp-doc > h1:first-child {
     margin-bottom: 20px;
     padding-bottom: 16px;
-    font-size: 24px;
+    font-size: var(--blog-fs-4xl);
   }
 
   .VPDoc .vp-doc h2 {
     margin-top: 36px;
-    font-size: 19px;
+    font-size: var(--blog-fs-2xl);
   }
 
   .VPDoc .vp-doc h3 {
     margin-top: 28px;
-    font-size: 17px;
+    font-size: var(--blog-fs-2xl);
   }
 
   .VPDoc .vp-doc p {

@@ -55,8 +55,8 @@ onBeforeUnmount(() => clearTimeout(copiedTimer))
   border-radius: var(--blog-radius-card, 12px);
   background-color: var(--vp-c-bg-soft);
   color: var(--vp-c-text-2);
-  font-size: 13.5px;
-  line-height: 1.9;
+  font-size: var(--blog-fs-md);
+  line-height: var(--blog-lh-loose);
 }
 
 .page-copyright p {
@@ -80,7 +80,7 @@ onBeforeUnmount(() => clearTimeout(copiedTimer))
 
 .page-copyright .label {
   color: var(--vp-c-text-1);
-  font-weight: 600;
+  font-weight: var(--blog-fw-semibold);
 }
 
 .page-copyright a {
@@ -99,8 +99,8 @@ onBeforeUnmount(() => clearTimeout(copiedTimer))
   border-radius: var(--blog-radius-pill, 999px);
   background-color: var(--vp-c-bg);
   color: var(--vp-c-text-2);
-  font-size: 11px;
-  line-height: 1.6;
+  font-size: var(--blog-fs-xs);
+  line-height: var(--blog-lh-base);
   cursor: pointer;
   transition: color var(--blog-duration-fast, 150ms) var(--blog-ease, ease),
     border-color var(--blog-duration-fast, 150ms) var(--blog-ease, ease);
@@ -119,7 +119,7 @@ onBeforeUnmount(() => clearTimeout(copiedTimer))
 @media (max-width: 639px) {
   .page-copyright {
     padding: 14px 16px;
-    font-size: 13px;
+    font-size: var(--blog-fs-md);
   }
 }
 </style>

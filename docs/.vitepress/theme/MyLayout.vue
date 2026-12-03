@@ -301,7 +301,7 @@ html.theme-transitioning #app {
   border-radius: var(--blog-radius-pill, 999px);
   background-color: var(--vp-c-bg);
   color: var(--vp-c-brand-1);
-  font-size: 12px;
+  font-size: var(--blog-fs-sm);
   box-shadow: var(--blog-shadow-card, none);
 }
 

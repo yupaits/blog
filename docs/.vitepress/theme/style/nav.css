@@ -12,9 +12,9 @@
 /* ---------- 顶部导航 ---------- */
 .VPNavBarTitle .title {
   gap: 10px;
-  font-size: 15.5px;
-  font-weight: 600;
-  letter-spacing: 0.2px;
+  font-size: var(--blog-fs-lg);
+  font-weight: var(--blog-fw-semibold);
+  letter-spacing: var(--blog-ls-wide);
 }
 
 /* 侧栏页：品牌区底边线横在侧栏与导航之间，去掉后由侧栏背景自然衔接 */
@@ -38,7 +38,7 @@
 .VPNavBarMenuLink {
   position: relative;
   color: var(--vp-c-text-2);
-  font-weight: 500;
+  font-weight: var(--blog-fw-medium);
   transition: color var(--blog-duration-fast, 150ms) var(--blog-ease, ease);
 }
 
@@ -77,7 +77,7 @@
 
 .VPNavBarMenuLink.active {
   color: var(--vp-c-brand-1);
-  font-weight: 600;
+  font-weight: var(--blog-fw-semibold);
 }
 
 /* 导航底部不再画分割线，靠毛玻璃背景与正文区分层次 */
@@ -110,12 +110,12 @@ body .VPNavBar .divider-line {
 .VPNavBarMenuGroup.active .text,
 .VPMenuLink .active,
 .VPSidebarItem.is-link.is-active .VPLink .text {
-  font-weight: 600;
+  font-weight: var(--blog-fw-semibold);
 }
 
 /* 导航栏下拉菜单分组标题 */
 .VPMenuGroup .title {
-  font-size: 11px;
+  font-size: var(--blog-fs-xs);
   color: var(--vp-c-text-3);
 }
 
@@ -164,8 +164,8 @@ body .VPNavBar .divider-line {
 }
 
 #local-search .DocSearch-Button-Placeholder {
-  font-size: 13px;
-  font-weight: 500;
+  font-size: var(--blog-fs-md);
+  font-weight: var(--blog-fw-medium);
 }
 
 /* 快捷键提示拆成两枚独立小键帽 */
@@ -204,7 +204,7 @@ body .VPLocalSearchBox .search-bar {
 }
 
 body .VPLocalSearchBox .search-input {
-  font-size: 14px;
+  font-size: var(--blog-fs-base);
 }
 
 body .VPLocalSearchBox .result {
@@ -243,17 +243,17 @@ body .VPLocalSearchBox .result.selected {
 
 .VPSidebarItem.level-0 > .item > .text {
   padding: 6px 0;
-  font-size: 13px;
-  font-weight: 600;
+  font-size: var(--blog-fs-md);
+  font-weight: var(--blog-fw-semibold);
   line-height: 20px;
-  letter-spacing: 0.3px;
+  letter-spacing: var(--blog-ls-wider);
   color: var(--vp-c-text-1);
 }
 
 /* 条目：密度适中，长标题允许换行而不是被裁掉 */
 .VPSidebarItem .text {
   padding: 5px 0;
-  font-size: 13.5px;
+  font-size: var(--blog-fs-md);
   line-height: 21px;
   overflow-wrap: anywhere;
 }
@@ -307,7 +307,7 @@ body .VPLocalSearchBox .result.selected {
 
 .VPSidebarItem:not(.level-0).is-active > .item > .link > .text {
   color: var(--vp-c-brand-1);
-  font-weight: 500;
+  font-weight: var(--blog-fw-medium);
 }
 
 /* hover 只做轻底色 + 正文文字色，避免和选中态的品牌色混淆；
@@ -342,7 +342,7 @@ body .VPLocalSearchBox .result.selected {
 }
 
 .VPSidebarItem .caret-icon {
-  font-size: 16px;
+  font-size: var(--blog-fs-xl);
   transition: transform var(--blog-duration, 250ms) var(--blog-ease, ease);
 }
 
@@ -381,8 +381,8 @@ body .VPLocalSearchBox .result.selected {
   }
 
   .VPNavScreenMenuLink {
-    font-size: 15px;
-    font-weight: 500;
+    font-size: var(--blog-fs-lg);
+    font-weight: var(--blog-fw-medium);
   }
 
   .VPNavScreenMenuLink:hover {

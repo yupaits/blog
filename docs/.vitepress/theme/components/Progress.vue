@@ -26,14 +26,14 @@ const {label, width, labelWidth, percent} = defineProps(['label', 'width', 'labe
 
 .progress-label {
   text-align: right;
-  font-size: 13px;
+  font-size: var(--blog-fs-md);
   color: var(--vp-c-text-1);
 }
 
 .percentage-label {
   min-width: 48px;
   text-align: right;
-  font-size: 12px;
+  font-size: var(--blog-fs-sm);
   color: var(--vp-c-text-1);
 }
 

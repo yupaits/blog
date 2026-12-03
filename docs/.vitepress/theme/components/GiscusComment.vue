@@ -101,7 +101,7 @@ onBeforeUnmount(() => {
   padding: 20px;
   border-top: 1px solid var(--vp-c-divider);
   color: var(--vp-c-text-3);
-  font-size: 13px;
+  font-size: var(--blog-fs-md);
 }
 
 .comment-spinner {
@@ -123,7 +123,7 @@ onBeforeUnmount(() => {
   border-radius: var(--blog-radius-pill, 999px);
   background-color: var(--vp-c-bg);
   color: var(--vp-c-brand-1);
-  font-size: 12px;
+  font-size: var(--blog-fs-sm);
   cursor: pointer;
 }
 

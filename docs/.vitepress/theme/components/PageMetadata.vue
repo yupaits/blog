@@ -35,8 +35,8 @@ const readTime = computed(() => readingTime.value.minutes)
   align-items: center;
   gap: 6px 10px;
   margin: 0 0 14px;
-  font-size: 12.5px;
-  line-height: 1.6;
+  font-size: var(--blog-fs-md);
+  line-height: var(--blog-lh-base);
   font-variant-numeric: tabular-nums;
   color: var(--vp-c-text-2);
 }
@@ -48,8 +48,8 @@ const readTime = computed(() => readingTime.value.minutes)
   padding: 0 10px;
   border-radius: var(--blog-radius-pill, 999px);
   background-color: var(--vp-c-brand-soft);
-  font-size: 12px;
-  letter-spacing: 0.2px;
+  font-size: var(--blog-fs-sm);
+  letter-spacing: var(--blog-ls-wide);
   transition: background-color var(--blog-duration-fast, 150ms) var(--blog-ease, ease),
     color var(--blog-duration-fast, 150ms) var(--blog-ease, ease);
 }
@@ -57,7 +57,7 @@ const readTime = computed(() => readingTime.value.minutes)
 /* #doc-before 可能不在 .vp-doc 内，用 .page-meta 祖先提高特异性即可 */
 .page-meta .page-meta-category {
   color: var(--vp-c-brand-1);
-  font-weight: 600;
+  font-weight: var(--blog-fw-semibold);
   text-decoration: none;
 }
 
@@ -99,7 +99,7 @@ const readTime = computed(() => readingTime.value.minutes)
   border: 1px solid var(--vp-c-divider);
   border-radius: var(--blog-radius-card, 12px);
   background-color: var(--vp-c-bg-soft);
-  font-size: 11.5px;
+  font-size: var(--blog-fs-xs);
 }
 
 .page-meta.page-meta-aside .page-meta-category {
@@ -107,7 +107,7 @@ const readTime = computed(() => readingTime.value.minutes)
   justify-self: start;
   height: 22px;
   padding: 0 8px;
-  font-size: 11.5px;
+  font-size: var(--blog-fs-xs);
 }
 
 .page-meta.page-meta-aside .page-meta-item {
@@ -149,7 +149,7 @@ const readTime = computed(() => readingTime.value.minutes)
 
 @media (max-width: 639px) {
   .page-meta {
-    font-size: 12px;
+    font-size: var(--blog-fs-sm);
     gap: 6px 8px;
     margin-bottom: 12px;
   }

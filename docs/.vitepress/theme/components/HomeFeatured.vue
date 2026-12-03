@@ -286,7 +286,7 @@ const moveFocus = (index, delta) => {
   position: absolute;
   right: -18px;
   bottom: -34px;
-  font-size: 130px;
+  font-size: var(--blog-fs-display);
   line-height: 1;
   color: var(--vp-c-brand-1);
   opacity: 0.08;
@@ -316,10 +316,10 @@ const moveFocus = (index, delta) => {
   -webkit-line-clamp: 2;
   margin: 0;
   overflow: hidden;
-  font-size: 19px;
-  font-weight: 700;
-  line-height: 1.5;
-  letter-spacing: 0.2px;
+  font-size: var(--blog-fs-2xl);
+  font-weight: var(--blog-fw-bold);
+  line-height: var(--blog-lh-snug);
+  letter-spacing: var(--blog-ls-wide);
   overflow-wrap: break-word;
   color: var(--vp-c-text-1);
 }
@@ -337,8 +337,8 @@ const moveFocus = (index, delta) => {
   -webkit-box-orient: vertical;
   margin: 0;
   overflow: hidden;
-  font-size: 14px;
-  line-height: 1.8;
+  font-size: var(--blog-fs-base);
+  line-height: var(--blog-lh-loose);
   color: var(--vp-c-text-2);
 }
 
@@ -349,9 +349,9 @@ const moveFocus = (index, delta) => {
   gap: 6px;
   align-self: flex-start;
   margin-top: auto;
-  font-size: 13px;
-  font-weight: 600;
-  line-height: 1.6;
+  font-size: var(--blog-fs-md);
+  font-weight: var(--blog-fw-semibold);
+  line-height: var(--blog-lh-base);
   color: var(--vp-c-brand-1);
 }
 
@@ -407,10 +407,10 @@ const moveFocus = (index, delta) => {
   padding: var(--blog-space-2, 8px) var(--blog-space-2, 8px) 0;
   background-color: var(--vp-c-bg);
   border-bottom: 1px solid var(--vp-c-divider);
-  font-size: 11px;
-  font-weight: 600;
-  line-height: 1.6;
-  letter-spacing: 0.5px;
+  font-size: var(--blog-fs-xs);
+  font-weight: var(--blog-fw-semibold);
+  line-height: var(--blog-lh-base);
+  letter-spacing: var(--blog-ls-wider);
   color: var(--vp-c-text-3);
 }
 
@@ -452,9 +452,9 @@ const moveFocus = (index, delta) => {
 
 .item-index {
   padding-top: 2px;
-  font-size: 12px;
-  font-weight: 700;
-  line-height: 1.5;
+  font-size: var(--blog-fs-sm);
+  font-weight: var(--blog-fw-bold);
+  line-height: var(--blog-lh-snug);
   font-variant-numeric: tabular-nums;
   color: var(--vp-c-text-3);
 }
@@ -471,9 +471,9 @@ const moveFocus = (index, delta) => {
 }
 
 .item-title {
-  font-size: 13.5px;
-  font-weight: 600;
-  line-height: 1.55;
+  font-size: var(--blog-fs-md);
+  font-weight: var(--blog-fw-semibold);
+  line-height: var(--blog-lh-base);
   color: var(--vp-c-text-1);
   overflow: hidden;
   text-overflow: ellipsis;
@@ -485,8 +485,8 @@ const moveFocus = (index, delta) => {
 }
 
 .item-sub {
-  font-size: 11.5px;
-  line-height: 1.5;
+  font-size: var(--blog-fs-xs);
+  line-height: var(--blog-lh-snug);
   overflow: hidden;
   text-overflow: ellipsis;
   white-space: nowrap;
@@ -550,13 +550,13 @@ const moveFocus = (index, delta) => {
   }
 
   .detail-title {
-    font-size: 18px;
-    line-height: 1.55;
+    font-size: var(--blog-fs-2xl);
+    line-height: var(--blog-lh-base);
   }
 
   .detail-note {
-    font-size: 13px;
-    line-height: 1.75;
+    font-size: var(--blog-fs-md);
+    line-height: var(--blog-lh-relaxed);
   }
 
   .featured-item {

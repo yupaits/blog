@@ -76,7 +76,7 @@ const share = async () => {
   border-radius: var(--blog-radius-pill, 999px);
   background-color: var(--vp-c-bg);
   color: var(--vp-c-text-2);
-  font-size: 13px;
+  font-size: var(--blog-fs-md);
   line-height: 1;
   cursor: pointer;
   transition: border-color var(--blog-duration-fast, 150ms) var(--blog-ease, ease),

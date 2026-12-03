@@ -14,7 +14,7 @@ a.link-btn {
   padding: 5px 10px;
   height: 16px;
   line-height: 16px;
-  font-size: 12px;
+  font-size: var(--blog-fs-sm);
   white-space: nowrap;
 }
 

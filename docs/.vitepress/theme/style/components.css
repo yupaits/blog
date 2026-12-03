@@ -11,7 +11,7 @@
     --tl-line: var(--vp-c-divider);
     --tl-node: var(--vp-c-brand-1);
     /* 与正文共用同一套字族，避免局部回退到其它字体 */
-    font-family: var(--vp-font-family-base);
+    font-family: var(--blog-font-sans);
     list-style: none;
     margin: 24px 0;
     padding: 0;
@@ -102,10 +102,10 @@
 
 .vp-doc .timeline-item__timestamp {
     margin-bottom: 6px;
-    font-size: 12px;
+    font-size: var(--blog-fs-sm);
     line-height: 20px;
-    font-weight: 500;
-    letter-spacing: 0.01em;
+    font-weight: var(--blog-fw-medium);
+    letter-spacing: var(--blog-ls-wide);
     /* 等宽数字，避免“次日上午/12:00”这类时间文案切换时左右跳动 */
     font-variant-numeric: tabular-nums;
     color: var(--vp-c-text-2);
@@ -118,10 +118,10 @@
 .vp-doc .timeline .title {
     margin: 0 0 6px;
     font-family: var(--blog-font-heading);
-    font-size: 16px;
-    font-weight: 600;
-    line-height: 1.6;
-    letter-spacing: 0;
+    font-size: var(--blog-fs-xl);
+    font-weight: var(--blog-fw-semibold);
+    line-height: var(--blog-lh-base);
+    letter-spacing: var(--blog-ls-normal);
     color: var(--vp-c-text-1);
 }
 
@@ -134,7 +134,7 @@
 .vp-doc .timeline .timeline-item__content ul li {
     margin: 6px 0;
     list-style: none;
-    line-height: 1.8;
+    line-height: var(--blog-lh-loose);
 }
 
 /* 标签与内容分列：内容换行后与首行文字左对齐（悬挂缩进），不回到标签下方 */
@@ -145,10 +145,10 @@
 
 .vp-doc .timeline .label {
     flex: none;
-    font-size: 13px;
-    font-weight: 400;
+    font-size: var(--blog-fs-md);
+    font-weight: var(--blog-fw-regular);
     line-height: inherit;
-    letter-spacing: 0.01em;
+    letter-spacing: var(--blog-ls-wide);
     white-space: nowrap;
     color: var(--vp-c-text-2);
 }
@@ -157,7 +157,7 @@
     flex: 1 1 auto;
     min-width: 0;
     overflow-wrap: anywhere;
-    font-weight: 400;
+    font-weight: var(--blog-fw-regular);
     color: var(--vp-c-text-1);
 }
 
@@ -171,7 +171,7 @@
     }
 
     .vp-doc .timeline .title {
-        font-size: 16px;
+        font-size: var(--blog-fs-xl);
     }
 }
 
@@ -199,9 +199,9 @@ body .VPFooter .container {
 
 body .VPFooter .message,
 body .VPFooter .copyright {
-  font-size: 13px;
-  font-weight: 400;
-  line-height: 1.8;
+  font-size: var(--blog-fs-md);
+  font-weight: var(--blog-fw-regular);
+  line-height: var(--blog-lh-loose);
   color: var(--vp-c-text-2);
 }
 
@@ -255,7 +255,7 @@ body .VPFooter a:focus-visible {
 
   body .VPFooter .message,
   body .VPFooter .copyright {
-    font-size: 12.5px;
-    line-height: 1.75;
+    font-size: var(--blog-fs-md);
+    line-height: var(--blog-lh-relaxed);
   }
 }

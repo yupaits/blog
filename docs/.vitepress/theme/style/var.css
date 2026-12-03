@@ -68,7 +68,42 @@
         monospace;
     /* 行内代码与代码块统一为正文的 0.85，行高收紧到 1.6 */
     --vp-code-font-size: 0.85em;
-    --vp-code-line-height: 1.6;
+    --vp-code-line-height: var(--blog-lh-base);
+    --blog-font-mono: var(--vp-font-family-mono);
+
+    /* 字号：UI 刻度 + 文章标题/巨型数字，组件只从这里取值 */
+    --blog-fs-2xs: 10px;
+    --blog-fs-xs: 11px;
+    --blog-fs-sm: 12px;
+    --blog-fs-md: 13px;
+    --blog-fs-base: 14px;
+    --blog-fs-lg: 15px;
+    --blog-fs-xl: 16px;
+    --blog-fs-2xl: 18px;
+    --blog-fs-3xl: 22px;
+    --blog-fs-4xl: 24px;
+    --blog-fs-title: clamp(26px, 2.4vw, 34px);
+    --blog-fs-display: clamp(72px, 10vw, 130px);
+
+    /* 字重：全站只保留 4 档，避免 450/550 之类的随意值 */
+    --blog-fw-regular: 400;
+    --blog-fw-medium: 500;
+    --blog-fw-semibold: 600;
+    --blog-fw-bold: 700;
+
+    /* 行高：按文本密度分级，替换零散的 1.55/1.65/1.7 */
+    --blog-lh-tight: 1.35;
+    --blog-lh-snug: 1.5;
+    --blog-lh-base: 1.6;
+    --blog-lh-relaxed: 1.75;
+    --blog-lh-loose: 1.8;
+
+    /* 字距：标题收紧、小标签微量放宽 */
+    --blog-ls-display: -0.02em;
+    --blog-ls-tight: -0.01em;
+    --blog-ls-normal: 0;
+    --blog-ls-wide: 0.2px;
+    --blog-ls-wider: 0.4px;
 }
 
 /* 代码优先保证辨识度：关闭连字与上下文替换，避免 != / => 被连成图形 */
@@ -80,9 +115,16 @@
     font-feature-settings: "liga" 0, "calt" 0;
 }
 
-/* 标题使用紧凑字面栈，中文标题跟随系统黑体 */
-.VPDoc .vp-doc :is(h1, h2, h3, h4, h5, h6) {
+/* 全站标题统一使用紧凑字面栈，中文标题跟随系统黑体 */
+:is(h1, h2, h3, h4, h5, h6) {
     font-family: var(--blog-font-heading);
+    letter-spacing: var(--blog-ls-tight);
+}
+
+body {
+    font-family: var(--blog-font-sans);
+    font-weight: var(--blog-fw-regular);
+    line-height: var(--blog-lh-base);
 }
 
 /* 链接文本去除下划线（hover 反馈由 doc.css 统一处理） */

@@ -15,14 +15,14 @@
   border-radius: var(--blog-radius-card, 12px);
   background-color: var(--vp-c-bg-soft);
   color: var(--vp-c-text-2);
-  font-size: 13px;
-  line-height: 1.8;
+  font-size: var(--blog-fs-md);
+  line-height: var(--blog-lh-loose);
 }
 
 .comment-rule h4 {
   margin: 0 0 6px;
-  font-size: 14px;
-  font-weight: 600;
+  font-size: var(--blog-fs-base);
+  font-weight: var(--blog-fw-semibold);
   color: var(--vp-c-text-1);
 }
 

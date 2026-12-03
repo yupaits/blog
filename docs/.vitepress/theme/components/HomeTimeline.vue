@@ -174,9 +174,9 @@ const formatDay = (seconds) => formatCnDate(seconds, 'M/DD')
   border: 1px solid var(--vp-c-divider);
   border-radius: var(--blog-radius-pill, 999px);
   background-color: var(--vp-c-bg-soft);
-  font-size: 12px;
-  font-weight: 400;
-  letter-spacing: 0;
+  font-size: var(--blog-fs-sm);
+  font-weight: var(--blog-fw-regular);
+  letter-spacing: var(--blog-ls-normal);
   color: var(--vp-c-text-2);
   cursor: pointer;
   transition: border-color var(--blog-duration-fast, 150ms) var(--blog-ease, ease),
@@ -229,8 +229,8 @@ const formatDay = (seconds) => formatCnDate(seconds, 'M/DD')
   border: none;
   outline: none;
   background: transparent;
-  font-size: 13px;
-  line-height: 1.5;
+  font-size: var(--blog-fs-md);
+  line-height: var(--blog-lh-snug);
   color: var(--vp-c-text-1);
 }
 
@@ -250,7 +250,7 @@ const formatDay = (seconds) => formatCnDate(seconds, 'M/DD')
   border-radius: 50%;
   background-color: var(--vp-c-bg-elv);
   color: var(--vp-c-text-2);
-  font-size: 13px;
+  font-size: var(--blog-fs-md);
   line-height: 1;
   cursor: pointer;
   transition: color var(--blog-duration-fast, 150ms) var(--blog-ease, ease),
@@ -279,8 +279,8 @@ const formatDay = (seconds) => formatCnDate(seconds, 'M/DD')
   border-left: 3px solid var(--vp-c-brand-1);
   border-radius: var(--blog-radius, 8px);
   background-color: var(--vp-c-brand-soft);
-  font-size: 13px;
-  line-height: 1.6;
+  font-size: var(--blog-fs-md);
+  line-height: var(--blog-lh-base);
   color: var(--vp-c-text-2);
 }
 
@@ -291,7 +291,7 @@ const formatDay = (seconds) => formatCnDate(seconds, 'M/DD')
 .timeline-filter button {
   border: none;
   background: transparent;
-  font-size: 12px;
+  font-size: var(--blog-fs-sm);
   color: var(--vp-c-brand-1);
   text-decoration: underline;
   cursor: pointer;
@@ -354,9 +354,9 @@ const formatDay = (seconds) => formatCnDate(seconds, 'M/DD')
 
 .year-label {
   min-width: 44px;
-  font-size: 16px;
-  font-weight: 700;
-  line-height: 1.4;
+  font-size: var(--blog-fs-xl);
+  font-weight: var(--blog-fw-bold);
+  line-height: var(--blog-lh-snug);
   color: var(--vp-c-brand-1);
   font-variant-numeric: tabular-nums;
   transition: color var(--blog-duration-fast, 150ms) var(--blog-ease, ease);
@@ -423,7 +423,7 @@ const formatDay = (seconds) => formatCnDate(seconds, 'M/DD')
   margin: 0;
   padding: 4px var(--blog-space-2, 8px);
   border-radius: var(--blog-radius, 8px);
-  font-size: 13.5px;
+  font-size: var(--blog-fs-md);
   transition: background-color var(--blog-duration-fast, 150ms) var(--blog-ease, ease);
 }
 
@@ -434,8 +434,8 @@ const formatDay = (seconds) => formatCnDate(seconds, 'M/DD')
 .post-date {
   flex: none;
   width: 40px;
-  font-size: 11.5px;
-  line-height: 1.6;
+  font-size: var(--blog-fs-xs);
+  line-height: var(--blog-lh-base);
   color: var(--vp-c-text-3);
   font-variant-numeric: tabular-nums;
   transition: color var(--blog-duration-fast, 150ms) var(--blog-ease, ease);
@@ -449,13 +449,13 @@ const formatDay = (seconds) => formatCnDate(seconds, 'M/DD')
 .post-title {
   flex: 1 1 auto;
   min-width: 0;
-  line-height: 1.6;
+  line-height: var(--blog-lh-base);
   overflow-wrap: anywhere;
 }
 
 .post-hit {
   color: var(--vp-c-brand-1);
-  font-weight: 600;
+  font-weight: var(--blog-fw-semibold);
   text-decoration: underline;
   text-underline-offset: 3px;
 }
@@ -467,7 +467,7 @@ const formatDay = (seconds) => formatCnDate(seconds, 'M/DD')
   padding: 0 8px;
   border-radius: var(--blog-radius-pill, 999px);
   background-color: var(--vp-c-bg-elv);
-  font-size: 11px;
+  font-size: var(--blog-fs-xs);
   line-height: 20px;
   color: var(--vp-c-text-3);
   overflow-wrap: anywhere;
@@ -486,7 +486,7 @@ const formatDay = (seconds) => formatCnDate(seconds, 'M/DD')
   border-radius: var(--blog-radius-card, 12px);
   background-color: var(--vp-c-bg-soft);
   text-align: center;
-  font-size: 13px;
+  font-size: var(--blog-fs-md);
   color: var(--vp-c-text-2);
 }
 
@@ -525,7 +525,7 @@ const formatDay = (seconds) => formatCnDate(seconds, 'M/DD')
   .post-row {
     min-height: 38px;
     padding: 7px var(--blog-space-2, 8px);
-    font-size: 13px;
+    font-size: var(--blog-fs-md);
   }
 
   .post-date {

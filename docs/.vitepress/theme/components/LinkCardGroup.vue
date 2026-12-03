@@ -52,10 +52,10 @@ const linkGroup = (groupItem) => {
   border-radius: 0;
   background-color: transparent;
   color: var(--vp-c-text-1);
-  font-size: 18px;
-  font-weight: 600;
-  line-height: 1.5;
-  letter-spacing: -0.01em;
+  font-size: var(--blog-fs-2xl);
+  font-weight: var(--blog-fw-semibold);
+  line-height: var(--blog-lh-snug);
+  letter-spacing: var(--blog-ls-tight);
 }
 
 .link-card-group .card-group-title::before {

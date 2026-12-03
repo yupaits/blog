@@ -27,7 +27,7 @@
   border-radius: 5px;
   background-color: var(--vp-c-bg-soft);
   color: var(--vp-c-text-1);
-  font-size: 0.85em;
+  font-size: var(--vp-code-font-size);
 }
 
 /* ---------- 代码块 ---------- */
@@ -124,10 +124,10 @@
   border-radius: var(--blog-radius-pill, 999px);
   background-color: var(--vp-c-bg-elv);
   color: var(--vp-c-text-3);
-  font-size: 11px;
-  font-weight: 500;
-  letter-spacing: 0.4px;
-  line-height: 1.6;
+  font-size: var(--blog-fs-xs);
+  font-weight: var(--blog-fw-medium);
+  letter-spacing: var(--blog-ls-wider);
+  line-height: var(--blog-lh-base);
   text-transform: uppercase;
   transition: opacity var(--blog-duration-fast, 150ms) var(--blog-ease, ease);
 }
@@ -188,8 +188,8 @@
 }
 
 .vp-code-group .tabs label {
-  font-size: 12px;
-  font-weight: 500;
+  font-size: var(--blog-fs-sm);
+  font-weight: var(--blog-fw-medium);
 }
 
 /* 内部代码块继承的下边距会在容器底部露出 16px 页面底色，形成白条 */
@@ -206,6 +206,8 @@
 /* 提示框背景颜色 */
 :root {
   --vp-custom-block-tip-bg: var(--vp-c-green-soft);
+  --vp-custom-block-font-size: var(--blog-fs-base);
+  --vp-custom-block-code-font-size: var(--blog-fs-md);
 }
 
 .VPDoc .vp-doc .custom-block {
@@ -214,8 +216,8 @@
   border-left-width: 3px;
   border-radius: var(--blog-radius, 8px);
   background-color: var(--vp-c-bg-soft);
-  font-size: 14.5px;
-  line-height: 1.75;
+  font-size: var(--blog-fs-base);
+  line-height: var(--blog-lh-relaxed);
 }
 
 .VPDoc .vp-doc .custom-block.tip {
@@ -233,7 +235,7 @@
 .VPDoc .vp-doc .custom-block-title {
   margin-bottom: 6px;
   color: var(--vp-c-text-1);
-  font-weight: 600;
+  font-weight: var(--blog-fw-semibold);
 }
 
 .VPDoc .vp-doc .custom-block p:first-child {
@@ -289,7 +291,7 @@
   border: 0;
   border-collapse: collapse;
   display: table;
-  font-size: 14px;
+  font-size: var(--blog-fs-base);
 }
 
 .VPDoc .vp-doc table th,
@@ -299,12 +301,12 @@
   border-bottom: 1px solid var(--vp-c-divider);
   text-align: left;
   vertical-align: top;
-  line-height: 1.65;
+  line-height: var(--blog-lh-relaxed);
 }
 
 .VPDoc .vp-doc table th {
   background-color: var(--vp-c-bg-soft);
-  font-weight: 600;
+  font-weight: var(--blog-fw-semibold);
   color: var(--vp-c-text-1);
   white-space: nowrap;
 }
@@ -338,8 +340,8 @@
 .VPDoc .vp-doc .vp-figure figcaption {
   margin-top: 10px;
   text-align: center;
-  font-size: 12.5px;
-  line-height: 1.6;
+  font-size: var(--blog-fs-md);
+  line-height: var(--blog-lh-base);
   color: var(--vp-c-text-2);
 }
 
@@ -362,13 +364,13 @@
   padding-top: 20px;
   border-top: 1px solid var(--vp-c-divider);
   color: var(--vp-c-text-2);
-  font-size: 14px;
+  font-size: var(--blog-fs-base);
 }
 
 .VPDoc .vp-doc sup.footnote-ref a {
   padding: 0 3px;
   border-bottom: 0;
-  font-size: 11px;
+  font-size: var(--blog-fs-xs);
 }
 
 /* ---------- 视频按需加载占位按钮 ---------- */
@@ -384,7 +386,7 @@
   border-radius: 8px;
   background-color: var(--vp-c-bg-soft);
   color: var(--vp-c-brand-1);
-  font-size: 14px;
+  font-size: var(--blog-fs-base);
   cursor: pointer;
 }
 

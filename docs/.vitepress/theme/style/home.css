@@ -53,12 +53,12 @@
 
 .VPHero .name,
 .VPHero .text {
-  letter-spacing: -0.9px;
+  letter-spacing: var(--blog-ls-display);
 }
 
 .VPHero .tagline {
   color: var(--vp-c-text-2);
-  letter-spacing: 0.2px;
+  letter-spacing: var(--blog-ls-wide);
 }
 
 .VPHero .actions {
@@ -70,8 +70,8 @@
   padding: 0 20px;
   border-radius: var(--blog-radius-pill, 999px);
   line-height: 38px;
-  font-size: 14px;
-  font-weight: 500;
+  font-size: var(--blog-fs-base);
+  font-weight: var(--blog-fw-medium);
   transition: background-color var(--blog-duration-fast, 150ms) var(--blog-ease, ease),
     color var(--blog-duration-fast, 150ms) var(--blog-ease, ease),
     border-color var(--blog-duration-fast, 150ms) var(--blog-ease, ease),
@@ -139,10 +139,10 @@
   margin: 0 0 var(--blog-space-4, 16px);
   padding: 0;
   border: none;
-  font-size: 17px;
-  font-weight: 600;
-  line-height: 1.4;
-  letter-spacing: 0.2px;
+  font-size: var(--blog-fs-2xl);
+  font-weight: var(--blog-fw-semibold);
+  line-height: var(--blog-lh-snug);
+  letter-spacing: var(--blog-ls-wide);
   color: var(--vp-c-text-1);
 }
 
@@ -160,10 +160,10 @@
 
 .home-sections .home-title small {
   margin-left: var(--blog-space-2, 8px);
-  font-size: 12px;
-  font-weight: 400;
-  line-height: 1.7;
-  letter-spacing: 0;
+  font-size: var(--blog-fs-sm);
+  font-weight: var(--blog-fw-regular);
+  line-height: var(--blog-lh-relaxed);
+  letter-spacing: var(--blog-ls-normal);
   color: var(--vp-c-text-3);
 }
 
@@ -187,8 +187,8 @@
 
 .home-muted {
   color: var(--vp-c-text-2);
-  font-size: 12px;
-  line-height: 1.6;
+  font-size: var(--blog-fs-sm);
+  line-height: var(--blog-lh-base);
 }
 
 .home-sections a:focus-visible,
@@ -206,7 +206,7 @@
   border-radius: var(--blog-radius-pill, 999px);
   background-color: var(--vp-c-bg-elv);
   color: var(--vp-c-text-2);
-  font-size: 12px;
+  font-size: var(--blog-fs-sm);
   white-space: nowrap;
 }
 
@@ -222,9 +222,9 @@
   border-radius: var(--blog-radius-pill, 999px);
   background-color: var(--vp-c-bg-elv);
   white-space: nowrap;
-  font-size: 11.5px;
-  font-weight: 600;
-  line-height: 1.5;
+  font-size: var(--blog-fs-xs);
+  font-weight: var(--blog-fw-semibold);
+  line-height: var(--blog-lh-snug);
   font-variant-numeric: tabular-nums;
   color: var(--vp-c-text-2);
   transition: background-color var(--blog-duration-fast, 150ms) var(--blog-ease, ease),
@@ -233,8 +233,8 @@
 
 .home-count-unit {
   margin-left: 1px;
-  font-size: 10px;
-  font-weight: 400;
+  font-size: var(--blog-fs-2xs);
+  font-weight: var(--blog-fw-regular);
   opacity: 0.65;
 }
 
@@ -246,13 +246,13 @@
 
   .VPHero .name,
   .VPHero .text {
-    letter-spacing: -0.6px;
+    letter-spacing: var(--blog-ls-display);
   }
 
   .VPHero .tagline {
     padding-top: 10px;
-    font-size: 16px;
-    line-height: 1.7;
+    font-size: var(--blog-fs-xl);
+    line-height: var(--blog-lh-relaxed);
   }
 
   .VPHero .actions {
@@ -263,7 +263,7 @@
     height: 38px;
     padding: 0 18px;
     line-height: 36px;
-    font-size: 13.5px;
+    font-size: var(--blog-fs-md);
   }
 }
 
@@ -302,7 +302,7 @@
   border: 1px solid var(--vp-c-divider);
   border-radius: var(--blog-radius-pill, 999px);
   background-color: var(--vp-c-bg-soft);
-  font-size: 12px;
+  font-size: var(--blog-fs-sm);
   line-height: 1;
   color: var(--vp-c-text-2);
   cursor: pointer;
@@ -320,7 +320,7 @@
   border-color: var(--vp-c-brand-1);
   background-color: var(--vp-c-brand-soft);
   color: var(--vp-c-brand-1);
-  font-weight: 600;
+  font-weight: var(--blog-fw-semibold);
 }
 
 .home-sections .chip-count {
@@ -330,14 +330,14 @@
   margin-left: 1px;
   padding-left: 7px;
   border-left: 1px solid var(--vp-c-divider);
-  font-size: 11px;
-  font-weight: 400;
+  font-size: var(--blog-fs-xs);
+  font-weight: var(--blog-fw-regular);
   font-variant-numeric: tabular-nums;
   color: var(--vp-c-text-2);
 }
 
 .home-sections .chip-unit {
-  font-size: 10px;
+  font-size: var(--blog-fs-2xs);
   opacity: 0.75;
 }
 

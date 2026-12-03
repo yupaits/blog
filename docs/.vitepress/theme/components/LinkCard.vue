@@ -435,9 +435,9 @@ onBeforeUnmount(hideTip)
   flex: 1;
   min-width: 0;
   overflow: hidden;
-  font-size: 15px;
-  font-weight: 600;
-  line-height: 1.5;
+  font-size: var(--blog-fs-lg);
+  font-weight: var(--blog-fw-semibold);
+  line-height: var(--blog-lh-snug);
   white-space: nowrap;
   text-overflow: ellipsis;
 }
@@ -450,8 +450,8 @@ onBeforeUnmount(hideTip)
   margin-top: 4px;
   /* 简介统一用次级文字色：比 text-3 更易读，又低于标题所在的 text-1 */
   color: var(--vp-c-text-2);
-  font-size: 13px;
-  line-height: 1.65;
+  font-size: var(--blog-fs-md);
+  line-height: var(--blog-lh-relaxed);
 }
 
 /* 图标：等比缩放，不裁切图形 */
@@ -497,8 +497,8 @@ onBeforeUnmount(hideTip)
   background-color: var(--vp-c-bg-elv);
   box-shadow: var(--blog-shadow-card, 0 8px 24px rgba(0, 0, 0, 0.12));
   color: var(--vp-c-text-2);
-  font-size: 12.5px;
-  line-height: 1.7;
+  font-size: var(--blog-fs-md);
+  line-height: var(--blog-lh-relaxed);
   text-align: left;
   white-space: normal;
   overscroll-behavior: contain;

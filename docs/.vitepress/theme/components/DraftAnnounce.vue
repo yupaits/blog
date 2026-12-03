@@ -70,10 +70,10 @@ const {preview} = defineProps(['preview'])
   border-radius: var(--blog-radius-pill, 999px);
   background-color: transparent;
   color: var(--vp-c-brand-1);
-  font-size: 12px;
-  font-weight: 600;
+  font-size: var(--blog-fs-sm);
+  font-weight: var(--blog-fw-semibold);
   line-height: 20px;
-  letter-spacing: 0.3px;
+  letter-spacing: var(--blog-ls-wider);
 }
 
 .badge-preview {
@@ -85,8 +85,8 @@ const {preview} = defineProps(['preview'])
 .draft-tip {
   margin-top: 10px;
   color: var(--vp-c-text-2);
-  font-size: 13.5px;
-  line-height: 1.7;
+  font-size: var(--blog-fs-md);
+  line-height: var(--blog-lh-relaxed);
   overflow-wrap: anywhere;
 }
 
@@ -101,7 +101,7 @@ const {preview} = defineProps(['preview'])
 
   .draft-tip {
     margin-top: 8px;
-    font-size: 13px;
+    font-size: var(--blog-fs-md);
   }
 }
 </style>
