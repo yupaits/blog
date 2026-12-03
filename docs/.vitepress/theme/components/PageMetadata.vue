@@ -34,11 +34,11 @@ const readTime = computed(() => readingTime.value.minutes)
   flex-wrap: wrap;
   align-items: center;
   gap: 6px 10px;
-  margin: 0 0 14px;
+  margin: var(--blog-space-3, 12px) 0 14px;
   font-size: 12.5px;
   line-height: 1.6;
   font-variant-numeric: tabular-nums;
-  color: var(--vp-c-text-3);
+  color: var(--vp-c-text-2);
 }
 
 .page-meta-category {
@@ -57,9 +57,20 @@ const readTime = computed(() => readingTime.value.minutes)
     color var(--blog-duration-fast, 150ms) var(--blog-ease, ease);
 }
 
+/* .vp-doc a:hover 的特异性高于单类名，这里用嵌套选择器覆盖 */
+.vp-doc .page-meta .page-meta-category {
+  color: var(--vp-c-brand-1);
+  font-weight: 600;
+  text-decoration: none;
+}
+
 .page-meta-category:hover {
   background-color: var(--vp-c-brand-1);
-  color: #fff;
+}
+
+.vp-doc .page-meta .page-meta-category:hover {
+  color: var(--vp-c-white);
+  text-decoration: none;
 }
 
 .page-meta-item {

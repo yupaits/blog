@@ -1,12 +1,13 @@
 <template>
   <div :style="{ width: `${width ?? '100%'}` }" class="progress-container">
     <div v-if="label" :style="{ width: `${labelWidth ?? '120px'}` }" class="progress-label">{{ label }}</div>
-    <div class="progress-bar">
-      <div :style="{ width: `${percent}%` }" class="progress-value"></div>
+    <div class="progress-bar" role="progressbar" :aria-valuenow="percent || 0" aria-valuemin="0" aria-valuemax="100"
+         :aria-label="label || '进度'">
+      <div :style="{ width: `${percent || 0}%` }" class="progress-value"></div>
     </div>
-    <div v-if="percent" class="percentage-label">
+    <div v-if="percent !== undefined && percent !== null" class="percentage-label">
       <span v-if="percent >= 100">✔</span>
-      <span v-else style="font-style: italic;">{{ percent }}%</span>
+      <span v-else style="font-style: italic;">{{ percent || 0 }}%</span>
     </div>
   </div>
 </template>
@@ -47,9 +48,10 @@ const {label, width, labelWidth, percent} = defineProps(['label', 'width', 'labe
 }
 
 .progress-value {
+  position: absolute;
   height: 100%;
   background-image: linear-gradient(to right, var(--vp-c-brand-3), var(--vp-c-brand-1));
   border-radius: inherit;
-  position: absolute;
+  transition: width var(--blog-duration, 250ms) var(--blog-ease, ease);
 }
 </style>

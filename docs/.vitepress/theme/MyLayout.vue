@@ -20,12 +20,15 @@
       <BackToTop/>
     </template>
   </Layout>
+  <Transition name="copy-notice">
+    <div v-if="copyNotice" class="copy-notice" role="status">已附加原文链接</div>
+  </Transition>
 </template>
 
 <script setup>
 import {useData, useRoute} from 'vitepress'
 import DefaultTheme from 'vitepress/theme'
-import {computed, defineAsyncComponent, nextTick, onMounted, provide, ref, watch} from 'vue'
+import {computed, defineAsyncComponent, nextTick, onBeforeUnmount, onMounted, provide, ref, watch} from 'vue'
 import BackToTop from './components/BackToTop.vue'
 import CommentRule from './components/CommentRule.vue'
 import DraftAnnounce from './components/DraftAnnounce.vue'
@@ -193,8 +196,57 @@ const handleDoc = () => {
     }
 }
 
+// doc-before 插槽无法直接放到 h1 之后；Vue 后续 patch 可能把节点移回原位，
+// 因此用 observer 在 DOM 变化时持续保证元信息紧跟标题。
+let metaObserver
+let metaBodyObserver
+let placingMeta = false
+let metaScheduled = false
+const placePageMeta = () => {
+    if (placingMeta) return
+    const meta = document.querySelector('.page-meta')
+    const heading = document.querySelector('.vp-doc h1, main h1')
+    if (!meta || !heading || meta.previousElementSibling === heading) return
+    placingMeta = true
+    heading.insertAdjacentElement('afterend', meta)
+    placingMeta = false
+}
+
+const scheduleMetaPlacement = () => {
+    if (metaScheduled) return
+    metaScheduled = true
+    queueMicrotask(() => {
+        metaScheduled = false
+        watchPageMeta()
+    })
+}
+
+const watchPageMeta = () => {
+    metaObserver?.disconnect()
+    metaBodyObserver?.disconnect()
+    placePageMeta()
+    const doc = document.querySelector('.vp-doc')
+    // dev 首次加载时布局先挂载、正文后到位：此时退而监听 body，等正文出现再接管
+    if (!doc) {
+        metaBodyObserver = new MutationObserver(scheduleMetaPlacement)
+        metaBodyObserver.observe(document.body, {childList: true, subtree: true})
+        return
+    }
+    metaObserver = new MutationObserver(() => {
+        placePageMeta()
+        if (!doc.isConnected) scheduleMetaPlacement()
+    })
+    metaObserver.observe(doc, {childList: true})
+}
+
+onBeforeUnmount(() => {
+    metaObserver?.disconnect()
+    metaBodyObserver?.disconnect()
+})
+
 const refreshDoc = async ({initial = false} = {}) => {
     await nextTick()
+    watchPageMeta()
     handleDoc()
     initLazyVideos()
     if (initial) initTableFit()
@@ -203,6 +255,9 @@ const refreshDoc = async ({initial = false} = {}) => {
 }
 
 watch(() => route.path, () => refreshDoc())
+
+// dev 下 frontmatter 晚于布局就绪，元信息渲染出来后再定位一次
+watch(showMeta, () => nextTick(watchPageMeta))
 
 // 评论区延后到首屏空闲再加载，避免阻塞文章渲染
 onMounted(() => {
@@ -216,26 +271,27 @@ onMounted(() => {
     })
 })
 
-//监听copy事件，向剪切板内容添加版权信息
+// 监听 copy 事件，向剪切板内容添加版权信息；输入框与代码复制保持原样
 const copyright = `------\n著作权归 yupaits notes(yupaits.top) 所有\n采用CC BY-NC-SA 4.0许可协议\n原文链接: `
+const copyNotice = ref(false)
+let copyNoticeTimer = 0
 if (!import.meta.env.SSR) {
     document.addEventListener('copy', event => {
         const clipboardData = event?.clipboardData || window?.clipboardData
-        if (!clipboardData) {
-            return
-        }
-        const selection = window?.getSelection()
+        if (!clipboardData) return
+        const selection = window.getSelection()
         const text = selection?.toString()
-        if (!text || text.length < 100) {
-            return
-        }
+        if (!text || text.length < 100) return
         const anchor = selection?.anchorNode
         const element = anchor?.nodeType === 3 ? anchor.parentElement : anchor
-        if (element?.closest('pre, code, .vp-code-group')) {
-            return
-        }
+        if (element?.closest('pre, code, .vp-code-group, input, textarea, [contenteditable="true"]')) return
         event.preventDefault()
         clipboardData.setData('text/plain', `${text}\n${copyright}${decodeURI(window.location.origin + window.location.pathname)}`)
+        copyNotice.value = true
+        clearTimeout(copyNoticeTimer)
+        copyNoticeTimer = setTimeout(() => {
+            copyNotice.value = false
+        }, 1600)
     })
 }
 </script>
@@ -281,5 +337,31 @@ html.theme-transitioning #app {
 
 .VPSwitchAppearance .check {
   transform: none !important;
+}
+
+.copy-notice {
+  position: fixed;
+  z-index: 100;
+  right: 24px;
+  bottom: 24px;
+  padding: 8px 14px;
+  border: 1px solid var(--vp-c-brand-1);
+  border-radius: var(--blog-radius-pill, 999px);
+  background-color: var(--vp-c-bg);
+  color: var(--vp-c-brand-1);
+  font-size: 12px;
+  box-shadow: var(--blog-shadow-card, none);
+}
+
+.copy-notice-enter-active,
+.copy-notice-leave-active {
+  transition: opacity var(--blog-duration-fast, 150ms) var(--blog-ease, ease),
+    transform var(--blog-duration-fast, 150ms) var(--blog-ease, ease);
+}
+
+.copy-notice-enter-from,
+.copy-notice-leave-to {
+  opacity: 0;
+  transform: translateY(6px);
 }
 </style>

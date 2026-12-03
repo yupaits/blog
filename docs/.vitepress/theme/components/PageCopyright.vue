@@ -6,7 +6,13 @@
             stroke-linecap="round"/>
     </svg>
     <p><strong class="label">文章作者：</strong><a href="mailto:ts495606653@hotmail.com">yupaits</a></p>
-    <p><strong class="label">文章链接：</strong><a :href="link" target="_blank">{{ decodeURI(link) }}</a></p>
+    <p class="copyright-link-row">
+      <strong class="label">文章链接：</strong>
+      <a :href="link" target="_blank">{{ decodeURI(link) }}</a>
+      <button type="button" class="copy-link" :aria-label="copied ? '已复制文章链接' : '复制文章链接'" @click="copyLink">
+        {{ copied ? '已复制' : '复制' }}
+      </button>
+    </p>
     <p>
       <strong class="label">版权声明：</strong>
       <span>本博客所有文章除特别声明外，均采用 <a href="https://creativecommons.org/licenses/by-nc-sa/4.0/"
@@ -17,9 +23,27 @@
 </template>
 
 <script setup>
+import {onBeforeUnmount, ref} from 'vue'
 import {usePageUrl} from '../utils/pageUrl.mjs'
 
 const link = usePageUrl()
+const copied = ref(false)
+let copiedTimer
+
+const copyLink = async () => {
+    try {
+        await navigator.clipboard.writeText(link.value)
+        copied.value = true
+        clearTimeout(copiedTimer)
+        copiedTimer = setTimeout(() => {
+            copied.value = false
+        }, 1600)
+    } catch {
+        copied.value = false
+    }
+}
+
+onBeforeUnmount(() => clearTimeout(copiedTimer))
 </script>
 
 <style>
@@ -37,6 +61,13 @@ const link = usePageUrl()
 
 .page-copyright p {
   margin: 0;
+}
+
+.copyright-link-row {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: baseline;
+  gap: 2px 8px;
 }
 
 /* 版权标识：内联 SVG，跟随文字颜色，不单独响应 hover */
@@ -57,7 +88,28 @@ const link = usePageUrl()
 
 .page-copyright a {
   color: var(--vp-c-brand-1);
+  overflow-wrap: anywhere;
+  word-break: break-word;
   text-decoration: none;
+}
+
+.copy-link {
+  flex: none;
+  padding: 1px 8px;
+  border: 1px solid var(--vp-c-divider);
+  border-radius: var(--blog-radius-pill, 999px);
+  background-color: var(--vp-c-bg);
+  color: var(--vp-c-text-2);
+  font-size: 11px;
+  line-height: 1.6;
+  cursor: pointer;
+  transition: color var(--blog-duration-fast, 150ms) var(--blog-ease, ease),
+    border-color var(--blog-duration-fast, 150ms) var(--blog-ease, ease);
+}
+
+.copy-link:hover {
+  border-color: var(--vp-c-brand-2);
+  color: var(--vp-c-brand-1);
 }
 
 .page-copyright a:hover {

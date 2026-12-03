@@ -1,6 +1,13 @@
 <template>
   <div class="share-box">
-    <button type="button" class="share-btn" @click="share">
+    <button type="button" class="share-btn" :class="{success: isSuccess}" @click="share">
+      <svg v-if="isSuccess" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+        <path d="M20 6L9 17l-5-5"/>
+      </svg>
+      <svg v-else viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+        <circle cx="18" cy="5" r="3"/><circle cx="6" cy="12" r="3"/><circle cx="18" cy="19" r="3"/>
+        <path d="M8.6 13.5l6.8 4M15.4 6.5l-6.8 4"/>
+      </svg>
       <span aria-live="polite">{{ label }}</span>
     </button>
   </div>
@@ -14,13 +21,16 @@ import {usePageUrl} from '../utils/pageUrl.mjs'
 const {page} = useData()
 const pageUrl = usePageUrl()
 const label = ref('分享此页')
+const isSuccess = ref(false)
 let timer
 
 const setLabel = (text) => {
   label.value = text
+  isSuccess.value = text === '链接已复制'
   clearTimeout(timer)
   timer = setTimeout(() => {
     label.value = '分享此页'
+    isSuccess.value = false
   }, 2000)
 }
 
@@ -55,6 +65,10 @@ const share = async () => {
 }
 
 .share-btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 6px;
   min-width: 104px;
   height: 32px;
   padding: 0 var(--blog-space-4, 16px);
@@ -67,12 +81,27 @@ const share = async () => {
   cursor: pointer;
   transition: border-color var(--blog-duration-fast, 150ms) var(--blog-ease, ease),
     background-color var(--blog-duration-fast, 150ms) var(--blog-ease, ease),
-    color var(--blog-duration-fast, 150ms) var(--blog-ease, ease);
+    color var(--blog-duration-fast, 150ms) var(--blog-ease, ease),
+    transform var(--blog-duration-fast, 150ms) var(--blog-ease, ease);
+}
+
+.share-btn svg {
+  width: 14px;
+  height: 14px;
 }
 
 .share-btn:hover {
   border-color: var(--vp-c-brand-2);
   background-color: var(--vp-c-brand-soft);
+  color: var(--vp-c-brand-1);
+}
+
+.share-btn:active {
+  transform: scale(0.97);
+}
+
+.share-btn.success {
+  border-color: var(--vp-c-brand-1);
   color: var(--vp-c-brand-1);
 }
 </style>
