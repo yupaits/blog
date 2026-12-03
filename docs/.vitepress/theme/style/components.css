@@ -161,7 +161,7 @@
     color: var(--vp-c-text-1);
 }
 
-@media (max-width: 640px) {
+@media (max-width: 639px) {
     .vp-doc .timeline-item {
         padding-left: 22px;
     }

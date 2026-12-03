@@ -1,9 +1,10 @@
 <template>
-  <span>
-    <span class="badge">{{ author }}</span>
-    <span v-if="tag" class="badge badge-tag">{{ tag }}</span>
-    <br>
-    <span v-html="intro"></span>
+  <span class="book-detail">
+    <span class="book-badges">
+      <span class="badge">{{ author }}</span>
+      <span v-if="tag" class="badge badge-tag">{{ tag }}</span>
+    </span>
+    <span class="book-intro" v-html="intro"></span>
   </span>
 </template>
 
@@ -12,6 +13,18 @@ const {author, tag, intro} = defineProps(['author', 'tag', 'intro'])
 </script>
 
 <style scoped>
+.book-detail {
+  display: inline-flex;
+  flex-direction: column;
+  gap: 6px;
+}
+
+.book-badges {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 6px;
+}
+
 .badge {
   cursor: default;
   color: var(--vp-c-text-2);
@@ -22,7 +35,6 @@ const {author, tag, intro} = defineProps(['author', 'tag', 'intro'])
 }
 
 .badge-tag {
-  margin-left: 8px;
   background-color: var(--vp-badge-info-bg);
 }
 </style>

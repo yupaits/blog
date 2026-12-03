@@ -2,7 +2,9 @@
   <a class="linkcard no-icon" draggable="false"
      :href="option?.link" :target="group.external ? '_blank' : undefined"
      :rel="group.external ? 'noopener noreferrer' : undefined"
-     @pointerdown="onCardPointerDown" @click="onCardClick">
+     :aria-describedby="tipVisible && fullIntro ? tooltipId : undefined"
+     @pointerdown="onCardPointerDown" @click="onCardClick"
+     @focus="showCardTip" @blur="hideTip">
     <img :src="iconUrl" :alt="`${option?.text ?? '链接'} 图标`" width="48" height="48"
          loading="lazy" decoding="async" @error="onIconError" :style="imageStyle"/>
     <p class="description">
@@ -17,13 +19,9 @@
         </svg>
       </span>
       <br>
-      <span v-if="$slots.description" class="subtitle has-tooltip" tabindex="0"
+      <span v-if="$slots.description" class="subtitle has-tooltip"
             @mouseenter="showTip" @mouseleave="scheduleHide"
-            @pointermove="onPointerMove"
-            @focus="showCardTip" @blur="hideTip"
-            @click.prevent.stop="togglePointerTip"
-            @keydown.enter.prevent.stop="toggleCardTip"
-            @keydown.space.prevent.stop="toggleCardTip">
+            @pointermove="onPointerMove">
         <slot name="description"></slot>
       </span>
       <span v-else class="subtitle">{{ option.description }}</span>
@@ -31,7 +29,7 @@
     <span v-if="group.external" class="sr-only">（外部链接，将在新窗口打开）</span>
     <Teleport to="body">
       <Transition name="tip-pop">
-        <div v-if="tipVisible && fullIntro" ref="tipEl" class="linkcard-tooltip"
+        <div v-if="tipVisible && fullIntro" :id="tooltipId" ref="tipEl" class="linkcard-tooltip"
              :class="{ 'is-follow': mode === 'pointer' }" role="tooltip" :style="tipStyle"
              @mouseenter="cancelHide" @mouseleave="scheduleHide">
           {{ fullIntro }}
@@ -42,7 +40,7 @@
 </template>
 
 <script setup>
-import {computed, nextTick, onBeforeUnmount, ref} from 'vue';
+import {computed, nextTick, onBeforeUnmount, ref, useId} from 'vue';
 import {getSiteIcon} from '../utils/siteIcons.mjs'
 import {clamp} from '../utils/math.mjs'
 import {measureFittingLines} from '../utils/lineClamp.mjs'
@@ -116,6 +114,8 @@ const TIP_WIDTH = 360
 const TIP_WIDTH_LONG = 480
 const TIP_GAP = 14
 const TIP_EDGE = 8
+
+const tooltipId = `linkcard-tip-${useId()}`
 
 const tipEl = ref(null)
 const tipVisible = ref(false)
@@ -332,27 +332,6 @@ const onPointerMove = (event) => {
   pointerX = event.clientX
   pointerY = event.clientY
   scheduleUpdate()
-}
-
-const togglePointerTip = (event) => {
-  // 拖选文字后不要顺带弹出浮层，也不要跳转
-  if (hasTextSelection()) {
-    event.preventDefault()
-    event.stopPropagation()
-    return
-  }
-  if (tipVisible.value) {
-    hideTip()
-    return
-  }
-  // 触屏没有 hover，点按时锚定卡片，浮层可滚动且不挡点击
-  const touch = event?.pointerType === 'touch' || !window.matchMedia('(hover: hover)').matches
-  open(touch ? 'card' : 'pointer', event)
-}
-
-const toggleCardTip = (event) => {
-  if (tipVisible.value) hideTip()
-  else open('card', event)
 }
 
 onBeforeUnmount(hideTip)

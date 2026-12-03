@@ -148,7 +148,7 @@ onBeforeUnmount(() => {
   transform: translateY(8px) scale(0.92);
 }
 
-@media (max-width: 640px) {
+@media (max-width: 639px) {
   .back-top {
     right: 16px;
     bottom: calc(16px + env(safe-area-inset-bottom, 0px));

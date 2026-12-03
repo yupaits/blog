@@ -1,10 +1,10 @@
 <template>
   <div class="link-card-group">
-    <div v-for="group in data">
+    <div v-for="(group, groupIndex) in data" :key="group.text || groupIndex">
       <h2 v-if="group.text" :id="group.text" class="card-group-title">{{ group.text }}</h2>
       <div class="card-container">
         <div class="card-group">
-          <template v-for="item in group.items">
+          <template v-for="(item, itemIndex) in group.items" :key="item.link || itemIndex">
             <LinkCard :class="{ 'block': isBlock() }" :group="linkGroup(group)" :option="item">
               <template v-if="item?.description?.name" v-slot:description>
                 <component :is="item?.description?.name" v-bind="item.description?.props"/>

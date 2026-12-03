@@ -66,6 +66,15 @@
   transform: scaleX(1);
 }
 
+/* hover 用弱提示，active 保留品牌色，避免误判当前页 */
+.VPNavBarMenuLink:hover::after {
+  background-color: var(--vp-c-text-3);
+}
+
+.VPNavBarMenuLink.active::after {
+  background-color: var(--vp-c-brand-1);
+}
+
 .VPNavBarMenuLink.active {
   color: var(--vp-c-brand-1);
   font-weight: 600;
@@ -362,7 +371,8 @@ body .VPLocalSearchBox .result.selected {
 
   #local-search .DocSearch-Button:hover {
     border-color: transparent;
-    background-color: var(--vp-c-bg-soft);
+    background-color: transparent;
+    color: var(--vp-c-brand-1);
     box-shadow: none;
   }
 
