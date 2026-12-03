@@ -33,7 +33,7 @@
         <div v-if="active" :key="active.url" class="detail-inner detail-enter">
           <div class="detail-meta">
             <span class="home-pill">{{ active.category }}</span>
-            <span class="home-muted">{{ formatDate(active.date) }}</span>
+            <span class="home-muted">{{ formatCnDate(active.date) }}</span>
           </div>
           <h3 class="detail-title">{{ active.title }}</h3>
           <div v-if="active.note" ref="noteBoxEl" class="detail-note-box">
@@ -79,6 +79,8 @@
 
 <script setup>
 import {computed, nextTick, onBeforeUnmount, onMounted, ref, watch} from 'vue'
+import {formatCnDate} from '../utils/date.mjs'
+import {measureFittingLines} from '../utils/lineClamp.mjs'
 
 const {featured} = defineProps(['featured'])
 
@@ -141,14 +143,12 @@ const measureNote = () => {
         const box = noteBoxEl.value
         const note = noteEl.value
         if (!box || !note) return
-        const lineHeight = parseFloat(getComputedStyle(note).lineHeight)
-        if (!lineHeight) return
-        // 外层由 flex 分配到剩余高度，取其小数高度折算「能完整放下」的行数，
-        // 向下取整后即使容器高度不是行高整数倍也只会留白，不会切字
-        const lines = Math.floor((box.getBoundingClientRect().height + 0.5) / lineHeight)
+        // 外层由 flex 分配到剩余高度，按行高折算「能完整放下」的行数
+        const result = measureFittingLines(note, box.getBoundingClientRect().height)
+        if (!result) return
         // 连一行都放不下时整段隐藏，避免露出半行
-        noteFits.value = lines >= 1
-        noteLines.value = Math.max(1, lines)
+        noteFits.value = result.fits
+        noteLines.value = result.lines
     })
 }
 
@@ -198,11 +198,6 @@ const moveFocus = (index, delta) => {
     itemEls.value[next]?.focus()
 }
 
-const formatDate = (seconds) => {
-    if (!seconds) return ''
-    const date = new Date((seconds + 8 * 3600) * 1000)
-    return `${date.getUTCFullYear()}.${String(date.getUTCMonth() + 1).padStart(2, '0')}.${String(date.getUTCDate()).padStart(2, '0')}`
-}
 </script>
 
 <style scoped>
@@ -219,60 +214,6 @@ const formatDate = (seconds) => {
   display: flex;
   flex-wrap: wrap;
   gap: var(--blog-space-2, 8px);
-}
-
-.chip {
-  display: inline-flex;
-  align-items: center;
-  gap: 6px;
-  height: 28px;
-  padding: 0 12px;
-  border: 1px solid var(--vp-c-divider);
-  border-radius: var(--blog-radius-pill, 999px);
-  background-color: var(--vp-c-bg-soft);
-  font-size: 12px;
-  line-height: 1;
-  color: var(--vp-c-text-2);
-  cursor: pointer;
-  transition: border-color var(--blog-duration-fast, 150ms) var(--blog-ease, ease),
-    background-color var(--blog-duration-fast, 150ms) var(--blog-ease, ease),
-    color var(--blog-duration-fast, 150ms) var(--blog-ease, ease);
-}
-
-.chip:hover {
-  border-color: var(--vp-c-brand-2);
-  color: var(--vp-c-brand-1);
-}
-
-.chip.active {
-  border-color: var(--vp-c-brand-1);
-  background-color: var(--vp-c-brand-soft);
-  color: var(--vp-c-brand-1);
-  font-weight: 600;
-}
-
-.chip-count {
-  display: inline-flex;
-  align-items: baseline;
-  gap: 1px;
-  margin-left: 1px;
-  padding-left: 7px;
-  border-left: 1px solid var(--vp-c-divider);
-  font-size: 11px;
-  font-weight: 400;
-  font-variant-numeric: tabular-nums;
-  color: var(--vp-c-text-3);
-}
-
-.chip-unit {
-  font-size: 10px;
-  opacity: 0.75;
-}
-
-.chip:hover .chip-count,
-.chip.active .chip-count {
-  border-left-color: currentColor;
-  color: currentColor;
 }
 
 .featured-nav {
@@ -588,11 +529,6 @@ const formatDate = (seconds) => {
   /* 换行后翻页控件贴右，与桌面端位置保持一致 */
   .featured-nav {
     margin-left: auto;
-  }
-
-  .chip {
-    height: 32px;
-    padding: 0 13px;
   }
 
   .nav-btn {

@@ -6,6 +6,8 @@ import taskList from 'markdown-it-task-checkbox'
 import {defineConfig} from 'vitepress'
 import nav from './config/nav'
 import sidebar from './config/sidebar'
+import {safeDecode} from './theme/utils/safeDecode.mjs'
+import {countWords, formatWordCount} from './theme/utils/wordCount.mjs'
 
 // 构建期图片优化清单（scripts/optimize-images.mjs 生成）：源图供检查使用，页面统一访问 images-opt 并补宽高
 let imageManifest = {}
@@ -17,29 +19,11 @@ try {
 const lookupImage = (raw) => {
     if (!raw || /^(https?:)?\/\//.test(raw) || raw.startsWith('data:')) return null
     const clean = raw.split('?')[0]
-    let decoded = clean
-    try {
-        decoded = decodeURIComponent(clean)
-    } catch {
-    }
+    const decoded = safeDecode(clean)
     return imageManifest[decoded] || imageManifest[clean] || null
 }
 
 // 构建期统计阅读信息，避免客户端逐页 clone 正文 DOM
-const WORD_PATTERN = /[a-zA-Z0-9_\u0392-\u03c9\u00c0-\u00ff\u0600-\u06ff\u0400-\u04ff]+|[\u4e00-\u9fff\u3400-\u4dbf\uf900-\ufaff\u3040-\u309f\uac00-\ud7af]+/g
-const countWords = (content) => {
-    const matches = content.match(WORD_PATTERN)
-    if (!matches) return 0
-    let words = 0
-    for (const match of matches) {
-        words += match.charCodeAt(0) >= 19968 ? match.length : 1
-    }
-    return words
-}
-const formatWordCount = (count) => count >= 1000
-    ? Math.round((count / 1000) * 10) / 10 + 'k'
-    : count
-
 const collectReadingStats = (pageData, ctx) => {
     if (!pageData.filePath) return null
     const srcDir = ctx?.siteConfig?.srcDir || path.resolve('docs')
@@ -94,7 +78,6 @@ export default defineConfig({
             })();
             `
         ],
-        // fancybox 不再全局引入，改由 MyLayout 在文章页出现正文大图时按需加载
     ],
     cleanUrls: true,
     sitemap: {
@@ -336,9 +319,17 @@ export default defineConfig({
                     token.attrSet('decoding', 'async')
                     if (token.content) token.attrSet('data-caption', token.content)
                 }
-                return imageRule
+                const html = imageRule
                     ? imageRule(tokens, idx, options, env, self)
                     : self.renderToken(tokens, idx, options)
+                const title = token.attrGet('title')
+                if (!title) return html
+                const caption = title
+                    .replace(/&/g, '&amp;')
+                    .replace(/</g, '&lt;')
+                    .replace(/>/g, '&gt;')
+                    .replace(/"/g, '&quot;')
+                return `<figure class="vp-figure">${html}<figcaption>${caption}</figcaption></figure>`
             }
 
             md.use(markdownItVideo, {
@@ -351,20 +342,6 @@ export default defineConfig({
                 '<div class="vp-table-wrapper">' + (tableOpen ? tableOpen(...args) : '<table>')
             md.renderer.rules.table_close = (...args) =>
                 (tableClose ? tableClose(...args) : '</table>') + '</div>'
-
-            // 带标题的图片补 figcaption，便于长文配图说明
-            const imageWithLightbox = md.renderer.rules.image
-            md.renderer.rules.image = (tokens, idx, options, env, self) => {
-                const html = imageWithLightbox(tokens, idx, options, env, self)
-                const title = tokens[idx].attrGet('title')
-                if (!title) return html
-                const caption = title
-                    .replace(/&/g, '&amp;')
-                    .replace(/</g, '&lt;')
-                    .replace(/>/g, '&gt;')
-                    .replace(/"/g, '&quot;')
-                return `<figure class="vp-figure">${html}<figcaption>${caption}</figcaption></figure>`
-            }
 
             // 视频延后到用户点击时才请求，避免首屏加载外部 iframe
             const renderVideo = md.renderer.rules.video

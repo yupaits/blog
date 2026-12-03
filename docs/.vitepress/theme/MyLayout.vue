@@ -193,21 +193,21 @@ const handleDoc = () => {
     }
 }
 
-watch(() => route.path, async () => {
+const refreshDoc = async ({initial = false} = {}) => {
     await nextTick()
     handleDoc()
     initLazyVideos()
-    fitTablesSoon()
+    if (initial) initTableFit()
+    else fitTablesSoon()
     scheduleBindFancybox()
-})
+}
+
+watch(() => route.path, () => refreshDoc())
 
 // 评论区延后到首屏空闲再加载，避免阻塞文章渲染
 onMounted(() => {
     initConfetti()
-    handleDoc()
-    initLazyVideos()
-    initTableFit()
-    scheduleBindFancybox()
+    refreshDoc({initial: true})
     const schedule = window.requestIdleCallback
         ? cb => window.requestIdleCallback(cb, {timeout: 2000})
         : cb => setTimeout(cb, 1200)
@@ -273,23 +273,6 @@ html.theme-transitioning .VPFooter {
 
 html.theme-transitioning #app {
   animation: theme-content-fade 240ms ease both;
-}
-
-@media (prefers-reduced-motion: reduce) {
-  html.theme-transitioning,
-  html.theme-transitioning body,
-  html.theme-transitioning .VPNavBar,
-  html.theme-transitioning .VPSidebar,
-  html.theme-transitioning .VPLocalNav,
-  html.theme-transitioning .VPContent,
-  html.theme-transitioning .VPDoc,
-  html.theme-transitioning .VPFooter {
-    transition-duration: 0s !important;
-  }
-
-  html.theme-transitioning #app {
-    animation: none !important;
-  }
 }
 
 .VPSwitchAppearance {

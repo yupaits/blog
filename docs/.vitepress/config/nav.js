@@ -1,16 +1,23 @@
+const PRIMARY_CATEGORY_NAMES = ['技术博客', '软件开发', '文章收录']
+const SECONDARY_CATEGORY_NAMES = ['个人项目', '生活记录']
+
+// 首页内容栏目清单，供 home.data.mjs 复用，避免栏目增删时两处漏改
+export const CATEGORY_NAMES = [...PRIMARY_CATEGORY_NAMES, ...SECONDARY_CATEGORY_NAMES]
+
+const categoryNav = (name) => ({
+    text: name,
+    link: `/${name}/`,
+    activeMatch: `/${name}/`
+})
+
 export default [
-    {text: '技术博客', link: '/技术博客/', activeMatch: '/技术博客/'},
-    {text: '软件开发', link: '/软件开发/', activeMatch: '/软件开发/'},
-    {text: '文章收录', link: '/文章收录/', activeMatch: '/文章收录/'},
+    ...PRIMARY_CATEGORY_NAMES.map(categoryNav),
     {
         text: '更多',
         items: [
             {
                 text: '个人中心',
-                items: [
-                    {text: '个人项目', link: '/个人项目/', activeMatch: '/个人项目/'},
-                    {text: '生活记录', link: '/生活记录/', activeMatch: '/生活记录/'},
-                ]
+                items: SECONDARY_CATEGORY_NAMES.map(categoryNav)
             },
             {
                 text: '站点收录',

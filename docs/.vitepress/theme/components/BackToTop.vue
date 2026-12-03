@@ -162,12 +162,4 @@ onBeforeUnmount(() => {
   }
 }
 
-@media (prefers-reduced-motion: reduce) {
-  .back-top-enter-active,
-  .back-top-leave-active,
-  .progress-ring-circle,
-  .back-top-button {
-    transition: none;
-  }
-}
 </style>

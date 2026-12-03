@@ -41,15 +41,10 @@
 
 <script setup>
 import {computed} from 'vue'
+import {formatCnDate} from '../utils/date.mjs'
 
 const {stats, categories = [], activeCategory = ''} = defineProps(['stats', 'categories', 'activeCategory'])
 defineEmits(['filter'])
-
-const formatDate = (seconds) => {
-    if (!seconds) return '—'
-    const date = new Date((seconds + 8 * 3600) * 1000)
-    return `${date.getUTCFullYear()}.${String(date.getUTCMonth() + 1).padStart(2, '0')}.${String(date.getUTCDate()).padStart(2, '0')}`
-}
 
 const totalPosts = computed(() => categories.reduce((sum, cat) => sum + cat.count, 0) || stats.posts)
 
@@ -73,7 +68,7 @@ const items = computed(() => [
         icon: ['M4 6h16v14H4z', 'M8 3v4', 'M16 3v4', 'M4 10h16', 'M8 14h2', 'M14 14h2']
     },
     {
-        value: formatDate(stats.updated),
+        value: formatCnDate(stats.updated) || '—',
         label: '最近更新',
         isDate: true,
         icon: ['M12 4a8 8 0 1 1 0 16 8 8 0 0 1 0-16', 'M12 8v4l3 2']

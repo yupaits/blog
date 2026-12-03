@@ -3,12 +3,17 @@ import fs from 'node:fs'
 import path from 'node:path'
 import {fileURLToPath} from 'node:url'
 import {createContentLoader} from 'vitepress'
+import {CATEGORY_NAMES} from '../.vitepress/config/nav.js'
+import {safeDecode} from '../.vitepress/theme/utils/safeDecode.mjs'
+import {countWords} from '../.vitepress/theme/utils/wordCount.mjs'
+import {formatCnDate} from '../.vitepress/theme/utils/date.mjs'
+import {pathSegments, pathToCategory} from '../.vitepress/theme/utils/category.mjs'
+import {clamp} from '../.vitepress/theme/utils/math.mjs'
 
 const srcDir = path.resolve(path.dirname(fileURLToPath(import.meta.url)), '..')
 const repoRoot = path.resolve(srcDir, '..')
 
-// 首页板块只覆盖这五个内容栏目，排除「站点收录」与栏目 index 页
-const CATEGORY_NAMES = ['技术博客', '软件开发', '文章收录', '生活记录', '个人项目']
+// 首页板块只覆盖导航中登记的内容栏目，排除「站点收录」与栏目 index 页
 const categoryNames = new Set(CATEGORY_NAMES)
 
 // ===== 精选推荐参数（集中在这里，方便以后调整）=====
@@ -97,7 +102,7 @@ const readGitDates = () => {
 const {dates: gitDates, last: lastCommitDates} = readGitDates()
 
 const toRelativePath = (url) => {
-    const clean = decodeURIComponent(url).replace(/^\//, '')
+    const clean = safeDecode(url).replace(/^\//, '')
     return clean.endsWith('/') ? `${clean}index.md` : `${clean}.md`
 }
 
@@ -128,11 +133,10 @@ const readMeta = (relativePath) => {
     if (!raw) return {title: '', words: 0, excerpt: ''}
     const body = raw.replace(/^---\r?\n[\s\S]*?\r?\n---\r?\n/, '')
     const title = body.match(/^#\s+(.+)$/m)?.[1]?.trim().replace(/[*_`]/g, '') ?? ''
-    const words = body
+    const words = countWords(body
         .replace(/```[\s\S]*?```/g, '')
         .replace(/!?\[[^\]]*\]\([^)]*\)/g, '')
-        .replace(/<[^>]+>/g, '')
-        .replace(/\s/g, '').length
+        .replace(/<[^>]+>/g, ''))
     let excerpt = ''
     for (const line of body.split('\n')) {
         const text = line.trim()
@@ -162,17 +166,13 @@ const getDate = (page, relativePath) => {
 }
 
 // 统一按东八区换算，避免 CI（UTC）与本机跨年/跨天判断不一致
-const yearOf = (seconds) => new Date((seconds + 8 * 3600) * 1000).getUTCFullYear()
+const yearOf = (seconds) => Number(formatCnDate(seconds, 'YYYY'))
 
 // 站内链接归一化：去掉锚点/查询串与扩展名，统一成和 page.url 相同的路径
 const normalizeUrl = (value) => {
     let url = value.split('#')[0].split('?')[0].trim()
     if (!url) return ''
-    try {
-        url = decodeURIComponent(url)
-    } catch {
-        // 保留原样
-    }
+    url = safeDecode(url)
     url = url.replace(/\.(md|html)$/i, '')
     url = url.replace(/\/index$/, '/')
     if (url.length > 1 && url.endsWith('/')) url = url.slice(0, -1)
@@ -204,8 +204,6 @@ const countInboundLinks = (pages) => {
     }
     return counts
 }
-
-const clamp = (value, min, max) => Math.min(max, Math.max(min, value))
 
 // 单篇得分 = 新近度 + 内容体量 + 站内引用 + frontmatter 加权，均为 0~1 归一化后乘权重
 const scorePost = (post, now) => {
@@ -267,11 +265,11 @@ export default createContentLoader('**/*.md', {
         for (const page of pages) {
             const url = page.url
             if (url === '/' || url.endsWith('/') || page.frontmatter.draft === true) continue
-            const category = decodeURIComponent(url).split('/').filter(Boolean)[0] ?? ''
+            const category = pathToCategory(url)
             if (!categoryNames.has(category)) continue
             const relativePath = toRelativePath(url)
             const meta = readMeta(relativePath)
-            const lastSegment = decodeURIComponent(url).split('/').filter(Boolean).pop() ?? '未命名'
+            const lastSegment = safeDecode(pathSegments(url).pop() ?? '') || '未命名'
             const weightRaw = page.frontmatter[FEATURED_CONFIG.frontmatter.weightField]
             posts.push({
                 title: meta.title || lastSegment,

@@ -1,6 +1,5 @@
 <template>
-  <a :class="{ 'linkcard-subfield': group.subfield }"
-     class="linkcard no-icon" draggable="false"
+  <a class="linkcard no-icon" draggable="false"
      :href="option?.link" :target="group.external ? '_blank' : undefined"
      :rel="group.external ? 'noopener noreferrer' : undefined"
      @pointerdown="onCardPointerDown" @click="onCardClick">
@@ -45,6 +44,8 @@
 <script setup>
 import {computed, nextTick, onBeforeUnmount, ref} from 'vue';
 import {getSiteIcon} from '../utils/siteIcons.mjs'
+import {clamp} from '../utils/math.mjs'
+import {measureFittingLines} from '../utils/lineClamp.mjs'
 
 const {group, option} = defineProps(['group', 'option'])
 const defaultIconUrl = '/icon/url.png'
@@ -138,8 +139,6 @@ const tipWidth = () => {
   const preferred = chars > 300 ? TIP_WIDTH_LONG : chars > 120 ? 420 : TIP_WIDTH
   return Math.min(preferred, window.innerWidth - TIP_EDGE * 2)
 }
-const clamp = (value, min, max) => Math.min(Math.max(value, min), Math.max(min, max))
-
 const cancelHide = () => {
   if (hideTimer) {
     clearTimeout(hideTimer)
@@ -259,18 +258,18 @@ const fitFollowTip = () => {
   const el = tipEl.value
   if (!el || mode.value !== 'pointer') return
   const cs = getComputedStyle(el)
-  const lineHeight = parseFloat(cs.lineHeight)
   const maxHeight = parseFloat(cs.maxHeight)
-  if (!lineHeight || !maxHeight) return
+  if (!maxHeight) return
   const padY = parseFloat(cs.paddingTop) + parseFloat(cs.paddingBottom)
   const borderY = parseFloat(cs.borderTopWidth) + parseFloat(cs.borderBottomWidth)
   const available = maxHeight - padY - borderY
   // overflow: hidden 不影响 scrollHeight，这里拿到的仍是内容完整高度
   if (el.scrollHeight - padY <= available + 0.5) return
-  const lines = Math.max(1, Math.floor(available / lineHeight))
+  const result = measureFittingLines(el, available)
+  if (!result) return
   el.style.display = '-webkit-box'
   el.style.webkitBoxOrient = 'vertical'
-  el.style.webkitLineClamp = String(lines)
+  el.style.webkitLineClamp = String(result.lines)
 }
 
 // 先渲染到视口外量出真实高度，再定位，避免首次出现在错误位置
@@ -486,13 +485,6 @@ onBeforeUnmount(hideTip)
   border: 1px solid var(--vp-c-divider);
   border-radius: var(--blog-radius, 8px);
   padding: 4px;
-}
-
-/* 兼容原有 subfield 用法 */
-.linkcard.linkcard-subfield {
-  display: flex;
-  justify-content: flex-start;
-  align-items: flex-start;
 }
 
 /* 书籍封面等大图：容器跟随图片比例，去掉内衬，避免图下空白 */

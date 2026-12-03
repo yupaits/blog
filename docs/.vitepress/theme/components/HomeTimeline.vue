@@ -67,6 +67,9 @@
 
 <script setup>
 import {computed, ref, watch} from 'vue'
+import {formatCnDate} from '../utils/date.mjs'
+import {pathSegments} from '../utils/category.mjs'
+import {safeDecode} from '../utils/safeDecode.mjs'
 
 const props = defineProps({
     years: {type: Array, required: true},
@@ -81,7 +84,7 @@ const expanded = ref(new Set(props.years.slice(0, 2).map(group => group.year)))
 
 const categoryName = (index) => props.categories[index]?.name ?? ''
 
-const titleOf = (post) => post[0] || decodeURIComponent(post[1]).split('/').filter(Boolean).pop()
+const titleOf = (post) => post[0] || safeDecode(pathSegments(post[1]).pop() ?? '')
 
 const query = computed(() => keyword.value.trim().toLowerCase())
 
@@ -149,10 +152,7 @@ const highlight = (title) => {
     return parts
 }
 
-const formatDay = (seconds) => {
-    const date = new Date((seconds + 8 * 3600) * 1000)
-    return `${date.getUTCMonth() + 1}/${String(date.getUTCDate()).padStart(2, '0')}`
-}
+const formatDay = (seconds) => formatCnDate(seconds, 'M/DD')
 </script>
 
 <style scoped>
@@ -254,60 +254,6 @@ const formatDay = (seconds) => {
   display: flex;
   flex-wrap: wrap;
   gap: var(--blog-space-2, 8px);
-}
-
-.chip {
-  display: inline-flex;
-  align-items: center;
-  gap: 6px;
-  height: 28px;
-  padding: 0 12px;
-  border: 1px solid var(--vp-c-divider);
-  border-radius: var(--blog-radius-pill, 999px);
-  background-color: var(--vp-c-bg-soft);
-  font-size: 12px;
-  line-height: 1;
-  color: var(--vp-c-text-2);
-  cursor: pointer;
-  transition: border-color var(--blog-duration-fast, 150ms) var(--blog-ease, ease),
-    background-color var(--blog-duration-fast, 150ms) var(--blog-ease, ease),
-    color var(--blog-duration-fast, 150ms) var(--blog-ease, ease);
-}
-
-.chip:hover {
-  border-color: var(--vp-c-brand-2);
-  color: var(--vp-c-brand-1);
-}
-
-.chip.active {
-  border-color: var(--vp-c-brand-1);
-  background-color: var(--vp-c-brand-soft);
-  color: var(--vp-c-brand-1);
-  font-weight: 600;
-}
-
-.chip-count {
-  display: inline-flex;
-  align-items: baseline;
-  gap: 1px;
-  margin-left: 1px;
-  padding-left: 7px;
-  border-left: 1px solid var(--vp-c-divider);
-  font-size: 11px;
-  font-weight: 400;
-  font-variant-numeric: tabular-nums;
-  color: var(--vp-c-text-3);
-}
-
-.chip-unit {
-  font-size: 10px;
-  opacity: 0.75;
-}
-
-.chip:hover .chip-count,
-.chip.active .chip-count {
-  border-left-color: currentColor;
-  color: currentColor;
 }
 
 .timeline-filter {
@@ -517,11 +463,6 @@ const formatDay = (seconds) => {
   .search-clear {
     width: 24px;
     height: 24px;
-  }
-
-  .chip {
-    height: 32px;
-    padding: 0 13px;
   }
 
   .toggle-all {

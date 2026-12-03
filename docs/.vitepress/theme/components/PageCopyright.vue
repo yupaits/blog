@@ -17,26 +17,9 @@
 </template>
 
 <script setup>
-import {useRoute} from 'vitepress'
-import {onMounted, ref, watch} from 'vue'
+import {usePageUrl} from '../utils/pageUrl.mjs'
 
-const link = ref('')
-const route = useRoute()
-
-const usePageUrl = () => {
-  link.value = window.location.origin + window.location.pathname
-}
-
-onMounted(() => {
-  usePageUrl()
-})
-
-watch(
-    () => route.path,
-    () => {
-      usePageUrl()
-    }
-)
+const link = usePageUrl()
 </script>
 
 <style>

@@ -208,18 +208,6 @@
   --vp-custom-block-tip-bg: var(--vp-c-green-soft);
 }
 
-.custom-block.tip {
-  border-color: var(--vp-c-green-2);
-}
-
-.custom-block.warning {
-  border-color: var(--vp-c-yellow-2);
-}
-
-.custom-block.danger {
-  border-color: var(--vp-c-red-2);
-}
-
 .VPDoc .vp-doc .custom-block {
   padding: 16px 18px;
   border: 1px solid var(--vp-c-divider);
@@ -231,15 +219,15 @@
 }
 
 .VPDoc .vp-doc .custom-block.tip {
-  border-left-color: var(--vp-c-green-2);
+  border-color: var(--vp-c-green-2);
 }
 
 .VPDoc .vp-doc .custom-block.warning {
-  border-left-color: var(--vp-c-yellow-2);
+  border-color: var(--vp-c-yellow-2);
 }
 
 .VPDoc .vp-doc .custom-block.danger {
-  border-left-color: var(--vp-c-red-2);
+  border-color: var(--vp-c-red-2);
 }
 
 .VPDoc .vp-doc .custom-block-title {
@@ -258,11 +246,6 @@
 
 /* ---------- 表格 ---------- */
 /* 长文表格滚动容器 */
-.vp-doc .vp-table-wrapper {
-  overflow-x: auto;
-  margin: var(--blog-space-4) 0;
-}
-
 .vp-doc .vp-table-wrapper table {
   margin: 0;
 }
@@ -343,8 +326,8 @@
 }
 
 /* ---------- 图片与图注 ---------- */
-.vp-doc .vp-figure {
-  margin: var(--blog-space-4) 0;
+.VPDoc .vp-doc .vp-figure {
+  margin: 24px 0;
 }
 
 .vp-doc .vp-figure img {
@@ -352,10 +335,11 @@
   margin: 0 auto;
 }
 
-.vp-doc .vp-figure figcaption {
-  margin-top: var(--blog-space-2);
+.VPDoc .vp-doc .vp-figure figcaption {
+  margin-top: 10px;
   text-align: center;
-  font-size: 12px;
+  font-size: 12.5px;
+  line-height: 1.6;
   color: var(--vp-c-text-3);
 }
 
@@ -370,17 +354,6 @@
 
 .VPDoc .vp-doc [data-fancybox] {
   cursor: zoom-in;
-}
-
-.VPDoc .vp-doc .vp-figure {
-  margin: 24px 0;
-}
-
-.VPDoc .vp-doc .vp-figure figcaption {
-  margin-top: 10px;
-  color: var(--vp-c-text-3);
-  font-size: 12.5px;
-  line-height: 1.6;
 }
 
 /* ---------- 脚注 ---------- */

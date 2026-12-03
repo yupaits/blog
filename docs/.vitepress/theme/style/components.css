@@ -186,13 +186,6 @@
     background-position: 0 0;
 }
 
-/* ---------- 评论区 ---------- */
-/* giscus 宽度与正文留出一点呼吸，并与上方正文拉开间距 */
-#giscus {
-    width: calc(100% - 8px);
-    margin-top: 28px;
-}
-
 /* ---------- 页脚 ---------- */
 body .VPFooter.VPFooter {
   padding: 40px 24px 36px;

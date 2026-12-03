@@ -7,9 +7,7 @@ defineProps({
     // 节点尺寸：normal / large
     size: {type: String, default: 'normal'},
     // 空心节点，用页面底色填充
-    hollow: {type: Boolean, default: false},
-    // 兼容原有写法，当前时间标签始终在内容上方
-    placement: {type: String, default: 'top'}
+    hollow: {type: Boolean, default: false}
 })
 </script>
 

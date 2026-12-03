@@ -12,35 +12,16 @@
 <script setup>
 import {computed} from 'vue'
 import {useData, useRoute} from 'vitepress'
+import {formatTimestamp} from '../utils/date.mjs'
+import {categoryToLink, pathToCategory} from '../utils/category.mjs'
 
 const {page} = useData()
 const route = useRoute()
 
-const decode = (value) => {
-  try {
-    return decodeURIComponent(value)
-  } catch {
-    return value
-  }
-}
-
 // 栏目取路径第一段，例如 /技术博客/xxx → 技术博客
-const category = computed(() => {
-  const segment = route.path.split('/').filter(Boolean)[0]
-  return segment ? decode(segment) : ''
-})
-const categoryLink = computed(() => `/${encodeURIComponent(category.value)}/`)
-
-const formatDate = (timestamp) => {
-  const date = new Date(timestamp)
-  const pad = (value) => String(value).padStart(2, '0')
-  return `${date.getFullYear()}-${pad(date.getMonth() + 1)}-${pad(date.getDate())}`
-}
-
-const updated = computed(() => {
-  const timestamp = page.value.lastUpdated
-  return timestamp ? formatDate(timestamp) : ''
-})
+const category = computed(() => pathToCategory(route.path))
+const categoryLink = computed(() => categoryToLink(category.value))
+const updated = computed(() => formatTimestamp(page.value.lastUpdated))
 
 const readingTime = computed(() => page.value.readingTime || {wordLabel: 0, minutes: 0})
 const wordcount = computed(() => readingTime.value.wordLabel)

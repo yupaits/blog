@@ -292,11 +292,64 @@
   }
 }
 
-@media (prefers-reduced-motion: reduce) {
-  .home-sections *,
-  .home-sections *::before,
-  .home-sections *::after {
-    transition-duration: 0.01ms !important;
-    animation-duration: 0.01ms !important;
+/* ---------- 首页 chips：精选与时间轴共用 ---------- */
+.home-sections .chip {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  height: 28px;
+  padding: 0 12px;
+  border: 1px solid var(--vp-c-divider);
+  border-radius: var(--blog-radius-pill, 999px);
+  background-color: var(--vp-c-bg-soft);
+  font-size: 12px;
+  line-height: 1;
+  color: var(--vp-c-text-2);
+  cursor: pointer;
+  transition: border-color var(--blog-duration-fast, 150ms) var(--blog-ease, ease),
+    background-color var(--blog-duration-fast, 150ms) var(--blog-ease, ease),
+    color var(--blog-duration-fast, 150ms) var(--blog-ease, ease);
+}
+
+.home-sections .chip:hover {
+  border-color: var(--vp-c-brand-2);
+  color: var(--vp-c-brand-1);
+}
+
+.home-sections .chip.active {
+  border-color: var(--vp-c-brand-1);
+  background-color: var(--vp-c-brand-soft);
+  color: var(--vp-c-brand-1);
+  font-weight: 600;
+}
+
+.home-sections .chip-count {
+  display: inline-flex;
+  align-items: baseline;
+  gap: 1px;
+  margin-left: 1px;
+  padding-left: 7px;
+  border-left: 1px solid var(--vp-c-divider);
+  font-size: 11px;
+  font-weight: 400;
+  font-variant-numeric: tabular-nums;
+  color: var(--vp-c-text-3);
+}
+
+.home-sections .chip-unit {
+  font-size: 10px;
+  opacity: 0.75;
+}
+
+.home-sections .chip:hover .chip-count,
+.home-sections .chip.active .chip-count {
+  border-left-color: currentColor;
+  color: currentColor;
+}
+
+@media (max-width: 640px) {
+  .home-sections .chip {
+    height: 32px;
+    padding: 0 13px;
   }
 }

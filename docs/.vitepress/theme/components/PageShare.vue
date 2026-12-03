@@ -9,8 +9,10 @@
 <script setup>
 import {useData} from 'vitepress'
 import {ref} from 'vue'
+import {usePageUrl} from '../utils/pageUrl.mjs'
 
 const {page} = useData()
+const pageUrl = usePageUrl()
 const label = ref('分享此页')
 let timer
 
@@ -22,15 +24,13 @@ const setLabel = (text) => {
   }, 2000)
 }
 
-const pageUrl = () => window.location.origin + window.location.pathname
-
 const share = async () => {
   if (navigator.share) {
     try {
       await navigator.share({
         title: document.title,
         text: page.value?.title,
-        url: pageUrl()
+        url: pageUrl.value
       })
       return
     } catch (error) {
@@ -38,7 +38,7 @@ const share = async () => {
     }
   }
   try {
-    await navigator.clipboard.writeText(pageUrl())
+    await navigator.clipboard.writeText(pageUrl.value)
     setLabel('链接已复制')
   } catch {
     setLabel('请复制地址栏链接')
