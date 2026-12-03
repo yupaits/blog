@@ -34,7 +34,7 @@ const readTime = computed(() => readingTime.value.minutes)
   flex-wrap: wrap;
   align-items: center;
   gap: 6px 10px;
-  margin: var(--blog-space-3, 12px) 0 14px;
+  margin: 0 0 14px;
   font-size: 12.5px;
   line-height: 1.6;
   font-variant-numeric: tabular-nums;
@@ -48,27 +48,21 @@ const readTime = computed(() => readingTime.value.minutes)
   padding: 0 10px;
   border-radius: var(--blog-radius-pill, 999px);
   background-color: var(--vp-c-brand-soft);
-  color: var(--vp-c-brand-1);
   font-size: 12px;
-  font-weight: 600;
   letter-spacing: 0.2px;
-  text-decoration: none;
   transition: background-color var(--blog-duration-fast, 150ms) var(--blog-ease, ease),
     color var(--blog-duration-fast, 150ms) var(--blog-ease, ease);
 }
 
-/* .vp-doc a:hover 的特异性高于单类名，这里用嵌套选择器覆盖 */
-.vp-doc .page-meta .page-meta-category {
+/* #doc-before 可能不在 .vp-doc 内，用 .page-meta 祖先提高特异性即可 */
+.page-meta .page-meta-category {
   color: var(--vp-c-brand-1);
   font-weight: 600;
   text-decoration: none;
 }
 
-.page-meta-category:hover {
+.page-meta .page-meta-category:hover {
   background-color: var(--vp-c-brand-1);
-}
-
-.vp-doc .page-meta .page-meta-category:hover {
   color: var(--vp-c-white);
   text-decoration: none;
 }
@@ -91,6 +85,66 @@ const readTime = computed(() => readingTime.value.minutes)
 
 .page-meta time {
   margin-left: 2px;
+}
+
+/* 宽屏放右侧大纲区顶部：紧凑卡片，正文列布局不变 */
+.page-meta.page-meta-aside {
+  display: grid;
+  grid-template-columns: max-content max-content;
+  justify-content: start;
+  align-items: center;
+  gap: 8px 0;
+  margin: 0 0 20px;
+  padding: 12px 14px;
+  border: 1px solid var(--vp-c-divider);
+  border-radius: var(--blog-radius-card, 12px);
+  background-color: var(--vp-c-bg-soft);
+  font-size: 11.5px;
+}
+
+.page-meta.page-meta-aside .page-meta-category {
+  grid-column: 1 / -1;
+  justify-self: start;
+  height: 22px;
+  padding: 0 8px;
+  font-size: 11.5px;
+}
+
+.page-meta.page-meta-aside .page-meta-item {
+  min-width: 0;
+}
+
+.page-meta.page-meta-aside .page-meta-item:first-of-type {
+  grid-column: 1 / -1;
+}
+
+.page-meta.page-meta-aside .page-meta-item + .page-meta-item::before {
+  display: none;
+}
+
+/* 字数与阅读时长挨紧，仅在这两项之间保留圆点 */
+.page-meta.page-meta-aside .page-meta-item:last-of-type::before {
+  content: "";
+  display: inline-block;
+  width: 3px;
+  height: 3px;
+  margin: 0 5px;
+  border-radius: 50%;
+  background-color: currentColor;
+  opacity: 0.45;
+  vertical-align: middle;
+}
+
+@media (min-width: 1280px) {
+  .page-meta-inline {
+    display: none;
+  }
+}
+
+@media (max-width: 1279px) {
+  .page-meta.page-meta-aside {
+    display: none;
+  }
 }
 
 @media (max-width: 639px) {
