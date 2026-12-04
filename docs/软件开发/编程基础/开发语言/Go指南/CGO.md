@@ -2,8 +2,7 @@
 
 由于 go 需要 GC，对于一些性能要求更高的场景，go 可能不太适合处理，c 作为传统的系统编程语言性能是非常优秀的，而 cgo 可以将两者联系起来，相互调用，让 go 调用 c，将性能敏感的任务交给 c 去完成，go 负责处理上层逻辑，cgo 同样支持 c 调用 go，不过这种场景比较少见，也不太建议这么做。
 
-::: tip
-文中代码演示的环境是 win10，命令行用的是`gitbash`，windows 用户建议提前安装好 mingw。
+::: tip 文中代码演示的环境是 win10，命令行用的是`gitbash`，windows 用户建议提前安装好 mingw。
 :::
 
 关于 cgo，官方有一个简单的介绍：[C? Go? Cgo! - The Go Programming Language](https://go.dev/blog/cgo)，如果想要更详细的介绍，可以在标准库`cmd/cgo/doc.go`中获取更加详细的信息，或者也可以直接看文档[cgo command - cmd/cgo - Go Packages](https://pkg.go.dev/cmd/cgo)，两者内容是完全一样的。
@@ -916,7 +915,7 @@ func main() {
 
 ### 指针
 
-![cgo_1](/images/软件开发/编程基础/开发语言/Go指南/CGO/cgo_1.webp)
+![cgo指针](/images/软件开发/编程基础/开发语言/Go指南/CGO/cgo_1.webp)
 
 谈到了指针避不开内存，cgo 之间相互调用最大的问题就是两门语言的内存模型并不相同，c 语言的内存完全是由开发者手动管理，用`malloc()`分配内存，`free()`释放内存，如果不去手动释放，它是绝对不会自己释放掉的，所以 c 的内存管理是非常稳定的。而 go 就不一样了，它带有 GC，并且 Goroutine 的栈空间是会动态调整的，当栈空间不足时会进行增长，那么这样一来，内存地址就可能发生了变化，跟上图一样（图画的并不严谨），指针可能就成了 c 中常见的悬挂指针。即便 cgo 在大多数情况可以避免内存移动（由[runtime.Pinner](https://pkg.go.dev/runtime#Pinner)来固定内存），但 go 官方也不建议在 c 中长期引用 go 的内存。但是反过来，go 中的指针引用 c 中的内存的话，是比较安全的，除非手动调用`C.free()`，否则这块内存是不会被自动释放掉的。
 

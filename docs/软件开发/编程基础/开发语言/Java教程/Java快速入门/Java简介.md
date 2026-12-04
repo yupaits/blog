@@ -106,7 +106,7 @@ Java规定，某个类定义的`public static void main(String[] args)`是Java�
 ### 如何运行Java程序
 Java源码本质上是一个文本文件，我们需要先用`javac`把`Hello.java`编译成字节码文件`Hello.class`，然后，用`java`命令执行这个字节码文件：
 
-![](/images/软件开发/编程基础/开发语言/Java教程/Java快速入门/Java简介/1653836931051-989753cc-e12f-4ba3-a655-fb181ac42a93.jpeg)
+![Java编译执行](/images/软件开发/编程基础/开发语言/Java教程/Java快速入门/Java简介/1653836931051-989753cc-e12f-4ba3-a655-fb181ac42a93.jpeg)
 
 因此，可执行文件`javac`是编译器，而可执行文件`java`就是虚拟机。
 
