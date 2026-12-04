@@ -34,8 +34,9 @@
   background-color: var(--blog-color-link);
 }
 
-.VPDoc .vp-doc h2 .header-anchor {
-  top: 0.15em;
+.VPDoc .vp-doc :is(h1, h2, h3, h4, h5, h6) > .header-anchor {
+  top: 0;
+  line-height: inherit;
 }
 
 .VPDoc .vp-doc h3 {
