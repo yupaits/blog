@@ -34,6 +34,8 @@ const collectReadingStats = (pageData, ctx) => {
         .replace(/!\[[^\]]*\]\([^)\n]+\)/g, ' ')
         .replace(/\[([^\]]+)\]\([^)]+\)/g, '$1')
         .replace(/^```[\s\S]*?^```/gm, ' ')
+        .replace(/<script\b[^>]*>[\s\S]*?<\/script\s*>/gi, ' ')
+        .replace(/<style\b[^>]*>[\s\S]*?<\/style\s*>/gi, ' ')
         .replace(/`[^`\n]*`/g, ' ')
         .replace(/<[^>]+>/g, ' ')
     const words = countWords(text)
