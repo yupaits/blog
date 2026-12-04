@@ -9,7 +9,7 @@
 - virtio-win.iso驱动包（[下载地址](https://fedorapeople.org/groups/virt/virtio-win/direct-downloads/latest-virtio/)）
 - 核显直通rom文件（可以在github上搜索下载，或是在部分硬件厂商的用户QQ群资料中获取）
 
-![win10镜像virtio-win驱动](/images/生活记录/酷玩数码/mini主机/pve虚拟机/安装Windows10开启核显直通/win10镜像virtio-win驱动.png)
+![win10镜像virtio win驱动](/images/生活记录/酷玩数码/mini主机/pve虚拟机/安装Windows10开启核显直通/win10镜像virtio-win驱动.png)
 
 ## 安装过程
 
