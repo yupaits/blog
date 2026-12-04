@@ -65,13 +65,30 @@ const copyOriginal = async (srcFile, outFile) => {
     return fs.stat(outFile)
 }
 
+const svgSizeToPx = (raw) => {
+    const match = String(raw).trim().match(/^(-?\d+(?:\.\d+)?)(px|ex|em|pt|pc|mm|cm|in)?$/i)
+    if (!match) return 0
+    const value = Number.parseFloat(match[1])
+    const unit = (match[2] || 'px').toLowerCase()
+    const factors = {
+        px: 1,
+        ex: 8,
+        em: 16,
+        pt: 4 / 3,
+        pc: 16,
+        mm: 96 / 25.4,
+        cm: 96 / 2.54,
+        in: 96
+    }
+    return Number.isFinite(value) ? value * (factors[unit] || 1) : 0
+}
+
 const readSvgSize = async (file) => {
     const text = await fs.readFile(file, 'utf8')
     const tag = text.match(/<svg\b[^>]*>/i)?.[0] || ''
     const attr = (name) => {
         const match = tag.match(new RegExp(`\\b${name}\\s*=\\s*["']([^"']+)["']`, 'i'))
-        const value = match ? Number.parseFloat(match[1]) : 0
-        return Number.isFinite(value) ? value : 0
+        return match ? svgSizeToPx(match[1]) : 0
     }
     return {width: attr('width'), height: attr('height')}
 }
