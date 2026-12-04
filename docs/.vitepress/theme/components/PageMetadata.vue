@@ -1,14 +1,24 @@
 <template>
-  <section class="page-meta" aria-label="文章信息">
+  <section class="page-meta"
+           :class="{
+             'page-meta-no-category': !category,
+             'page-meta-no-dates': !published && !updated,
+             'page-meta-published-only': published && !updated
+           }"
+           aria-label="文章信息">
     <a v-if="category" class="page-meta-category" :href="categoryLink">{{ category }}</a>
-    <span v-if="published" class="page-meta-item">
-      发表于 <time :datetime="published">{{ published }}</time>
-    </span>
-    <span v-if="updated" class="page-meta-item">
-      更新于 <time :datetime="updated">{{ updated }}</time>
-    </span>
-    <span v-if="wordcount" class="page-meta-item">{{ wordcount }} 字</span>
-    <span v-if="readTime" class="page-meta-item">阅读 {{ readTime }} 分钟</span>
+    <div v-if="published || updated" class="page-meta-dates">
+      <span v-if="published" class="page-meta-item">
+        发表于 <time :datetime="published">{{ published }}</time>
+      </span>
+      <span v-if="updated" class="page-meta-item">
+        更新于 <time :datetime="updated">{{ updated }}</time>
+      </span>
+    </div>
+    <div v-if="wordcount || readTime" class="page-meta-reading">
+      <span v-if="wordcount" class="page-meta-item">{{ wordcount }} 字</span>
+      <span v-if="readTime" class="page-meta-item">阅读 {{ readTime }} 分钟</span>
+    </div>
   </section>
 </template>
 
@@ -39,10 +49,14 @@ const readTime = computed(() => readingTime.value.minutes)
 
 <style>
 .page-meta {
-  display: flex;
-  flex-wrap: wrap;
+  display: grid;
+  grid-template-columns: minmax(0, max-content) minmax(0, 1fr);
+  grid-template-areas:
+    "category reading"
+    "dates dates";
   align-items: center;
-  gap: 6px 10px;
+  column-gap: 10px;
+  row-gap: 4px;
   margin: 0 0 14px;
   font-size: var(--blog-fs-md);
   line-height: var(--blog-lh-base);
@@ -50,9 +64,51 @@ const readTime = computed(() => readingTime.value.minutes)
   color: var(--vp-c-text-2);
 }
 
+.page-meta-no-category {
+  grid-template-columns: minmax(0, 1fr);
+  grid-template-areas:
+    "reading"
+    "dates";
+}
+
+.page-meta-no-dates {
+  grid-template-areas: "category reading";
+}
+
+.page-meta-no-category.page-meta-no-dates {
+  grid-template-areas: "reading";
+}
+
+.page-meta-dates,
+.page-meta-reading {
+  display: flex;
+  min-width: 0;
+}
+
+.page-meta-dates {
+  grid-area: dates;
+  flex-direction: column;
+  align-items: flex-start;
+  row-gap: 4px;
+}
+
+.page-meta-reading {
+  grid-area: reading;
+  flex-wrap: wrap;
+  align-items: center;
+  row-gap: 6px;
+  column-gap: 0;
+}
+
+.page-meta-dates .page-meta-item + .page-meta-item::before {
+  display: none;
+}
+
 .page-meta-category {
+  grid-area: category;
   display: inline-flex;
   align-items: center;
+  min-width: 0;
   height: 24px;
   padding: 0 10px;
   border-radius: var(--blog-radius-pill, 999px);
@@ -85,22 +141,26 @@ const readTime = computed(() => readingTime.value.minutes)
   content: "";
   width: 3px;
   height: 3px;
-  margin-right: 6px;
+  margin: 0 6px;
   border-radius: 50%;
   background-color: currentColor;
   opacity: 0.45;
 }
 
 .page-meta time {
-  margin-left: 2px;
+  margin-left: 4px;
 }
 
 .page-meta.page-meta-aside {
-  display: grid;
-  grid-template-columns: max-content max-content;
+  grid-template-columns: minmax(0, 1fr);
+  grid-template-areas:
+    "category"
+    "dates"
+    "reading";
   justify-content: start;
   align-items: center;
-  gap: 8px 0;
+  row-gap: 6px;
+  column-gap: 10px;
   margin: 0 0 20px;
   padding: 12px 14px;
   border: 1px solid var(--vp-c-divider);
@@ -109,8 +169,23 @@ const readTime = computed(() => readingTime.value.minutes)
   font-size: var(--blog-fs-xs);
 }
 
+.page-meta.page-meta-aside.page-meta-no-category {
+  grid-template-areas:
+    "dates"
+    "reading";
+}
+
+.page-meta.page-meta-aside.page-meta-no-dates {
+  grid-template-areas:
+    "category"
+    "reading";
+}
+
+.page-meta.page-meta-aside.page-meta-no-category.page-meta-no-dates {
+  grid-template-areas: "reading";
+}
+
 .page-meta.page-meta-aside .page-meta-category {
-  grid-column: 1 / -1;
   justify-self: start;
   height: 22px;
   padding: 0 8px;
@@ -121,24 +196,32 @@ const readTime = computed(() => readingTime.value.minutes)
   min-width: 0;
 }
 
-.page-meta.page-meta-aside .page-meta-item:first-of-type {
-  grid-column: 1 / -1;
+.page-meta.page-meta-aside .page-meta-dates .page-meta-item {
+  flex: none;
+}
+
+.page-meta.page-meta-aside .page-meta-dates time {
+  margin-left: 4px;
 }
 
 .page-meta.page-meta-aside .page-meta-item + .page-meta-item::before {
   display: none;
 }
 
-.page-meta.page-meta-aside .page-meta-item:last-of-type::before {
+.page-meta.page-meta-aside .page-meta-item:not(:first-of-type):last-of-type::before {
   content: "";
   display: inline-block;
   width: 3px;
   height: 3px;
-  margin: 0 5px;
+  margin: 0 6px;
   border-radius: 50%;
   background-color: currentColor;
   opacity: 0.45;
   vertical-align: middle;
+}
+
+.page-meta.page-meta-aside .page-meta-dates .page-meta-item + .page-meta-item::before {
+  display: none;
 }
 
 @media (min-width: 1280px) {
@@ -151,13 +234,99 @@ const readTime = computed(() => readingTime.value.minutes)
   .page-meta.page-meta-aside {
     display: none;
   }
+
+  .page-meta-dates {
+    flex-direction: row;
+    flex-wrap: nowrap;
+    align-items: center;
+    row-gap: 0;
+  }
+
+  .page-meta-dates .page-meta-item {
+    flex: none;
+  }
+
+  .page-meta-dates .page-meta-item + .page-meta-item::before {
+    display: inline-block;
+    margin: 0 6px;
+  }
+
+  .page-meta-published-only {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    column-gap: 0;
+    row-gap: 4px;
+  }
+
+  .page-meta-published-only .page-meta-dates {
+    display: contents;
+  }
+
+  .page-meta-published-only .page-meta-category,
+  .page-meta-published-only .page-meta-reading,
+  .page-meta-published-only .page-meta-dates .page-meta-item {
+    flex: none;
+  }
+
+  .page-meta-published-only .page-meta-dates .page-meta-item {
+    order: 1;
+    margin-left: 10px;
+  }
+
+  .page-meta-no-category.page-meta-published-only .page-meta-dates .page-meta-item {
+    margin-left: 0;
+  }
+
+  .page-meta-published-only .page-meta-reading {
+    order: 2;
+  }
+
+  .page-meta-published-only .page-meta-dates .page-meta-item::after {
+    content: "";
+    display: inline-block;
+    width: 3px;
+    height: 3px;
+    margin: 0 6px;
+    border-radius: 50%;
+    background-color: currentColor;
+    opacity: 0.45;
+    vertical-align: middle;
+  }
 }
 
 @media (max-width: 639px) {
   .page-meta {
     font-size: var(--blog-fs-sm);
-    gap: 6px 8px;
+    column-gap: 8px;
+    row-gap: 3px;
     margin-bottom: 12px;
+  }
+
+  .page-meta-published-only {
+    column-gap: 0;
+  }
+
+  .page-meta-dates,
+  .page-meta-reading {
+    column-gap: 0;
+  }
+
+  .page-meta-reading {
+    flex-wrap: nowrap;
+  }
+
+  .page-meta-reading .page-meta-item {
+    flex: none;
+  }
+
+}
+
+@media (max-width: 360px) {
+  .page-meta-category {
+    overflow: hidden;
+    text-overflow: ellipsis;
+    white-space: nowrap;
   }
 }
 </style>
