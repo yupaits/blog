@@ -57,10 +57,11 @@ const gitFallback = (key, kind, cache) => {
     let timestamp = 0
     try {
         const args = kind === 'first'
-            ? ['--follow', '--diff-filter=A', '--reverse', '--format=%ct', '--', key]
+            ? ['--follow', '--format=%ct', '--', key]
             : ['-1', '--follow', '--format=%ct', '--', key]
-        const output = gitLog(...args).trim()
-        const seconds = Number(output.split('\n')[0])
+        const lines = gitLog(...args).trim().split('\n').filter(Boolean)
+        const value = kind === 'first' ? lines[lines.length - 1] : lines[0]
+        const seconds = Number(value)
         if (Number.isFinite(seconds)) timestamp = seconds * 1000
     } catch {
     }
