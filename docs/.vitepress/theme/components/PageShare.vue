@@ -91,9 +91,9 @@ const share = async () => {
 }
 
 .share-btn:hover {
-  border-color: var(--vp-c-brand-2);
-  background-color: var(--vp-c-brand-soft);
-  color: var(--vp-c-brand-1);
+  border-color: var(--blog-color-accent-strong);
+  background-color: var(--blog-color-accent-soft);
+  color: var(--blog-color-link);
 }
 
 .share-btn:active {
@@ -101,7 +101,7 @@ const share = async () => {
 }
 
 .share-btn.success {
-  border-color: var(--vp-c-brand-1);
-  color: var(--vp-c-brand-1);
+  border-color: var(--blog-color-link);
+  color: var(--blog-color-link);
 }
 </style>

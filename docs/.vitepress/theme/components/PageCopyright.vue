@@ -83,7 +83,7 @@ onBeforeUnmount(() => clearTimeout(copiedTimer))
 }
 
 .page-copyright a {
-  color: var(--vp-c-brand-1);
+  color: var(--blog-color-link);
   overflow-wrap: anywhere;
   word-break: break-word;
   text-decoration: none;
@@ -106,8 +106,8 @@ onBeforeUnmount(() => clearTimeout(copiedTimer))
 }
 
 .copy-link:hover {
-  border-color: var(--vp-c-brand-2);
-  color: var(--vp-c-brand-1);
+  border-color: var(--blog-color-accent-strong);
+  color: var(--blog-color-link);
 }
 
 .page-copyright a:hover {

@@ -241,9 +241,9 @@ const moveFocus = (index, delta) => {
 }
 
 .nav-btn:hover {
-  border-color: var(--vp-c-brand-1);
-  background-color: var(--vp-c-brand-soft);
-  color: var(--vp-c-brand-1);
+  border-color: var(--blog-color-link);
+  background-color: var(--blog-color-accent-soft);
+  color: var(--blog-color-link);
 }
 
 .nav-btn svg {
@@ -268,7 +268,7 @@ const moveFocus = (index, delta) => {
   padding: var(--blog-space-5, 20px);
   overflow: hidden;
   background:
-    radial-gradient(120% 120% at 100% 0%, var(--vp-c-brand-soft), transparent 58%),
+    radial-gradient(120% 120% at 100% 0%, var(--blog-color-accent-soft), transparent 58%),
     var(--vp-c-bg-soft);
 }
 
@@ -279,7 +279,7 @@ const moveFocus = (index, delta) => {
   bottom: -34px;
   font-size: var(--blog-fs-display);
   line-height: 1;
-  color: var(--vp-c-brand-1);
+  color: var(--blog-color-link);
   opacity: 0.08;
   pointer-events: none;
 }
@@ -340,7 +340,7 @@ const moveFocus = (index, delta) => {
   font-size: var(--blog-fs-md);
   font-weight: var(--blog-fw-semibold);
   line-height: var(--blog-lh-base);
-  color: var(--vp-c-brand-1);
+  color: var(--blog-color-link);
 }
 
 .detail-link svg {
@@ -427,8 +427,8 @@ const moveFocus = (index, delta) => {
 }
 
 .featured-item.active {
-  border-color: var(--vp-c-brand-1);
-  background-color: var(--vp-c-brand-soft);
+  border-color: var(--blog-color-link);
+  background-color: var(--blog-color-accent-soft);
 }
 
 .featured-item:focus-visible {
@@ -445,7 +445,7 @@ const moveFocus = (index, delta) => {
 }
 
 .featured-item.active .item-index {
-  color: var(--vp-c-brand-1);
+  color: var(--blog-color-link);
 }
 
 .item-body {
@@ -466,7 +466,7 @@ const moveFocus = (index, delta) => {
 }
 
 .featured-item.active .item-title {
-  color: var(--vp-c-brand-1);
+  color: var(--blog-color-link);
 }
 
 .item-sub {

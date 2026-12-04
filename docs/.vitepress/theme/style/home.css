@@ -1,8 +1,8 @@
 :root {
   --vp-home-hero-name-color: transparent;
-  --vp-home-hero-name-background: -webkit-linear-gradient(120deg, var(--vp-c-brand-1) 20%, var(--vp-c-brand-3));
+  --vp-home-hero-name-background: -webkit-linear-gradient(120deg, var(--blog-color-link) 20%, var(--blog-color-accent));
 
-  --vp-home-hero-image-background-image: -webkit-linear-gradient(120deg, var(--vp-c-brand-1) 20%, var(--vp-c-brand-3));
+  --vp-home-hero-image-background-image: -webkit-linear-gradient(120deg, var(--blog-color-accent) 20%, var(--blog-color-accent-decor));
   --vp-home-hero-image-filter: blur(40px);
 }
 
@@ -35,8 +35,8 @@
   z-index: 0;
   pointer-events: none;
   background:
-    radial-gradient(58% 55% at 10% 6%, var(--vp-c-brand-soft), transparent 72%),
-    radial-gradient(42% 45% at 92% 2%, color-mix(in srgb, var(--vp-c-brand-3) 12%, transparent), transparent 70%);
+    radial-gradient(58% 55% at 10% 6%, var(--blog-color-accent-soft), transparent 72%),
+    radial-gradient(42% 45% at 92% 2%, color-mix(in srgb, var(--blog-color-accent-decor) 12%, transparent), transparent 70%);
 }
 
 .VPHero .name,
@@ -68,11 +68,11 @@
 }
 
 .VPHero .VPButton.brand {
-  box-shadow: 0 8px 20px -10px color-mix(in srgb, var(--vp-c-brand-1) 70%, transparent);
+  box-shadow: var(--blog-shadow-brand);
 }
 
 .VPHero .VPButton.brand:hover {
-  box-shadow: 0 10px 24px -10px color-mix(in srgb, var(--vp-c-brand-1) 80%, transparent);
+  box-shadow: var(--blog-shadow-brand);
 }
 
 .VPFeature {
@@ -135,7 +135,7 @@
   height: 5px;
   margin-right: var(--blog-space-2, 8px);
   border-radius: 50%;
-  background-color: var(--vp-c-brand-1);
+  background-color: var(--blog-color-link);
   vertical-align: 0.3em;
 }
 
@@ -162,7 +162,7 @@
 }
 
 .home-sections .home-link:hover {
-  color: var(--vp-c-brand-1);
+  color: var(--blog-color-link);
 }
 
 .home-muted {
@@ -174,7 +174,7 @@
 .home-sections a:focus-visible,
 .home-sections summary:focus-visible,
 .home-sections button:focus-visible {
-  outline: 2px solid var(--vp-c-brand-1);
+  outline: 2px solid var(--blog-color-focus);
   outline-offset: 2px;
 }
 
@@ -289,14 +289,14 @@
 }
 
 .home-sections .chip:hover {
-  border-color: var(--vp-c-brand-2);
-  color: var(--vp-c-brand-1);
+  border-color: var(--blog-color-accent-strong);
+  color: var(--blog-color-link);
 }
 
 .home-sections .chip.active {
-  border-color: var(--vp-c-brand-1);
-  background-color: var(--vp-c-brand-soft);
-  color: var(--vp-c-brand-1);
+  border-color: var(--blog-color-link);
+  background-color: var(--blog-color-accent-soft);
+  color: var(--blog-color-link);
   font-weight: var(--blog-fw-semibold);
 }
 

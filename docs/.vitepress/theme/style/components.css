@@ -1,6 +1,6 @@
 .vp-doc .timeline {
     --tl-line: var(--vp-c-divider);
-    --tl-node: var(--vp-c-brand-1);
+    --tl-node: var(--blog-color-accent);
     font-family: var(--blog-font-sans);
     list-style: none;
     margin: 24px 0;
@@ -53,7 +53,7 @@
 }
 
 .vp-doc .timeline-item.is-primary {
-    --tl-node: var(--vp-c-brand-1);
+    --tl-node: var(--blog-color-accent);
 }
 
 .vp-doc .timeline-item.is-success {
@@ -209,20 +209,20 @@ body .VPFooter .copyright::before {
 }
 
 body .VPFooter a {
-  color: var(--vp-c-brand-1);
+  color: var(--blog-color-link);
   text-decoration: none;
   transition: text-decoration-color var(--blog-duration-fast, 150ms) var(--blog-ease, ease);
 }
 
 body .VPFooter a:hover {
-  color: var(--vp-c-brand-1);
+  color: var(--blog-color-link);
   text-decoration: underline;
   text-decoration-thickness: 1px;
   text-underline-offset: 3px;
 }
 
 body .VPFooter a:focus-visible {
-  outline: 2px solid var(--vp-c-brand-1);
+  outline: 2px solid var(--blog-color-focus);
   outline-offset: 2px;
 }
 

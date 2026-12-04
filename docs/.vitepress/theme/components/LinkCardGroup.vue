@@ -65,7 +65,7 @@ const linkGroup = (groupItem) => {
   width: 5px;
   height: 5px;
   border-radius: 50%;
-  background-color: var(--vp-c-brand-1);
+  background-color: var(--blog-color-link);
 }
 
 .link-card-group .card-container {

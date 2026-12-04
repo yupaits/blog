@@ -31,7 +31,7 @@
   width: 5px;
   height: 5px;
   border-radius: 50%;
-  background-color: var(--vp-c-brand-1);
+  background-color: var(--blog-color-link);
 }
 
 .VPDoc .vp-doc h2 .header-anchor {
@@ -81,11 +81,11 @@
 }
 
 .VPDoc .vp-doc ::selection {
-  background-color: var(--vp-c-brand-soft);
+  background-color: var(--blog-color-accent-soft);
 }
 
 .VPDoc .vp-doc a {
-  color: var(--vp-c-brand-1);
+  color: var(--blog-color-link);
   text-decoration: none;
   text-underline-offset: 3px;
   transition: color var(--blog-duration-fast, 150ms) var(--blog-ease, ease);
@@ -143,18 +143,18 @@
 }
 
 .VPDocAsideOutline .outline-link.active {
-  color: var(--vp-c-brand-1);
+  color: var(--blog-color-link);
   font-weight: var(--blog-fw-medium);
 }
 
 .VPDocAsideOutline .outline-marker {
   width: 3px;
   border-radius: 0;
-  background-color: var(--vp-c-brand-1);
+  background-color: var(--blog-color-link);
 }
 
 .VPDocAsideOutline .outline-link:focus-visible {
-  outline: 2px solid var(--vp-c-brand-1);
+  outline: 2px solid var(--blog-color-focus);
   outline-offset: 2px;
 }
 
@@ -175,7 +175,7 @@
 }
 
 .pager-link:hover {
-  border-color: var(--vp-c-brand-2);
+  border-color: var(--blog-color-accent-strong);
   background-color: var(--vp-c-bg-soft);
 }
 
@@ -193,11 +193,11 @@
 }
 
 .pager-link:hover .title {
-  color: var(--vp-c-brand-1);
+  color: var(--blog-color-link);
 }
 
 .pager-link:focus-visible {
-  outline: 2px solid var(--vp-c-brand-1);
+  outline: 2px solid var(--blog-color-focus);
   outline-offset: 2px;
 }
 

@@ -35,7 +35,7 @@ const {preview} = defineProps(['preview'])
 .draft-box {
   padding: 14px 18px;
   border: 1px solid var(--vp-c-divider);
-  border-left: 3px solid var(--vp-c-brand-2);
+  border-left: 3px solid var(--blog-color-accent-border);
   border-radius: var(--blog-radius, 8px);
   background-color: var(--vp-c-bg-soft);
 }
@@ -57,17 +57,17 @@ const {preview} = defineProps(['preview'])
   flex: 0 0 auto;
   width: 16px;
   height: 16px;
-  color: var(--vp-c-brand-1);
+  color: var(--blog-color-link);
 }
 
 .badge {
   display: inline-flex;
   align-items: center;
   padding: 1px 8px;
-  border: 1px solid color-mix(in srgb, var(--vp-c-brand-2) 55%, var(--vp-c-divider));
+  border: 1px solid var(--blog-color-accent-border);
   border-radius: var(--blog-radius-pill, 999px);
   background-color: transparent;
-  color: var(--vp-c-brand-1);
+  color: var(--blog-color-link);
   font-size: var(--blog-fs-sm);
   font-weight: var(--blog-fw-semibold);
   line-height: 20px;

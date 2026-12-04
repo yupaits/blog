@@ -278,10 +278,10 @@ html.theme-transitioning #app {
   right: var(--blog-backtop-right);
   bottom: calc(var(--blog-backtop-bottom) + var(--blog-backtop-size) + var(--blog-backtop-gap));
   padding: 8px 14px;
-  border: 1px solid var(--vp-c-brand-1);
+  border: 1px solid var(--blog-color-accent-border);
   border-radius: var(--blog-radius-pill, 999px);
   background-color: var(--vp-c-bg);
-  color: var(--vp-c-brand-1);
+  color: var(--blog-color-link);
   font-size: var(--blog-fs-sm);
   box-shadow: var(--blog-shadow-card, none);
 }

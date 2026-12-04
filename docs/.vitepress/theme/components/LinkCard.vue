@@ -343,9 +343,9 @@ onBeforeUnmount(hideTip)
 
 .linkcard:hover {
   transform: translateY(-2px);
-  border-color: color-mix(in srgb, var(--vp-c-brand-2) 55%, var(--vp-c-divider));
+  border-color: var(--blog-color-accent-border);
   background-color: var(--vp-c-bg-elv);
-  box-shadow: 0 12px 28px -20px color-mix(in srgb, var(--vp-c-brand-1) 45%, transparent);
+  box-shadow: var(--blog-shadow-brand-soft);
 }
 
 .linkcard.linkcard:hover {
@@ -353,7 +353,7 @@ onBeforeUnmount(hideTip)
 }
 
 .linkcard:focus-visible {
-  outline: 2px solid var(--vp-c-brand-1);
+  outline: 2px solid var(--blog-color-focus);
   outline-offset: 2px;
 }
 
@@ -455,7 +455,7 @@ onBeforeUnmount(hideTip)
 }
 
 .linkcard.block .description .subtitle:focus-visible {
-  outline: 2px solid var(--vp-c-brand-1);
+  outline: 2px solid var(--blog-color-focus);
   outline-offset: 3px;
 }
 

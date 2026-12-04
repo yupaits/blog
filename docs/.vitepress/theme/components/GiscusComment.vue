@@ -106,7 +106,7 @@ onBeforeUnmount(() => {
   width: 14px;
   height: 14px;
   border: 2px solid var(--vp-c-divider);
-  border-top-color: var(--vp-c-brand-1);
+  border-top-color: var(--blog-color-link);
   border-radius: 50%;
   animation: comment-spin 0.8s linear infinite;
 }
@@ -120,13 +120,13 @@ onBeforeUnmount(() => {
   border: 1px solid var(--vp-c-divider);
   border-radius: var(--blog-radius-pill, 999px);
   background-color: var(--vp-c-bg);
-  color: var(--vp-c-brand-1);
+  color: var(--blog-color-link);
   font-size: var(--blog-fs-sm);
   cursor: pointer;
 }
 
 .comment-retry:hover {
-  border-color: var(--vp-c-brand-2);
+  border-color: var(--blog-color-accent-strong);
 }
 
 .giscus-comment {

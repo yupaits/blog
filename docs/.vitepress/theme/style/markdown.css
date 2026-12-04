@@ -1,7 +1,7 @@
 .VPDoc .vp-doc blockquote {
   margin: 22px 0;
   padding: 14px 18px;
-  border-left: 3px solid var(--vp-c-brand-2);
+  border-left: 3px solid var(--blog-color-accent-border);
   border-radius: 0 var(--blog-radius, 8px) var(--blog-radius, 8px) 0;
   background-color: var(--vp-c-bg-soft);
   color: var(--vp-c-text-2);
@@ -138,16 +138,16 @@
 
 .VPDoc .vp-doc [class*='language-'] > button.copy:focus-visible {
   opacity: 1;
-  outline: 2px solid var(--vp-c-brand-1);
+  outline: 2px solid var(--blog-color-focus);
   outline-offset: 2px;
 }
 
 :root {
-  --vp-code-line-highlight-color: rgba(212, 56, 13, 0.08);
+  --vp-code-line-highlight-color: color-mix(in srgb, var(--blog-color-accent) 8%, transparent);
 }
 
 .dark {
-  --vp-code-line-highlight-color: rgba(255, 156, 110, 0.14);
+  --vp-code-line-highlight-color: color-mix(in srgb, var(--blog-color-accent) 14%, transparent);
 }
 
 .vp-code-group {
@@ -175,7 +175,10 @@
 }
 
 :root {
-  --vp-custom-block-tip-bg: var(--vp-c-green-soft);
+  --vp-custom-block-tip-bg: var(--blog-color-success-soft);
+  --vp-custom-block-info-bg: var(--blog-color-info-soft);
+  --vp-custom-block-warning-bg: var(--blog-color-warning-soft);
+  --vp-custom-block-danger-bg: var(--blog-color-danger-soft);
   --vp-custom-block-font-size: var(--blog-fs-base);
   --vp-custom-block-code-font-size: var(--blog-fs-md);
 }
@@ -191,15 +194,35 @@
 }
 
 .VPDoc .vp-doc .custom-block.tip {
-  border-color: var(--vp-c-green-2);
+  border-color: var(--blog-color-success);
+}
+
+.VPDoc .vp-doc .custom-block.info {
+  border-color: var(--blog-color-info);
 }
 
 .VPDoc .vp-doc .custom-block.warning {
-  border-color: var(--vp-c-yellow-2);
+  border-color: var(--blog-color-warning);
 }
 
 .VPDoc .vp-doc .custom-block.danger {
-  border-color: var(--vp-c-red-2);
+  border-color: var(--blog-color-danger);
+}
+
+.VPDoc .vp-doc .custom-block.tip .custom-block-title {
+  color: var(--blog-color-success);
+}
+
+.VPDoc .vp-doc .custom-block.info .custom-block-title {
+  color: var(--blog-color-info);
+}
+
+.VPDoc .vp-doc .custom-block.warning .custom-block-title {
+  color: var(--blog-color-warning);
+}
+
+.VPDoc .vp-doc .custom-block.danger .custom-block-title {
+  color: var(--blog-color-danger);
 }
 
 .VPDoc .vp-doc .custom-block-title {
@@ -344,13 +367,13 @@
   border: 1px solid var(--vp-c-divider);
   border-radius: 8px;
   background-color: var(--vp-c-bg-soft);
-  color: var(--vp-c-brand-1);
+  color: var(--blog-color-link);
   font-size: var(--blog-fs-base);
   cursor: pointer;
 }
 
 .vp-doc .video-play:hover {
-  background-color: var(--vp-c-brand-soft);
+  background-color: var(--blog-color-accent-soft);
 }
 
 @media (max-width: 639px) {

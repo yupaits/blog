@@ -103,7 +103,7 @@ onBeforeUnmount(() => {
 
 .progress-ring-circle {
   fill: none;
-  stroke: var(--vp-c-brand-1);
+  stroke: var(--blog-color-accent);
   stroke-width: 2;
   stroke-linecap: round;
   transition: stroke-dashoffset var(--blog-duration-fast, 150ms) linear;
@@ -135,13 +135,13 @@ onBeforeUnmount(() => {
 }
 
 .back-top-button:hover {
-  color: var(--vp-c-brand-1);
-  border-color: var(--vp-c-brand-2);
-  background-color: var(--vp-c-brand-soft);
+  color: var(--blog-color-link);
+  border-color: var(--blog-color-accent-strong);
+  background-color: var(--blog-color-accent-soft);
 }
 
 .back-top-button:focus-visible {
-  outline: 2px solid var(--vp-c-brand-1);
+  outline: 2px solid var(--blog-color-focus);
   outline-offset: 3px;
 }
 

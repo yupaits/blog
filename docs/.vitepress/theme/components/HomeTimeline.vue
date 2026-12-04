@@ -184,9 +184,9 @@ const formatDay = (seconds) => formatCnDate(seconds, 'M/DD')
 }
 
 .toggle-all:hover {
-  border-color: var(--vp-c-brand-1);
-  background-color: var(--vp-c-brand-soft);
-  color: var(--vp-c-brand-1);
+  border-color: var(--blog-color-link);
+  background-color: var(--blog-color-accent-soft);
+  color: var(--blog-color-link);
 }
 
 .timeline-toolbar {
@@ -213,7 +213,7 @@ const formatDay = (seconds) => formatCnDate(seconds, 'M/DD')
 }
 
 .timeline-search:focus-within {
-  border-color: var(--vp-c-brand-1);
+  border-color: var(--blog-color-link);
 }
 
 .timeline-search svg {
@@ -257,8 +257,8 @@ const formatDay = (seconds) => formatCnDate(seconds, 'M/DD')
 }
 
 .search-clear:hover {
-  background-color: var(--vp-c-brand-soft);
-  color: var(--vp-c-brand-1);
+  background-color: var(--blog-color-accent-soft);
+  color: var(--blog-color-link);
 }
 
 .year-chips {
@@ -275,23 +275,23 @@ const formatDay = (seconds) => formatCnDate(seconds, 'M/DD')
   gap: var(--blog-space-2, 8px);
   margin-bottom: var(--blog-space-3, 12px);
   padding: 10px 14px;
-  border-left: 3px solid var(--vp-c-brand-1);
+  border-left: 3px solid var(--blog-color-accent-border);
   border-radius: var(--blog-radius, 8px);
-  background-color: var(--vp-c-brand-soft);
+  background-color: var(--blog-color-accent-soft);
   font-size: var(--blog-fs-md);
   line-height: var(--blog-lh-base);
   color: var(--vp-c-text-2);
 }
 
 .timeline-filter strong {
-  color: var(--vp-c-brand-1);
+  color: var(--blog-color-link);
 }
 
 .timeline-filter button {
   border: none;
   background: transparent;
   font-size: var(--blog-fs-sm);
-  color: var(--vp-c-brand-1);
+  color: var(--blog-color-link);
   text-decoration: underline;
   cursor: pointer;
 }
@@ -342,12 +342,12 @@ const formatDay = (seconds) => formatCnDate(seconds, 'M/DD')
 
 .year-chevron.open {
   transform: rotate(90deg);
-  color: var(--vp-c-brand-1);
+  color: var(--blog-color-link);
 }
 
 .year-head:hover .year-chevron,
 .year-head:hover .year-label {
-  color: var(--vp-c-brand-2);
+  color: var(--blog-color-accent-strong);
 }
 
 .year-label {
@@ -355,7 +355,7 @@ const formatDay = (seconds) => formatCnDate(seconds, 'M/DD')
   font-size: var(--blog-fs-xl);
   font-weight: var(--blog-fw-bold);
   line-height: var(--blog-lh-snug);
-  color: var(--vp-c-brand-1);
+  color: var(--blog-color-link);
   font-variant-numeric: tabular-nums;
   transition: color var(--blog-duration-fast, 150ms) var(--blog-ease, ease);
 }
@@ -387,8 +387,8 @@ const formatDay = (seconds) => formatCnDate(seconds, 'M/DD')
 }
 
 .timeline-search:focus-within {
-  border-color: var(--vp-c-brand-2);
-  box-shadow: 0 0 0 3px var(--vp-c-brand-soft);
+  border-color: var(--blog-color-accent-strong);
+  box-shadow: 0 0 0 3px var(--blog-color-accent-soft);
 }
 
 .post-list {
@@ -450,7 +450,7 @@ const formatDay = (seconds) => formatCnDate(seconds, 'M/DD')
 }
 
 .post-hit {
-  color: var(--vp-c-brand-1);
+  color: var(--blog-color-link);
   font-weight: var(--blog-fw-semibold);
   text-decoration: underline;
   text-underline-offset: 3px;

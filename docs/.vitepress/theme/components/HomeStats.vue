@@ -213,14 +213,14 @@ const items = computed(() => [
 }
 
 .cat-pill:hover {
-  border-color: var(--vp-c-brand-2);
-  color: var(--vp-c-brand-1);
+  border-color: var(--blog-color-accent-strong);
+  color: var(--blog-color-link);
 }
 
 .cat-pill.active {
-  border-color: var(--vp-c-brand-1);
-  background-color: var(--vp-c-brand-soft);
-  color: var(--vp-c-brand-1);
+  border-color: var(--blog-color-link);
+  background-color: var(--blog-color-accent-soft);
+  color: var(--blog-color-link);
   font-weight: var(--blog-fw-semibold);
 }
 
@@ -247,7 +247,7 @@ const items = computed(() => [
 }
 
 .cat-pill.active .cat-count {
-  color: var(--vp-c-brand-1);
+  color: var(--blog-color-link);
   opacity: 0.85;
 }
 

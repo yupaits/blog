@@ -30,7 +30,7 @@ const {author, tag, intro} = defineProps(['author', 'tag', 'intro'])
   color: var(--vp-c-text-2);
   border: 1px solid var(--vp-c-divider);
   border-radius: 4px;
-  background-color: var(--vp-c-brand-soft);
+  background-color: var(--blog-color-accent-soft);
   padding: 0 6px;
 }
 

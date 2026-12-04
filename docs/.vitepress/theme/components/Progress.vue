@@ -50,7 +50,7 @@ const {label, width, labelWidth, percent} = defineProps(['label', 'width', 'labe
 .progress-value {
   position: absolute;
   height: 100%;
-  background-image: linear-gradient(to right, var(--vp-c-brand-3), var(--vp-c-brand-1));
+  background-image: linear-gradient(to right, var(--blog-color-accent-decor), var(--blog-color-accent));
   border-radius: inherit;
   transition: width var(--blog-duration, 250ms) var(--blog-ease, ease);
 }

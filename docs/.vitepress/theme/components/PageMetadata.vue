@@ -46,7 +46,7 @@ const readTime = computed(() => readingTime.value.minutes)
   height: 24px;
   padding: 0 10px;
   border-radius: var(--blog-radius-pill, 999px);
-  background-color: var(--vp-c-brand-soft);
+  background-color: var(--blog-color-accent-soft);
   font-size: var(--blog-fs-sm);
   letter-spacing: var(--blog-ls-wide);
   transition: background-color var(--blog-duration-fast, 150ms) var(--blog-ease, ease),
@@ -54,13 +54,13 @@ const readTime = computed(() => readingTime.value.minutes)
 }
 
 .page-meta .page-meta-category {
-  color: var(--vp-c-brand-1);
+  color: var(--blog-color-link);
   font-weight: var(--blog-fw-semibold);
   text-decoration: none;
 }
 
 .page-meta .page-meta-category:hover {
-  background-color: var(--vp-c-brand-1);
+  background-color: var(--blog-color-link);
   color: var(--vp-c-white);
   text-decoration: none;
 }
