@@ -1,23 +1,12 @@
-/* ==========================================================================
-   通用组件
-   - 文章页水印、评论容器、页脚
-   - 正文时间线（本地 Timeline 组件）
-   - LinkCard / 阅读计划 / 回到顶部等组件样式随各自的 .vue 文件就近维护
-   ========================================================================== */
-
-/* ---------- 正文时间线 ---------- */
-/* 结构：.timeline > .timeline-item > 竖线 + 节点 + 内容（时间标签、标题、描述） */
 .vp-doc .timeline {
     --tl-line: var(--vp-c-divider);
     --tl-node: var(--vp-c-brand-1);
-    /* 与正文共用同一套字族，避免局部回退到其它字体 */
     font-family: var(--blog-font-sans);
     list-style: none;
     margin: 24px 0;
     padding: 0;
 }
 
-/* 支持时补齐中英文/数字之间的自动间距，避免“12刀”“案件发生前”贴在一起 */
 @supports (text-autospace: normal) {
     .vp-doc .timeline {
         text-autospace: normal;
@@ -33,7 +22,6 @@
     margin-top: 22px;
 }
 
-/* 竖线从当前节点下方连到下一条节点，最后一条不画 */
 .vp-doc .timeline-item__tail {
     position: absolute;
     left: 5px;
@@ -48,11 +36,9 @@
     display: none;
 }
 
-/* 空心节点用页面底色填住竖线，边框取类型色 */
 .vp-doc .timeline-item__node {
     position: absolute;
     left: 0;
-    /* 时间戳行高 20px，节点中心需落在行框中心：top = (20 - 直径) / 2 */
     top: 4px;
     width: 12px;
     height: 12px;
@@ -106,7 +92,6 @@
     line-height: 20px;
     font-weight: var(--blog-fw-medium);
     letter-spacing: var(--blog-ls-wide);
-    /* 等宽数字，避免“次日上午/12:00”这类时间文案切换时左右跳动 */
     font-variant-numeric: tabular-nums;
     color: var(--vp-c-text-2);
 }
@@ -125,7 +110,6 @@
     color: var(--vp-c-text-1);
 }
 
-/* 标题下方的描述条目：去掉圆点，行高与正文段落一致 */
 .vp-doc .timeline .timeline-item__content ul {
     margin: 0;
     padding: 0;
@@ -137,7 +121,6 @@
     line-height: var(--blog-lh-loose);
 }
 
-/* 标签与内容分列：内容换行后与首行文字左对齐（悬挂缩进），不回到标签下方 */
 .vp-doc .timeline .timeline-item__content ul li {
     display: flex;
     align-items: baseline;
@@ -175,8 +158,6 @@
     }
 }
 
-/* ---------- 文章页水印 ---------- */
-/* 固定层铺在正文之下，不包裹任何布局节点 */
 .blog-watermark {
     position: fixed;
     inset: 0;
@@ -186,7 +167,6 @@
     background-position: 0 0;
 }
 
-/* ---------- 页脚 ---------- */
 body .VPFooter.VPFooter {
   padding: 40px 24px 36px;
   border-top: 1px solid var(--vp-c-divider);
@@ -210,7 +190,6 @@ body .VPFooter .message {
   margin: 0 auto;
 }
 
-/* 版权行与许可说明之间用一条居中的短分隔线，避免整行横线过重 */
 body .VPFooter .copyright {
   position: relative;
   margin-top: 16px;
@@ -235,7 +214,6 @@ body .VPFooter a {
   transition: text-decoration-color var(--blog-duration-fast, 150ms) var(--blog-ease, ease);
 }
 
-/* hover 不跳色，只补下划线 */
 body .VPFooter a:hover {
   color: var(--vp-c-brand-1);
   text-decoration: underline;

@@ -1,4 +1,3 @@
-// 由 scripts/gen-site-icons.mjs 生成，请勿手工编辑
 const localIcons = {}
 
 export const getSiteIcon = (link) => {

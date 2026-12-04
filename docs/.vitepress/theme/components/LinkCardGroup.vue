@@ -43,7 +43,6 @@ const linkGroup = (groupItem) => {
 </script>
 
 <style scoped>
-/* 前缀 .link-card-group 用于压过文章页 h2 的全局样式 */
 .link-card-group .card-group-title {
   position: relative;
   margin: 32px 0 14px;
@@ -93,7 +92,6 @@ const linkGroup = (groupItem) => {
 
 @container (max-width: 560px) {
   .link-card-group .card-group {
-    /* minmax(0, 1fr) 防止长内容把单列撑宽，保证所有卡片与正文同宽 */
     grid-template-columns: minmax(0, 1fr);
   }
 }

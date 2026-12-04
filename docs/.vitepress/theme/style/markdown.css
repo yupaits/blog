@@ -1,11 +1,3 @@
-/* ==========================================================================
-   Markdown 元素
-   - 引用块、行内代码、代码块与代码组、提示容器
-   - 表格、图片与图注、脚注、视频占位
-   ========================================================================== */
-
-/* ---------- 引用块 ---------- */
-/* 左侧品牌色竖条 + 浅底，和提示容器同一套结构 */
 .VPDoc .vp-doc blockquote {
   margin: 22px 0;
   padding: 14px 18px;
@@ -19,8 +11,6 @@
   margin: 6px 0;
 }
 
-/* ---------- 行内代码 ---------- */
-/* 与正文保持 0.85 的比例，标题/表格/列表内同样相对父级缩放 */
 .VPDoc .vp-doc :not(pre) > code {
   padding: 2px 6px;
   border: 1px solid var(--vp-c-divider);
@@ -30,8 +20,6 @@
   font-size: var(--vp-code-font-size);
 }
 
-/* ---------- 代码块 ---------- */
-/* 代码块：顶部留白、macOS 圆点与行号偏移统一由变量驱动 */
 :root {
   --vp-code-pad-top: 20px;
   --vp-code-line-top: 40px;
@@ -42,7 +30,6 @@
 .vp-doc div[class*="language-"],
 .vp-code-group {
   border-radius: 8px;
-  /* 不再使用向下偏移的投影，避免暗色下底部出现发亮的色带 */
   box-shadow: none;
 }
 
@@ -50,7 +37,6 @@
   padding-top: var(--vp-code-pad-top);
 }
 
-/* macOS 风格三色圆点：独立代码块与代码组共用 */
 .vp-doc div[class*="language-"]::before,
 .vp-code-group .tabs::before {
   content: "";
@@ -70,7 +56,6 @@
   padding-top: var(--vp-code-pad-top);
 }
 
-/* 代码组内部不再重复绘制阴影与圆点 */
 .vp-code-group div[class*="language-"] {
   padding-top: 0;
   box-shadow: none;
@@ -80,7 +65,6 @@
   display: none;
 }
 
-/* 行号：随顶部留白偏移，右侧竖线只画一条 */
 .vp-doc .line-numbers-wrapper {
   padding-top: var(--vp-code-line-top);
   border-right: none;
@@ -104,18 +88,15 @@
   height: calc(100% - var(--vp-code-group-line-top) - 20px);
 }
 
-/* 用 1px 描边界定边界，不使用投影，避免底部出现色带 */
 .VPDoc .vp-doc div[class*='language-'] {
   border: 1px solid var(--vp-c-divider);
   box-shadow: none;
 }
 
-/* 代码组由外层容器统一描边，内部代码块不再重复 */
 .VPDoc .vp-doc .vp-code-group div[class*='language-'] {
   border: 0;
 }
 
-/* 语言标识：小号胶囊，hover 时让位给复制按钮 */
 .VPDoc .vp-doc [class*='language-'] > span.lang {
   top: 10px;
   right: 12px;
@@ -132,16 +113,12 @@
   transition: opacity var(--blog-duration-fast, 150ms) var(--blog-ease, ease);
 }
 
-/* 纯文本块不显示语言标识：plaintext 与 shiki 的 text / txt 别名都算，
-   代码组内的单个块同样隐藏，复制按钮与代码块留白不受影响 */
 .VPDoc .vp-doc div.language-plaintext > span.lang,
 .VPDoc .vp-doc div.language-text > span.lang,
 .VPDoc .vp-doc div.language-txt > span.lang {
   display: none;
 }
 
-/* 无语言的围栏（``` 后为空）渲染成 div[class~='language-']，
-   其 span.lang 为空串，同样隐藏，避免出现空标识胶囊 */
 .VPDoc .vp-doc div[class~='language-'] > span.lang,
 .VPDoc .vp-doc div[class*='language-'] > span.lang:empty {
   display: none;
@@ -165,7 +142,6 @@
   outline-offset: 2px;
 }
 
-/* 行内高亮与错误行沿用默认主题的 class，只换配色 */
 :root {
   --vp-code-line-highlight-color: rgba(212, 56, 13, 0.08);
 }
@@ -174,13 +150,11 @@
   --vp-code-line-highlight-color: rgba(255, 156, 110, 0.14);
 }
 
-/* 代码组 */
 .vp-code-group {
   border: 1px solid var(--vp-c-divider);
   border-radius: var(--blog-radius, 8px);
 }
 
-/* 标签栏默认的 inset 分隔线和 border-bottom 叠成两条浅线，只保留一条 */
 .vp-code-group .tabs {
   border-bottom: 1px solid var(--vp-c-divider);
   background-color: var(--vp-c-bg-soft);
@@ -192,18 +166,14 @@
   font-weight: var(--blog-fw-medium);
 }
 
-/* 内部代码块继承的下边距会在容器底部露出 16px 页面底色，形成白条 */
 .vp-code-group div[class*='language-'] {
   margin-bottom: 0 !important;
 }
 
-/* 暗色主题下代码分隔线与品牌色协调 */
 .dark {
   --vp-code-block-divider-color: rgba(255, 255, 255, 0.12);
 }
 
-/* ---------- 提示容器 ---------- */
-/* 提示框背景颜色 */
 :root {
   --vp-custom-block-tip-bg: var(--vp-c-green-soft);
   --vp-custom-block-font-size: var(--blog-fs-base);
@@ -246,13 +216,10 @@
   margin-bottom: 0;
 }
 
-/* ---------- 表格 ---------- */
-/* 长文表格滚动容器 */
 .vp-doc .vp-table-wrapper table {
   margin: 0;
 }
 
-/* 边界只用 1px 描边（与代码块一致），不使用投影/滚动阴影 */
 .VPDoc .vp-doc .vp-table-wrapper {
   margin: 22px 0;
   border: 1px solid var(--vp-c-divider);
@@ -263,15 +230,11 @@
   overflow-x: auto;
 }
 
-/* 表头首行的顶边叠在外层描边上会形成一条更粗的深色边，去掉 */
 .VPDoc .vp-doc .vp-table-wrapper tr:first-child {
   border-top: 0;
 }
 
-/* 列宽脚本测量完成前先不绘制表格（visibility 保留占位，不影响布局），
-   避免先按默认列宽画一遍、再被脚本撑开造成的跳动；
-   脚本算完会打上 data-table-fit="done"。2.5s 后兜底显示，
-   防止脚本异常时表格一直不可见。无 JS（scripting: none）时整段不生效。 */
+/* 测量前隐藏表格，脚本未就绪时定时兜底显示 */
 @media (scripting: enabled) {
   .VPDoc .vp-doc .vp-table-wrapper:not([data-table-fit='done']) {
     visibility: hidden;
@@ -327,7 +290,6 @@
   border-bottom: 0;
 }
 
-/* ---------- 图片与图注 ---------- */
 .VPDoc .vp-doc .vp-figure {
   margin: 24px 0;
 }
@@ -350,7 +312,6 @@
   border: 1px solid var(--vp-c-divider);
   border-radius: var(--blog-radius, 8px);
   background-color: var(--vp-c-bg-soft);
-  /* 带 width/height 属性时按比例缩放，避免宽高被固定 */
   height: auto;
 }
 
@@ -358,7 +319,6 @@
   cursor: zoom-in;
 }
 
-/* ---------- 脚注 ---------- */
 .VPDoc .vp-doc .footnotes {
   margin-top: 48px;
   padding-top: 20px;
@@ -373,7 +333,6 @@
   font-size: var(--blog-fs-xs);
 }
 
-/* ---------- 视频按需加载占位按钮 ---------- */
 .vp-doc .embed-responsive {
   position: relative;
 }
@@ -394,7 +353,6 @@
   background-color: var(--vp-c-brand-soft);
 }
 
-/* ---------- 移动端 Markdown 元素 ---------- */
 @media (max-width: 639px) {
   .VPDoc .vp-doc div[class*='language-'] {
     border-right: 0;

@@ -88,7 +88,6 @@ const emit = defineEmits(['filter'])
 const current = ref(0)
 const itemEls = ref([])
 
-// 数据已按栏目分组输出；这里再按栏目聚合，既支持“全部”分组浏览，也支持单栏目筛选
 const groups = computed(() => {
     const map = new Map()
     for (const post of props.featured) {
@@ -104,12 +103,12 @@ const list = computed(() => props.activeCategory
 
 const flatList = computed(() => list.value.flatMap(group => group.posts))
 
-// 分母始终是「当前筛选结果」的篇数，悬停时补一句总量说明，避免和全站精选数混淆
+// 筛选后仍以全部精选为分母，保留“当前栏目/全站”对照
 const indexHint = computed(() => props.activeCategory
     ? `当前栏目「${props.activeCategory}」共 ${flatList.value.length} 篇，精选文章共 ${props.featured.length} 篇`
     : `精选文章共 ${props.featured.length} 篇`)
 
-// 渲染时把跨分组的全局序号一并算好，键盘上下切换和序号保持一致
+// 全局连续序号，跨栏目翻页时编号不重置
 const renderGroups = computed(() => {
     let index = 0
     return list.value.map(group => ({
@@ -125,8 +124,6 @@ const categories = computed(() => groups.value.map(group => ({
 
 const active = computed(() => flatList.value[Math.min(current.value, flatList.value.length - 1)])
 
-// 标题按实际行数撑开、不参与收缩；简介外层只承接剩余高度，简介段落自身按整行截断，
-// 这样段落高度恒为「行高 × 整数行」，不会在容器底部露出半行
 const detailEl = ref(null)
 const noteBoxEl = ref(null)
 const noteEl = ref(null)
@@ -143,10 +140,8 @@ const measureNote = () => {
         const box = noteBoxEl.value
         const note = noteEl.value
         if (!box || !note) return
-        // 外层由 flex 分配到剩余高度，按行高折算「能完整放下」的行数
         const result = measureFittingLines(note, box.getBoundingClientRect().height)
         if (!result) return
-        // 连一行都放不下时整段隐藏，避免露出半行
         noteFits.value = result.fits
         noteLines.value = result.lines
     })
@@ -162,7 +157,7 @@ onMounted(() => {
     measureNote()
     observer = new ResizeObserver(measureNote)
     if (detailEl.value) observer.observe(detailEl.value)
-    // 简介外层的高度随标题行数变化，也要跟着重新折算行数
+
     if (noteBoxEl.value) observer.observe(noteBoxEl.value)
 })
 
@@ -197,7 +192,6 @@ const moveFocus = (index, delta) => {
     current.value = next
     itemEls.value[next]?.focus()
 }
-
 </script>
 
 <style scoped>
@@ -259,11 +253,9 @@ const moveFocus = (index, delta) => {
 
 .featured-shell {
   display: grid;
-  /* 列宽与列间距来自 .home-sections 的统一分栏 token，与概览、时间轴的边界对齐 */
   grid-template-columns: var(--home-split-columns, repeat(2, minmax(0, 1fr)));
   gap: var(--home-split-gap, var(--blog-space-3, 12px));
   align-items: stretch;
-  /* 整块定高：左右两栏由网格拉伸到同一高度，切换文章/栏目都不改变版面 */
   height: 288px;
 }
 
@@ -271,7 +263,6 @@ const moveFocus = (index, delta) => {
   position: relative;
   display: flex;
   flex-direction: column;
-  /* 高度交给网格拉伸，与右侧列表严格等高 */
   min-height: 0;
   height: 100%;
   padding: var(--blog-space-5, 20px);
@@ -308,7 +299,6 @@ const moveFocus = (index, delta) => {
   gap: var(--blog-space-3, 12px);
 }
 
-/* 标题最多两行，长标题用原生 title 查看完整内容，避免挤掉简介与链接 */
 .detail-title {
   display: -webkit-box;
   flex: none;
@@ -324,14 +314,12 @@ const moveFocus = (index, delta) => {
   color: var(--vp-c-text-1);
 }
 
-/* 简介外层只承接标题之外的剩余高度，真正截断交给内部段落，外层不参与裁字 */
 .detail-note-box {
   flex: 1 1 auto;
   min-height: 0;
   overflow: hidden;
 }
 
-/* 简介段落高度自适应（受 clamp 限制），因此高度恒为行高的整数倍，末行完整且带省略号 */
 .detail-note {
   display: -webkit-box;
   -webkit-box-orient: vertical;
@@ -368,8 +356,6 @@ const moveFocus = (index, delta) => {
 .featured-list {
   height: 100%;
   min-height: 0;
-  /* 与左侧概览卡片同一套描边与圆角，列表项与边框之间留出内边距 */
-  /* 顶部不留内边距：吸顶标题的底色直接贴到容器上边缘，滚动内容不会从上方缝隙穿出 */
   padding: 0 var(--blog-space-2, 8px) var(--blog-space-2, 8px);
   border: 1px solid var(--vp-c-divider);
   border-radius: var(--blog-radius-card, 12px);
@@ -403,7 +389,6 @@ const moveFocus = (index, delta) => {
   gap: var(--blog-space-2, 8px);
   min-height: 24px;
   margin: 0 0 2px;
-  /* 顶部留白放在吸顶标题自身，底色随标题一起延伸，滚动时不会透出条目 */
   padding: var(--blog-space-2, 8px) var(--blog-space-2, 8px) 0;
   background-color: var(--vp-c-bg);
   border-bottom: 1px solid var(--vp-c-divider);
@@ -509,12 +494,10 @@ const moveFocus = (index, delta) => {
 
 @media (max-width: 860px) {
   .featured-shell {
-    /* 窄屏改为上下堆叠，两栏各自定高，容器不再固定 */
     height: auto;
   }
 
   .featured-detail {
-    /* 窄屏单独使用更紧凑的固定高度，避免桌面像素撑出空白 */
     height: 224px;
     min-height: 0;
     padding: var(--blog-space-4, 16px);
@@ -530,7 +513,6 @@ const moveFocus = (index, delta) => {
     align-items: flex-start;
   }
 
-  /* 换行后翻页控件贴右，与桌面端位置保持一致 */
   .featured-nav {
     margin-left: auto;
   }

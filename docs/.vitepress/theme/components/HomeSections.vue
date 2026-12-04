@@ -30,14 +30,13 @@ const updateUrl = (name) => {
     window.history.pushState({}, '', url)
 }
 
-// 再次点击同一栏目即取消筛选；筛选状态写入 URL，支持分享与浏览器后退
+// 筛选状态写入 URL；从统计卡触发时再联动滚动到时间轴
 const toggleCategory = (name) => {
     const next = activeCategory.value === name ? '' : name
     activeCategory.value = next
     updateUrl(next)
 }
 
-// 概览里的栏目与时间轴联动，并滚动到时间轴
 const filterFromStats = (name) => {
     toggleCategory(name)
     const target = document.getElementById('home-timeline')

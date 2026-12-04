@@ -18,7 +18,6 @@ import {categoryToLink, pathToCategory} from '../utils/category.mjs'
 const {page} = useData()
 const route = useRoute()
 
-// 栏目取路径第一段，例如 /技术博客/xxx → 技术博客
 const category = computed(() => pathToCategory(route.path))
 const categoryLink = computed(() => categoryToLink(category.value))
 const updated = computed(() => formatTimestamp(page.value.lastUpdated))
@@ -54,7 +53,6 @@ const readTime = computed(() => readingTime.value.minutes)
     color var(--blog-duration-fast, 150ms) var(--blog-ease, ease);
 }
 
-/* #doc-before 可能不在 .vp-doc 内，用 .page-meta 祖先提高特异性即可 */
 .page-meta .page-meta-category {
   color: var(--vp-c-brand-1);
   font-weight: var(--blog-fw-semibold);
@@ -87,7 +85,6 @@ const readTime = computed(() => readingTime.value.minutes)
   margin-left: 2px;
 }
 
-/* 宽屏放右侧大纲区顶部：紧凑卡片，正文列布局不变 */
 .page-meta.page-meta-aside {
   display: grid;
   grid-template-columns: max-content max-content;
@@ -122,7 +119,6 @@ const readTime = computed(() => readingTime.value.minutes)
   display: none;
 }
 
-/* 字数与阅读时长挨紧，仅在这两项之间保留圆点 */
 .page-meta.page-meta-aside .page-meta-item:last-of-type::before {
   content: "";
   display: inline-block;

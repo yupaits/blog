@@ -45,7 +45,7 @@ const updateScrollProgress = () => {
   showBackTop.value = window.scrollY > showAfter()
 }
 
-// passive 监听 + rAF 合并，避免滚动时反复触发布局计算
+// passive 监听 + rAF 合并，滚动时只更新一次布局读取
 const onScroll = () => {
   if (frame) return
   frame = requestAnimationFrame(() => {
@@ -86,7 +86,6 @@ onBeforeUnmount(() => {
   place-items: center;
 }
 
-/* 进度环：保留描边外扩空间，并用 SVG 内部旋转，避免边缘半像素毛刺 */
 .progress-ring {
   position: absolute;
   inset: 0;
@@ -151,7 +150,6 @@ onBeforeUnmount(() => {
   height: 18px;
 }
 
-/* 出现/隐藏过渡 */
 .back-top-enter-active,
 .back-top-leave-active {
   transition:

@@ -1,15 +1,7 @@
-/* ==========================================================================
-   导航与搜索
-   - 顶部导航栏、移动端导航、搜索入口与搜索面板
-   - 桌面/移动端侧边栏及其文章列表
-   ========================================================================== */
-
 :root {
-  /* 与 60px 的导航高度一起，收紧整个头部节奏 */
   --vp-nav-height: 60px;
 }
 
-/* ---------- 顶部导航 ---------- */
 .VPNavBarTitle .title {
   gap: 10px;
   font-size: var(--blog-fs-lg);
@@ -17,14 +9,12 @@
   letter-spacing: var(--blog-ls-wide);
 }
 
-/* 侧栏页：品牌区底边线横在侧栏与导航之间，去掉后由侧栏背景自然衔接 */
 @media (min-width: 960px) {
   body .VPNavBar .VPNavBarTitle.has-sidebar .title {
     border-bottom-color: transparent;
   }
 }
 
-/* logo：正方形圆角，等比缩放不裁切图形，1px 实描边保证暗色边缘清晰 */
 .VPNavBarTitle .title .VPImage.logo {
   width: 26px;
   height: 26px;
@@ -42,7 +32,6 @@
   transition: color var(--blog-duration-fast, 150ms) var(--blog-ease, ease);
 }
 
-/* 当前页与 hover 使用同一条品牌色细线，避免布局跳动 */
 .VPNavBarMenuLink::after {
   content: "";
   position: absolute;
@@ -66,7 +55,6 @@
   transform: scaleX(1);
 }
 
-/* hover 用弱提示，active 保留品牌色，避免误判当前页 */
 .VPNavBarMenuLink:hover::after {
   background-color: var(--vp-c-text-3);
 }
@@ -80,12 +68,10 @@
   font-weight: var(--blog-fw-semibold);
 }
 
-/* 导航底部不再画分割线，靠毛玻璃背景与正文区分层次 */
 body .VPNavBar .divider-line {
   background-color: transparent;
 }
 
-/* 键盘焦点：导航、主题切换、社交入口统一使用品牌色焦点环 */
 .VPNavBarTitle .title:focus-visible,
 .VPNavBarMenuLink:focus-visible,
 .VPNavBarHamburger:focus-visible,
@@ -96,8 +82,6 @@ body .VPNavBar .divider-line {
   border-radius: var(--blog-radius-sm, 4px);
 }
 
-/* 搜索框位置固定：桌面端让首页/栏目页的品牌区预留与侧边栏一致的内宽，
-   使 .content 的起点与文章页（has-sidebar 的 padding-left）完全重合 */
 @media (min-width: 960px) {
   .VPNavBar:not(.has-sidebar) .container > .title {
     width: calc(var(--vp-sidebar-width) - 32px);
@@ -105,7 +89,6 @@ body .VPNavBar .divider-line {
   }
 }
 
-/* 导航栏、侧边栏选项选中时字体加粗 */
 .VPNavBarMenuLink.active,
 .VPNavBarMenuGroup.active .text,
 .VPMenuLink .active,
@@ -113,13 +96,11 @@ body .VPNavBar .divider-line {
   font-weight: var(--blog-fw-semibold);
 }
 
-/* 导航栏下拉菜单分组标题 */
 .VPMenuGroup .title {
   font-size: var(--blog-fs-xs);
   color: var(--vp-c-text-3);
 }
 
-/* 导航栏毛玻璃：滚动后统一为一层半透明底 + 背景模糊，避免只有局部区域磨砂 */
 .VPNavBar:not(.home.top):not(.screen-open) {
   background-color: color-mix(in srgb, var(--vp-c-bg) 84%, transparent);
   backdrop-filter: saturate(180%) blur(14px);
@@ -140,7 +121,6 @@ body .VPNavBar .divider-line {
   backdrop-filter: blur(10px);
 }
 
-/* ---------- 搜索入口 ---------- */
 #local-search .DocSearch-Button {
   height: 38px;
   padding: 0 10px 0 13px;
@@ -168,7 +148,6 @@ body .VPNavBar .divider-line {
   font-weight: var(--blog-fw-medium);
 }
 
-/* 快捷键提示拆成两枚独立小键帽 */
 #local-search .DocSearch-Button-Keys {
   gap: 4px;
 }
@@ -185,7 +164,6 @@ body .VPNavBar .divider-line {
   height: 20px;
 }
 
-/* 搜索面板与全站圆角/描边语言保持一致（组件样式为 scoped，需提高一级优先级） */
 body .VPLocalSearchBox .backdrop {
   backdrop-filter: blur(4px);
 }
@@ -215,10 +193,8 @@ body .VPLocalSearchBox .result.selected {
   background-color: var(--vp-c-bg-soft);
 }
 
-/* ---------- 侧边栏 ---------- */
 @media (min-width: 960px) {
   .VPSidebar {
-    /* 竖向分隔从导航下方开始，避免在导航区域内多画一条线 */
     border-right: 0;
     background-image: linear-gradient(
       to right,
@@ -231,12 +207,10 @@ body .VPLocalSearchBox .result.selected {
   }
 }
 
-/* 导航栏是固定层，给侧栏内容再让出一点顶部留白，避免首条贴住导航 */
 .VPSidebar .nav {
   padding-top: 12px;
 }
 
-/* 分组标题：字号略小、字重更重，靠字重与颜色分层，不加粗描边 */
 .VPSidebarItem.level-0 {
   padding-bottom: 16px;
 }
@@ -250,7 +224,6 @@ body .VPLocalSearchBox .result.selected {
   color: var(--vp-c-text-1);
 }
 
-/* 条目：密度适中，长标题允许换行而不是被裁掉 */
 .VPSidebarItem .text {
   padding: 5px 0;
   font-size: var(--blog-fs-md);
@@ -258,7 +231,6 @@ body .VPLocalSearchBox .result.selected {
   overflow-wrap: anywhere;
 }
 
-/* 层级缩进线只保留一条极淡的引导线，不参与层级分隔 */
 .VPSidebarItem.level-1 .items,
 .VPSidebarItem.level-2 .items,
 .VPSidebarItem.level-3 .items,
@@ -268,7 +240,6 @@ body .VPLocalSearchBox .result.selected {
   padding-left: 14px;
 }
 
-/* 链接条目：整行可点，hover 轻底色，激活态用左侧短指示条 + 浅品牌底 */
 .VPSidebarItem:not(.level-0) > .item > .link {
   margin: 0 -8px;
   padding: 0 8px;
@@ -280,16 +251,11 @@ body .VPLocalSearchBox .result.selected {
   background-color: var(--vp-c-bg-soft);
 }
 
-/* 竖线落在该条目所在层级的基准线上：每层缩进为 16px padding + 1px 引导线，
-   left:-17px 正好让竖线左缘贴住该层引导线，随层级移动但不再额外左右偏移。
-   默认主题还给 .indicator 声明了 background-color 0.25s 过渡，切换选中项时旧竖线
-   会在旧位置淡出，看起来像先闪一下再跳位；这里一并禁用过渡 */
 .VPSidebarItem .item > .indicator {
   transition: none;
 }
 
-/* 直角、整数像素定位：条目高 31px，top:6px + 18px 高正好落在整数坐标上，
-   也不使用 transform 位移，避免半像素抗锯齿导致边缘发虚 */
+/* 整数像素定位，避免指示条与文字基准线错位 */
 .VPSidebarItem.is-active > .item > .indicator {
   top: 6px;
   bottom: auto;
@@ -300,7 +266,6 @@ body .VPLocalSearchBox .result.selected {
   background-color: var(--vp-c-brand-1);
 }
 
-/* 选中态只用竖线 + 文字色表达，不再铺高亮底色 */
 .VPSidebarItem:not(.level-0).is-active > .item > .link {
   background-color: transparent;
 }
@@ -310,8 +275,6 @@ body .VPLocalSearchBox .result.selected {
   font-weight: var(--blog-fw-medium);
 }
 
-/* hover 只做轻底色 + 正文文字色，避免和选中态的品牌色混淆；
-   排除 active 条目；默认主题的 scoped 规则带了 data-v 属性优先级更高，这里用 !important 压过 */
 .VPSidebarItem:not(.level-0):not(.is-active) > .item > .link:hover > .text {
   color: var(--vp-c-text-1) !important;
 }
@@ -326,7 +289,6 @@ body .VPLocalSearchBox .result.selected {
   outline-offset: 2px;
 }
 
-/* 折叠箭头：更大的点击区域 + 轻底色反馈，展开动画只做旋转 */
 .VPSidebarItem .caret {
   width: 28px;
   height: 28px;
@@ -346,7 +308,6 @@ body .VPLocalSearchBox .result.selected {
   transition: transform var(--blog-duration, 250ms) var(--blog-ease, ease);
 }
 
-/* 窄屏抽屉：与桌面共用条目节奏，底部留出安全区 */
 @media (max-width: 959px) {
   .VPSidebar {
     padding-bottom: calc(96px + env(safe-area-inset-bottom, 0px));
@@ -358,7 +319,6 @@ body .VPLocalSearchBox .result.selected {
   }
 }
 
-/* ---------- 移动端导航与搜索 ---------- */
 @media (max-width: 767px) {
   #local-search .DocSearch-Button {
     justify-content: center;
@@ -391,7 +351,6 @@ body .VPLocalSearchBox .result.selected {
 }
 
 @media (max-width: 639px) {
-  /* 只留图标：文字用可访问的视觉隐藏，不移出无障碍树 */
   .VPNavBarTitle .title > span:not([class]) {
     position: absolute;
     width: 1px;

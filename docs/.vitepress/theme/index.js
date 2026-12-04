@@ -18,7 +18,6 @@ export default {
     setup() {
         const router = useRouter()
 
-        // 页面加载进度条
         router.onBeforePageLoad = () => {
             BProgress.start()
         }

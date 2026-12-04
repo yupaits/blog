@@ -3,18 +3,15 @@ import path from 'node:path'
 import {createHash} from 'node:crypto'
 import sharp from 'sharp'
 
-// 构建期图片优化：源图保留在 docs/public/images 供 Markdown 引用检查，
-// 但所有最终访问地址统一落到 public/images-opt，构建后再从 dist 移除源图目录。
 const ROOT = path.resolve('docs')
 const SRC_DIR = path.join(ROOT, 'public', 'images')
 const OUT_DIR = path.join(ROOT, 'public', 'images-opt')
 const MANIFEST = path.join(ROOT, 'public', 'images-opt', 'image-manifest.json')
-const MAX_WIDTH = 1400        // 超过该宽度等比缩小，兼顾正文最大显示宽度与高分屏
-const MIN_BYTES = 200 * 1024  // 小于该体积且不超宽的原图直接复用，避免无意义转码
+const MAX_WIDTH = 1400
+const MIN_BYTES = 200 * 1024
 const QUALITY = 78
 const STRICT = process.env.CI === 'true' || process.env.NODE_ENV === 'production'
 const EXTS = new Set(['.png', '.jpg', '.jpeg', '.webp', '.gif', '.avif', '.svg'])
-// 只对静态位图做转码；GIF/AVIF/SVG 原样直出，避免破坏动图、透明信息或矢量内容
 const OPTIMIZABLE = new Set(['.png', '.jpg', '.jpeg', '.webp'])
 const DIRECT_ONLY = new Set(['.gif', '.avif', '.svg'])
 
@@ -52,8 +49,6 @@ const entry = (src, width, height, stat, fingerprint, extra = {}) => ({
     ...extra
 })
 
-// 内容指纹：git clone 会把所有文件 mtime 重置为检出时间，
-// 用 mtime 判新鲜度在 CI 上永远不命中，因此改用「体积 + 内容哈希」
 const hashFile = async (file) => createHash('sha1').update(await fs.readFile(file)).digest('hex')
 
 const readManifest = async (file) => {
@@ -104,8 +99,7 @@ const main = async () => {
         const fingerprint = {srcBytes: srcStat.size, srcHash: await hashFile(srcFile)}
         const ext = path.extname(rel).toLowerCase()
         const prev = prevManifest[url]
-
-        // 源图内容未变：沿用上次判定与产物，连 sharp 元数据都不用读
+        // 以内容哈希复用产物，CI 不依赖 mtime
         if (prev && prev.srcBytes === fingerprint.srcBytes && prev.srcHash === fingerprint.srcHash
             && prev.src?.startsWith('/images-opt/')) {
             const prevOut = path.join(OUT_DIR, prev.src.slice('/images-opt/'.length))
@@ -128,7 +122,6 @@ const main = async () => {
             try {
                 meta = await sharp(srcFile).metadata()
             } catch {
-                // GIF/AVIF 直出即可，读不到元数据不影响显示，也不该让 CI 失败
                 if (!DIRECT_ONLY.has(ext)) failed++
             }
         }
@@ -137,8 +130,6 @@ const main = async () => {
         const needResize = canOptimize && width > MAX_WIDTH
         const needCompress = canOptimize && srcStat.size > MIN_BYTES
 
-        // 元数据读取失败、GIF/AVIF/SVG、以及无需重编码的图片：原样复制到 images-opt，
-        // 保证 dist 裁剪掉 images/ 后所有页面引用仍然有效。
         if (!meta || !needResize && !needCompress) {
             const directFile = path.join(OUT_DIR, rel)
             const copied = await copyOriginal(srcFile, directFile)
@@ -151,7 +142,6 @@ const main = async () => {
             continue
         }
 
-        // 走到这里说明源图内容变了或产物缺失，必须重新转码
         const webpFile = path.join(OUT_DIR, optimizedRel(rel))
         const directFile = path.join(OUT_DIR, rel)
         try {
@@ -165,7 +155,6 @@ const main = async () => {
             const finalStat = await statFile(webpFile)
             if (!finalStat) throw new Error('压缩产物不存在')
 
-            // 压缩版反而更大时保留原图（例如已高度优化的 webp），并记录判定结果避免下次重转
             if (finalStat.size >= srcStat.size * 0.95) {
                 await fs.unlink(webpFile).catch(() => {
                 })
@@ -194,7 +183,6 @@ const main = async () => {
         }
     }
 
-    // 清理源图已删除的旧产物
     const prune = async (dir) => {
         const entries = await fs.readdir(dir, {withFileTypes: true}).catch(() => [])
         for (const entry of entries) {

@@ -1,12 +1,8 @@
 <script setup>
 defineProps({
-    // 时间标签，显示在标题上方
     timestamp: {type: String, default: ''},
-    // 节点颜色：primary / success / warning / danger / info
     type: {type: String, default: 'info'},
-    // 节点尺寸：normal / large
     size: {type: String, default: 'normal'},
-    // 空心节点，用页面底色填充
     hollow: {type: Boolean, default: false}
 })
 </script>

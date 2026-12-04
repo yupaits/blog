@@ -1,21 +1,11 @@
-/* ==========================================================================
-   首页
-   - Hero 区、Feature 卡片与首页各扩展板块
-   - 扩展板块只作用于 .home-sections 前缀，避免污染全局
-   ========================================================================== */
-
-/* ---------- Hero ---------- */
 :root {
-  /* hero标题文字渐变色 */
   --vp-home-hero-name-color: transparent;
   --vp-home-hero-name-background: -webkit-linear-gradient(120deg, var(--vp-c-brand-1) 20%, var(--vp-c-brand-3));
 
-  /* hero图片背景渐变色 */
   --vp-home-hero-image-background-image: -webkit-linear-gradient(120deg, var(--vp-c-brand-1) 20%, var(--vp-c-brand-3));
   --vp-home-hero-image-filter: blur(40px);
 }
 
-/* hero图片圆角 */
 .VPImage.image-src {
   border-radius: 1rem;
 }
@@ -24,7 +14,6 @@
   position: relative;
 }
 
-/* 收紧 hero 的上下留白：首屏更快进入内容，后面的板块不至于被推得太远 */
 @media (min-width: 640px) {
   .VPHome .VPHero {
     padding-top: calc(var(--vp-nav-height) + var(--vp-layout-top-height, 0px) + 60px);
@@ -39,7 +28,6 @@
   }
 }
 
-/* 顶部一层极淡的品牌光晕，向下自然过渡到首页区块 */
 .VPHero::before {
   content: "";
   position: absolute;
@@ -53,7 +41,6 @@
 
 .VPHero .name,
 .VPHero .text {
-  /* Display 字面降部较深，沿用默认的紧行高会裁掉 y/p 等字母底部 */
   letter-spacing: var(--blog-ls-display);
   line-height: var(--blog-lh-display);
 }
@@ -88,30 +75,24 @@
   box-shadow: 0 10px 24px -10px color-mix(in srgb, var(--vp-c-brand-1) 80%, transparent);
 }
 
-/* ---------- Feature 卡片 ---------- */
 .VPFeature {
   border: none;
   box-shadow: 0 10px 30px 0 var(--vp-shadow-2);
   background-color: transparent;
 }
 
-/* 卡片内的留白略收，三张卡片不至于拉出一整屏高度 */
 .VPFeature .box {
   padding: 20px;
 }
 
-/* ---------- 首页扩展板块 ---------- */
-/* 与 VitePress 首页内容区（.vp-doc.container 的内边距内沿）对齐，不再二次收窄 */
 .home-sections {
   max-width: 1152px;
   margin: 2.5rem auto 0;
   padding: 0;
-  /* 三个板块唯一的左右分栏定义：列宽与列间距只在这里维护，分栏边界自然上下对齐 */
   --home-split-columns: repeat(2, minmax(0, 1fr));
   --home-split-gap: var(--blog-space-3, 12px);
 }
 
-/* 窄屏三个板块统一改单列，避免只有部分板块还保留分栏 */
 @media (max-width: 860px) {
   .home-sections {
     --home-split-columns: minmax(0, 1fr);
@@ -122,7 +103,6 @@
   margin-top: 2.25rem;
 }
 
-/* 概览筛选后滚动到时间轴时，避开吸顶导航 */
 #home-timeline {
   scroll-margin-top: 88px;
 }
@@ -148,7 +128,6 @@
   color: var(--vp-c-text-1);
 }
 
-/* 三块共用的唯一装饰：标题文字前的小色点，随文字流换行，不占固定宽度 */
 .home-sections .home-title > span::before {
   content: "";
   display: inline-block;
@@ -176,7 +155,6 @@
   box-shadow: var(--blog-shadow-card, none);
 }
 
-/* 提高一级特异性，避免被 .vp-doc a 的品牌色覆盖；标题默认中性色，hover 再变品牌色 */
 .home-sections .home-link {
   color: var(--vp-c-text-1);
   text-decoration: none;
@@ -212,7 +190,6 @@
   white-space: nowrap;
 }
 
-/* 首页计数徽标：时间轴年份与精选分组共用同一套视觉语言 */
 .home-count {
   display: inline-flex;
   align-items: baseline;
@@ -286,7 +263,6 @@
     margin-bottom: var(--blog-space-3, 12px);
   }
 
-  /* 三个板块统一：窄屏下副标题另起一行，不再与标题挤在同一行 */
   .home-sections .home-title small {
     display: block;
     margin-top: 2px;
@@ -294,7 +270,6 @@
   }
 }
 
-/* ---------- 首页 chips：精选与时间轴共用 ---------- */
 .home-sections .chip {
   display: inline-flex;
   align-items: center;

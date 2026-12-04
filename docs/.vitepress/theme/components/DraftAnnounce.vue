@@ -28,7 +28,6 @@ const {preview} = defineProps(['preview'])
 </script>
 
 <style scoped>
-/* 与 tip / warning 同族：浅底、1px 描边 + 左侧色条、8px 圆角 */
 .draft-announce-container {
   margin: 0 0 24px;
 }
@@ -41,7 +40,6 @@ const {preview} = defineProps(['preview'])
   background-color: var(--vp-c-bg-soft);
 }
 
-/* 预览模式下与正文之间用虚线收尾，提示内容未完结 */
 .draft-announce-container.has-content {
   margin-bottom: 16px;
   padding-bottom: 16px;
@@ -81,7 +79,6 @@ const {preview} = defineProps(['preview'])
   color: var(--vp-c-text-2);
 }
 
-/* 长文案在窄屏正常换行，不挤压图标与徽标 */
 .draft-tip {
   margin-top: 10px;
   color: var(--vp-c-text-2);

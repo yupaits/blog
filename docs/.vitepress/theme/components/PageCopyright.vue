@@ -67,7 +67,6 @@ onBeforeUnmount(() => clearTimeout(copiedTimer))
   display: block;
 }
 
-/* 版权标识：内联 SVG，跟随文字颜色，不单独响应 hover */
 .copyright-mark {
   position: absolute;
   top: 17px;

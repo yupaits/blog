@@ -2,7 +2,6 @@ import fs from 'node:fs'
 import path from 'node:path'
 import {fileURLToPath} from 'node:url'
 
-// 扫描全站外链，生成静态图标映射。默认不联网；加 --fetch 时尝试把 favicon 缓存到本地。
 const root = path.resolve(path.dirname(fileURLToPath(import.meta.url)), '..')
 const docsDir = path.join(root, 'docs')
 const sitesDir = path.join(docsDir, 'public', 'icon', 'sites')
@@ -20,7 +19,6 @@ const collect = (dir, matcher, out = []) => {
 }
 
 const hosts = new Set()
-// 仅采集卡片数据里的外链，避免把正文里的引用链接也当成待缓存站点
 for (const file of collect(docsDir, name => /\.(md|js|mjs)$/.test(name))) {
     const text = fs.readFileSync(file, 'utf-8')
     for (const match of text.matchAll(/\blink:\s*['"]https?:\/\/([^\s"'<>/)]+)/g)) {
@@ -53,7 +51,6 @@ if (useFetch) {
             fs.writeFileSync(path.join(sitesDir, `${host}.ico`), buffer)
             cached[host] = `/icon/sites/${host}.ico`
         } catch {
-            // 无法访问的站点保留默认占位图
         }
     }
 }

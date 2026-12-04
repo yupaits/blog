@@ -21,7 +21,6 @@ const collect = (dir, matcher, out = []) => {
 }
 
 const images = collect(publicDir, name => extensions.has(path.extname(name).toLowerCase()))
-    // images-opt 是构建期生成的压缩产物，不计入源资产预算
     .filter(file => !file.includes(`${path.sep}public${path.sep}images-opt${path.sep}`))
     .map(file => ({file: path.relative(root, file).replace(/\\/g, '/'), size: fs.statSync(file).size}))
 const byExt = {}
@@ -36,7 +35,6 @@ const large = images.filter(image => image.size > singleWarnKB * 1024)
     .sort((a, b) => b.size - a.size)
 const convertible = images.filter(image => /\.png$/i.test(image.file) && image.size > 200 * 1024)
 
-// 统一编码规范：统计 %20 与字面空格两种写法的引用数量
 const markdown = collect(docsDir, name => name.endsWith('.md'))
 const encoded = {percent20: 0, literalSpace: 0}
 for (const file of markdown) {

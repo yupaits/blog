@@ -25,8 +25,6 @@ let loadTimer
 const SCRIPT_SRC = 'https://giscus.app/client.js'
 const themeFor = (dark) => (dark ? 'transparent_dark' : 'light')
 
-// giscus 自带脚本会读取当前 pathname 作为 discussion term，
-// 每次路由变化重建一次，保证切页后评论与当前文章一致
 const load = () => {
     const el = mount.value
     if (!el) return
@@ -66,11 +64,11 @@ const load = () => {
     }, 10000)
 }
 
+// 路径变化重建 discussion，主题变化只发 postMessage，避免重载 iframe
 onMounted(load)
 
 watch(() => route.path, load)
 
-// 主题切换不重新加载 iframe，直接让 giscus 换配色
 watch(isDark, (dark) => {
     mount.value
         ?.querySelector('iframe.giscus-frame')

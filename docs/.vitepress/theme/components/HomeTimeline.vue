@@ -114,7 +114,6 @@ const isFiltering = computed(() => Boolean(query.value) || Boolean(props.activeC
 const allExpanded = computed(() => displayYears.value.length > 0
     && displayYears.value.every(group => expanded.value.has(group.year)))
 
-// 搜索或筛选后自动展开命中的年份；清空筛选时恢复用户原来的展开状态
 let expandedBeforeFilter = null
 watch([query, () => props.activeCategory, yearFilter], () => {
     if (!isFiltering.value) {
@@ -303,7 +302,6 @@ const formatDay = (seconds) => formatCnDate(seconds, 'M/DD')
 
 .timeline {
   display: grid;
-  /* 列宽与列间距来自 .home-sections 的统一分栏 token，与概览、精选的边界对齐 */
   grid-template-columns: var(--home-split-columns, minmax(0, 1fr));
   align-items: start;
   gap: var(--blog-space-2, 8px) var(--home-split-gap, var(--blog-space-3, 12px));
@@ -399,7 +397,6 @@ const formatDay = (seconds) => formatCnDate(seconds, 'M/DD')
   padding: 2px 0 0;
   list-style: none;
   overflow-y: auto;
-  /* 只保留纵向滚动：负边距/长文本都不能把卡片撑出横向滚动条 */
   overflow-x: hidden;
   overscroll-behavior: contain;
   scrollbar-width: thin;
@@ -445,7 +442,6 @@ const formatDay = (seconds) => formatCnDate(seconds, 'M/DD')
   color: var(--vp-c-text-2);
 }
 
-/* 长标题允许折行，避免固定单行在窄屏下撑出横向溢出 */
 .post-title {
   flex: 1 1 auto;
   min-width: 0;

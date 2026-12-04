@@ -1,10 +1,3 @@
-/* ==========================================================================
-   设计变量与基础层
-   - 字体、颜色、间距、圆角、阴影、动效等全站 token
-   - 只放跨页面共用的基础规则，具体组件样式见 nav / home / doc / markdown / components
-   ========================================================================== */
-
-/* 字体：自托管 JetBrains Mono（latin 子集约 21KB/字重），中文注释回退正文字体 */
 @font-face {
     font-family: "JetBrains Mono";
     src: url("/fonts/jetbrains-mono-400.woff2") format("woff2");
@@ -22,7 +15,6 @@
 }
 
 :root {
-    /* 正文：拉丁字形优先走系统 UI 字体，中文回退到各平台自带黑体，不额外加载中文字体 */
     --blog-font-sans:
         -apple-system,
         BlinkMacSystemFont,
@@ -37,7 +29,6 @@
         "Helvetica Neue",
         Arial,
         sans-serif;
-    /* 标题：优先系统 Display 字面，字面更紧凑，正文与标题共用中文回退 */
     --blog-font-heading:
         -apple-system,
         BlinkMacSystemFont,
@@ -51,8 +42,6 @@
         Arial,
         sans-serif;
     --vp-font-family-base: var(--blog-font-sans);
-    /* 代码：等宽英文优先（自托管 JetBrains Mono 子集），
-       依次回退到系统等宽字体；中文注释回退系统黑体，末尾保留通用 monospace */
     --vp-font-family-mono:
         "JetBrains Mono",
         "Fira Code",
@@ -66,12 +55,10 @@
         "Microsoft YaHei",
         "Noto Sans SC",
         monospace;
-    /* 行内代码与代码块统一为正文的 0.85，行高收紧到 1.6 */
     --vp-code-font-size: 0.85em;
     --vp-code-line-height: var(--blog-lh-base);
     --blog-font-mono: var(--vp-font-family-mono);
 
-    /* 字号：UI 刻度 + 文章标题/巨型数字，组件只从这里取值 */
     --blog-fs-2xs: 10px;
     --blog-fs-xs: 11px;
     --blog-fs-sm: 12px;
@@ -85,13 +72,11 @@
     --blog-fs-title: clamp(26px, 2.4vw, 34px);
     --blog-fs-display: clamp(72px, 10vw, 130px);
 
-    /* 字重：全站只保留 4 档，避免 450/550 之类的随意值 */
     --blog-fw-regular: 400;
     --blog-fw-medium: 500;
     --blog-fw-semibold: 600;
     --blog-fw-bold: 700;
 
-    /* 行高：按文本密度分级，替换零散的 1.55/1.65/1.7 */
     --blog-lh-display: 1.25;
     --blog-lh-tight: 1.35;
     --blog-lh-snug: 1.5;
@@ -99,7 +84,6 @@
     --blog-lh-relaxed: 1.75;
     --blog-lh-loose: 1.8;
 
-    /* 字距：标题收紧、小标签微量放宽 */
     --blog-ls-display: -0.02em;
     --blog-ls-tight: -0.01em;
     --blog-ls-normal: 0;
@@ -107,7 +91,6 @@
     --blog-ls-wider: 0.4px;
 }
 
-/* 代码优先保证辨识度：关闭连字与上下文替换，避免 != / => 被连成图形 */
 .vp-doc code,
 .vp-doc kbd,
 .vp-doc samp,
@@ -116,7 +99,6 @@
     font-feature-settings: "liga" 0, "calt" 0;
 }
 
-/* 全站标题统一使用紧凑字面栈，中文标题跟随系统黑体 */
 :is(h1, h2, h3, h4, h5, h6) {
     font-family: var(--blog-font-heading);
     letter-spacing: var(--blog-ls-tight);
@@ -128,23 +110,19 @@ body {
     line-height: var(--blog-lh-base);
 }
 
-/* 链接文本去除下划线（hover 反馈由 doc.css 统一处理） */
 .vp-doc a {
     text-decoration: none;
 }
 
-/* 正文图片居中：限定作用域，避免影响卡片图标与评论区头像 */
 .vp-doc p > img {
     display: block;
     margin: 0 auto;
 }
 
-/* 主题色 */
 :root {
     --vp-c-brand-1: #d4380d;
     --vp-c-brand-2: #fa541c;
     --vp-c-brand-3: #ff7a45;
-    /* 品牌浅底跟随主色，避免沿用默认蓝色导致 hover / 选中态串色 */
     --vp-c-brand-soft: color-mix(in srgb, var(--vp-c-brand-1) 12%, transparent);
 }
 
@@ -155,12 +133,10 @@ body {
     --vp-c-brand-soft: color-mix(in srgb, var(--vp-c-brand-1) 18%, transparent);
 }
 
-/* 页面加载进度条适配主题色 */
 :root {
     --bprogress-color: var(--vp-c-brand-1);
 }
 
-/* 统一节奏：间距、圆角、状态胶囊与动效时长 */
 :root {
     --blog-space-1: 4px;
     --blog-space-2: 8px;
@@ -183,7 +159,6 @@ body {
     --blog-shadow-card: 0 1px 2px rgba(0, 0, 0, 0.3), 0 12px 32px -24px rgba(0, 0, 0, 0.6);
 }
 
-/* ---------- 滚动条：全站统一为细窄、圆角、低对比 ---------- */
 :root {
     --blog-scroll-thumb: rgba(16, 24, 40, 0.16);
     --blog-scroll-thumb-hover: rgba(16, 24, 40, 0.3);
@@ -247,7 +222,6 @@ html::-webkit-scrollbar-corner,
     background-color: transparent;
 }
 
-/* 尊重系统减少动效偏好：所有动画与平滑滚动统一降级 */
 @media (prefers-reduced-motion: reduce) {
     *,
     *::before,
@@ -259,7 +233,6 @@ html::-webkit-scrollbar-corner,
     }
 }
 
-/* 回到顶部按钮及其他悬浮层共用的位置变量 */
 :root {
     --blog-backtop-right: 24px;
     --blog-backtop-bottom: 24px;
@@ -275,7 +248,6 @@ html::-webkit-scrollbar-corner,
     }
 }
 
-/* 键盘可达：统一焦点样式（描边自动跟随元素圆角） */
 :where(a, button, [tabindex]):focus-visible {
     outline: 2px solid var(--vp-c-brand-1);
     outline-offset: 2px;

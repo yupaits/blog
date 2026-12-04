@@ -1,6 +1,6 @@
 const pad2 = (value) => String(value).padStart(2, '0')
 
-// 站点内容统一按东八区展示；seconds 为 Unix 秒，timestamp 为毫秒
+// 入参按东八区秒级时间戳处理，内部用 UTC 取值避免环境时区差异
 export const formatCnDate = (seconds, pattern = 'YYYY.MM.DD') => {
     if (!seconds) return ''
     const date = new Date((seconds + 8 * 3600) * 1000)

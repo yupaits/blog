@@ -79,20 +79,17 @@ const items = computed(() => [
 <style scoped>
 .overview {
   display: grid;
-  /* 列宽与列间距来自 .home-sections 的统一分栏 token，和精选、时间轴的边界保持同一条线 */
   grid-template-columns: var(--home-split-columns, repeat(2, minmax(0, 1fr)));
   gap: var(--home-split-gap, var(--blog-space-3, 12px));
   align-items: stretch;
 }
 
-/* 四个数字并成一行，分隔线代替卡片边框，统计区只占一条高度 */
 .overview-stats {
   display: grid;
   grid-template-columns: repeat(4, minmax(0, 1fr));
   padding: 0;
 }
 
-/* 标签在上、数字在下：四项共享同一行基线与间距，数字不与图标抢位置 */
 .stat-item {
   position: relative;
   display: grid;
@@ -108,7 +105,6 @@ const items = computed(() => [
   padding: var(--blog-space-3, 12px) var(--blog-space-3, 12px);
 }
 
-/* 图标退为线性小标，取消底色块，减少“边框 + 底色 + 图标底”的层层堆叠 */
 .stat-icon {
   grid-area: icon;
   display: inline-flex;
@@ -121,7 +117,6 @@ const items = computed(() => [
   height: 14px;
 }
 
-/* 数字为主、单位退后，避免“万字/年”与数值抢视觉重量 */
 .stat-value {
   grid-area: value;
   display: flex;
@@ -143,7 +138,6 @@ const items = computed(() => [
   color: var(--vp-c-text-3);
 }
 
-/* 日期不是计数，字号收一档，避免与三个数字争夺注意力 */
 .stat-item-date .stat-value {
   font-size: var(--blog-fs-lg);
   letter-spacing: var(--blog-ls-wide);
@@ -157,7 +151,6 @@ const items = computed(() => [
   color: var(--vp-c-text-3);
 }
 
-/* 细分隔线代替四张卡片：竖线分列，线本身不与内容争抢 */
 .stat-item:not(:first-child)::before {
   content: "";
   position: absolute;
@@ -195,7 +188,6 @@ const items = computed(() => [
   color: var(--vp-c-text-3);
 }
 
-/* 栏目用「名称 + 计数」的胶囊平铺，去掉逐行列表，一眼看全且高度只占两三行 */
 .cat-pills {
   display: flex;
   flex-wrap: wrap;
@@ -259,14 +251,11 @@ const items = computed(() => [
   opacity: 0.85;
 }
 
-/* 分栏变窄后统计改用 2×2：≤640 的单列全宽、861-1009 的半宽都适用。
-   半宽下四列时每格内容区不足 84px，日期「2026.11.21」会被压缩，故提前换成两行 */
 @media (max-width: 639px), (min-width: 861px) and (max-width: 1009px) {
   .overview-stats {
     grid-template-columns: repeat(2, minmax(0, 1fr));
   }
 
-  /* 竖线只留在偶数列，横线补在第二行上方 */
   .stat-item:nth-child(odd)::before {
     display: none;
   }
@@ -287,7 +276,6 @@ const items = computed(() => [
     padding: 0;
   }
 
-  /* 窄屏去掉图标列，保留“标签在上、数字在下”的同一顺序 */
   .stat-item {
     grid-template-columns: minmax(0, 1fr);
     grid-template-areas:

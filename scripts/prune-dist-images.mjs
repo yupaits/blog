@@ -20,8 +20,8 @@ const walk = (dir, out = []) => {
     return out
 }
 
-// 安全闸：若仍有 HTML 引用 /images/，说明图片清单漏项，保留源图并直接失败。
 const htmlFiles = walk(dist).filter(file => file.endsWith('.html'))
+// 安全闸：仍有 /images/ 引用就中止，避免删掉仍被引用的源图
 const leaked = htmlFiles.find(file => /["'(]\/images\//.test(fs.readFileSync(file, 'utf8')))
 if (leaked) {
     console.error(`仍有页面引用 /images/，已保留源图目录：${path.relative(root, leaked)}`)

@@ -1,10 +1,3 @@
-/* ==========================================================================
-   文章页正文与目录
-   - 文章标题、正文排版层级、右侧目录、上一篇/下一篇
-   - Markdown 元素（代码块/表格/提示容器等）见 markdown.css
-   ========================================================================== */
-
-/* ---------- 文章标题区 ---------- */
 .VPDoc .vp-doc > h1:first-child {
   margin: 2px 0 28px;
   padding: 0 0 20px;
@@ -15,7 +8,6 @@
   letter-spacing: var(--blog-ls-tight);
 }
 
-/* ---------- 正文排版 ---------- */
 .VPDoc .vp-doc :is(h1, h2, h3, h4, h5, h6) {
   scroll-margin-top: calc(var(--vp-nav-height) + 16px);
 }
@@ -31,7 +23,6 @@
   letter-spacing: var(--blog-ls-tight);
 }
 
-/* 与首页板块标题一致的小圆点，作为全站唯一的标题装饰 */
 .VPDoc .vp-doc h2::before {
   content: "";
   position: absolute;
@@ -93,7 +84,6 @@
   background-color: var(--vp-c-brand-soft);
 }
 
-/* 外链沿用默认主题的箭头图标，这里只统一颜色与 hover 反馈 */
 .VPDoc .vp-doc a {
   color: var(--vp-c-brand-1);
   text-decoration: none;
@@ -110,7 +100,6 @@
   text-decoration: none;
 }
 
-/* ---------- 右侧目录 ---------- */
 .VPDoc .VPDocAside {
   flex-grow: 0;
   height: calc(100vh - var(--vp-nav-height) - var(--vp-layout-top-height, 0px) - var(--vp-doc-top-height, 0px) - 48px - 32px);
@@ -144,8 +133,7 @@
   padding: 3px 0;
   color: var(--vp-c-text-2);
   font-size: var(--blog-fs-md);
-  /* 26 + 3 + 3 = 32px，与默认行高一致：默认脚本按 offsetTop + 39 定位竖线，
-     只有行高为 32px 时竖线才会和文字行框垂直居中，同时保证坐标是整数像素 */
+  /* 26 + 3 + 3 = 32px，默认脚本按 offsetTop + 39 定位指示条 */
   line-height: 26px;
   transition: color var(--blog-duration-fast, 150ms) var(--blog-ease, ease);
 }
@@ -159,8 +147,6 @@
   font-weight: var(--blog-fw-medium);
 }
 
-/* 沿用默认的滑动指示条：它挂在 .content 的左侧基准线上，所有层级共用同一个 x；
-   这里只把粗细调到与左侧边栏一致，并改成直角避免圆角在小尺寸下产生发虚的边缘 */
 .VPDocAsideOutline .outline-marker {
   width: 3px;
   border-radius: 0;
@@ -172,7 +158,6 @@
   outline-offset: 2px;
 }
 
-/* ---------- 上一篇 / 下一篇 ---------- */
 .VPDocFooter {
   margin-top: 56px;
 }
@@ -221,7 +206,6 @@
   font-weight: var(--blog-fw-medium);
 }
 
-/* ---------- 移动端正文 ---------- */
 @media (max-width: 639px) {
   .VPDoc .vp-doc > h1:first-child {
     margin-bottom: 20px;

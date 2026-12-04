@@ -468,7 +468,6 @@ const sidebar = {
                             {text: '其他', link: '其他'},
                         ]
                     },
-
                 ]
             },
         ]
@@ -658,5 +657,4 @@ for (const key in sidebar) {
         })
     }
 }
-
 export default sidebar

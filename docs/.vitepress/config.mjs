@@ -9,12 +9,11 @@ import sidebar from './config/sidebar'
 import {safeDecode} from './theme/utils/safeDecode.mjs'
 import {countWords, formatWordCount} from './theme/utils/wordCount.mjs'
 
-// 构建期图片优化清单（scripts/optimize-images.mjs 生成）：源图供检查使用，页面统一访问 images-opt 并补宽高
+// 构建期优化图片清单，缺失时按原图路径回退
 let imageManifest = {}
 try {
     imageManifest = JSON.parse(fs.readFileSync(new URL('../public/images-opt/image-manifest.json', import.meta.url), 'utf8'))
 } catch {
-    // 未生成时直接使用原图
 }
 const lookupImage = (raw) => {
     if (!raw || /^(https?:)?\/\//.test(raw) || raw.startsWith('data:')) return null
@@ -23,7 +22,6 @@ const lookupImage = (raw) => {
     return imageManifest[decoded] || imageManifest[clean] || null
 }
 
-// 构建期统计阅读信息，避免客户端逐页 clone 正文 DOM
 const collectReadingStats = (pageData, ctx) => {
     if (!pageData.filePath) return null
     const srcDir = ctx?.siteConfig?.srcDir || path.resolve('docs')
@@ -51,7 +49,6 @@ const collectReadingStats = (pageData, ctx) => {
     }
 }
 
-// https://vitepress.dev/reference/site-config
 export default defineConfig({
     title: "yupaits notes",
     description: "yupaits notes, Just do & record",
@@ -62,7 +59,6 @@ export default defineConfig({
         ['link', {rel: 'icon', type: 'image/png', sizes: '16x16', href: '/favicon-16x16.png'}],
         ['link', {rel: 'apple-touch-icon', sizes: '180x180', href: '/apple-touch-icon.png'}],
         ['link', {rel: 'alternate icon', href: '/favicon.ico', sizes: '32x32'}],
-        // 百度统计
         [
             'script',
             {},
@@ -73,7 +69,7 @@ export default defineConfig({
                 hm.src = "https://hm.baidu.com/hm.js?323b19e5eb3d913ab6600badb878e7a3";
                 hm.async = true;
                 hm.defer = true;
-                var s = document.getElementsByTagName("script")[0]; 
+                var s = document.getElementsByTagName("script")[0];
                 s.parentNode.insertBefore(hm, s);
             })();
             `
@@ -85,7 +81,6 @@ export default defineConfig({
     },
     ignoreDeadLinks: [/^https?:\/\//, /%20/],
     themeConfig: {
-        // https://vitepress.dev/reference/default-theme-config
         logo: '/favicon.svg',
         nav,
         sidebar,
@@ -123,13 +118,12 @@ export default defineConfig({
         },
 
         search: {
-            // 已接入algolia，目前本地搜索引擎结果更准确
             provider: 'local',
             options: {
                 detailedView: true,
                 miniSearch: {
                     options: {
-                        // 中文按单字切分，英文与数字按词切分
+                        // 中文按单字切分，英文数字按词切分，兼顾本地搜索召回
                         tokenize: (text) => {
                             const tokens = []
                             for (const match of text.toLowerCase().matchAll(/[\u3400-\u9fff]+|[a-z0-9_]+/g)) {
@@ -146,7 +140,6 @@ export default defineConfig({
                     },
                     searchOptions: {prefix: true, fuzzy: 0.2, boost: {title: 4, titles: 2}}
                 },
-                // 构建索引前剔除围栏代码块，返回 HTML 供分段器按标题切分
                 _render: (src, env, md) => {
                     const html = md.render(src.replace(/^```[\s\S]*?^```/gm, ''), env)
                     return env.frontmatter?.search === false ? '' : html
@@ -220,7 +213,6 @@ export default defineConfig({
             linkText: '返回主页'
         }
     },
-    // 浅克隆 / 无 git 历史时，用 frontmatter.date 兜底最后更新时间
     transformPageData(pageData, ctx) {
         if (!pageData.lastUpdated && pageData.frontmatter.date) {
             pageData.lastUpdated = new Date(pageData.frontmatter.date).getTime()
@@ -228,7 +220,6 @@ export default defineConfig({
         const reading = collectReadingStats(pageData, ctx)
         if (reading) pageData.readingTime = reading
     },
-    // 按页生成 canonical、Open Graph 与 BlogPosting 结构化数据
     transformHead({pageData, siteData, title, description}) {
         const raw = pageData.relativePath.replace(/\.md$/, '')
         const segments = raw === 'index' ? [] : raw.replace(/\/index$/, '').split('/').filter(Boolean)
@@ -244,7 +235,6 @@ export default defineConfig({
             ['meta', {name: 'twitter:card', content: 'summary'}]
         ]
         const cover = pageData.frontmatter.cover
-        // 首页 LCP 是 hero 图，提前预加载，避免等 HTML 解析到后才发现
         if (pageData.frontmatter.layout === 'home') {
             head.unshift(['link', {rel: 'preload', as: 'image', href: '/home/hero.webp', fetchpriority: 'high'}])
         }
@@ -280,7 +270,6 @@ export default defineConfig({
         config: (md) => {
             md.use(taskList)
 
-            // 全局关闭行号，仅长代码块按需显示，显著减小页面 chunk
             md.core.ruler.push('adaptive-line-numbers', state => {
                 for (const token of state.tokens) {
                     if (token.type !== 'fence') continue
@@ -291,7 +280,7 @@ export default defineConfig({
                 }
             })
 
-            // 灯箱：按文章分组，只对正文大图生效，避免跨文章串图与小图标入组
+            // 补 W/H 防 CLS，并按文章路径分组灯箱
             const imageRule = md.renderer.rules.image
             md.renderer.rules.image = (tokens, idx, options, env, self) => {
                 const token = tokens[idx]
@@ -299,11 +288,9 @@ export default defineConfig({
                 const isSmallAsset = /^\/(icon|home|favicon)|\.(svg|ico)(\?|$)/i.test(src)
                 const isRemote = /^(https?:)?\/\//.test(src)
                 const hasSize = token.attrGet('width') || token.attrGet('height')
-                // 命中构建期清单：换成压缩版，并写入原始宽高供浏览器预留占位（消除 CLS）
                 const optimized = lookupImage(src)
                 if (optimized) {
                     if (!hasSize) {
-                        // 矢量图或元数据缺失时尺寸为 0，不能写成 width="0"
                         if (optimized.width) token.attrSet('width', String(optimized.width))
                         if (optimized.height) token.attrSet('height', String(optimized.height))
                     }
@@ -335,7 +322,6 @@ export default defineConfig({
             md.use(markdownItVideo, {
                 bilibili: {width: '100%', height: '387px'}
             })
-            // 长表格加滚动容器，避免窄屏撑破正文
             const tableOpen = md.renderer.rules.table_open
             const tableClose = md.renderer.rules.table_close
             md.renderer.rules.table_open = (...args) =>
@@ -343,7 +329,6 @@ export default defineConfig({
             md.renderer.rules.table_close = (...args) =>
                 (tableClose ? tableClose(...args) : '</table>') + '</div>'
 
-            // 视频延后到用户点击时才请求，避免首屏加载外部 iframe
             const renderVideo = md.renderer.rules.video
             if (renderVideo) {
                 md.renderer.rules.video = (tokens, idx, options, env, self) =>

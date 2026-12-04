@@ -6,5 +6,4 @@ export const pathSegments = (pathOrUrl) => String(pathOrUrl || '')
     .filter(Boolean)
 
 export const pathToCategory = (pathOrUrl) => safeDecode(pathSegments(pathOrUrl)[0] || '')
-
 export const categoryToLink = (category) => `/${encodeURIComponent(category)}/`

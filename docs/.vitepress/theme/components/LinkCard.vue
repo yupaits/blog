@@ -49,7 +49,6 @@ const {group, option} = defineProps(['group', 'option'])
 const defaultIconUrl = '/icon/url.png'
 const fallback = ref(false)
 
-// 服务端直接输出图标地址：不再依赖 mounted 后异步探测或本地 ref 名称
 const iconUrl = computed(() => fallback.value
     ? defaultIconUrl
     : option?.icon || getSiteIcon(option?.link))
@@ -57,7 +56,6 @@ const onIconError = () => {
   fallback.value = true
 }
 
-// 大图（书籍封面）按真实比例缩放；小图标保持固定尺寸
 const isCover = computed(() => {
   const height = parseFloat(option?.imgHeight ?? group.imgHeight)
   return Number.isFinite(height) && height > 64
@@ -67,7 +65,6 @@ const imageStyle = computed(() => {
   const height = option?.imgHeight ?? group.imgHeight
   const width = option?.imgWidth ?? group.imgWidth
   if (isCover.value) {
-    // 固定封面框，object-fit: contain 等比缩放不裁切；不同简介长度/图片加载状态都不影响卡片高度
     return {
       height: height ?? '145px',
       width: width ?? '100px',
@@ -81,13 +78,11 @@ const imageStyle = computed(() => {
   }
 })
 
-// 完整简介：书籍卡片通过 description props 传入
 const fullIntro = computed(() => {
   const description = option?.description
   return description && typeof description === 'object' ? description.props?.intro ?? '' : ''
 })
 
-// 文本拖选复制时不跳转：按下前已有选区，或本次拖拽产生了选区，都拦掉导航
 let hadSelection = false
 
 const hasTextSelection = () => {
@@ -100,8 +95,8 @@ const onCardPointerDown = () => {
   hadSelection = hasTextSelection()
 }
 
+// detail=0 是键盘激活；有选区时不触发跳转
 const onCardClick = (event) => {
-  // 键盘 Enter 触发的 click detail 为 0，保持正常跳转
   if (event.detail === 0) return
   if (hadSelection || hasTextSelection()) {
     event.preventDefault()
@@ -129,11 +124,10 @@ let pointerX = 0
 let pointerY = 0
 let cardRect = null
 let anchorEl = null
-const mode = ref('pointer') // pointer：跟随鼠标 / card：键盘 focus、移动端点按时锚定卡片
-let hSide = ''       // 当前横向展开方向，用于避免边缘反复翻转
-let vSide = ''       // 当前纵向展开方向
+const mode = ref('pointer')
+let hSide = ''
+let vSide = ''
 
-// 跟随鼠标的浮层不可滚动：简介越长给越宽的浮层，减少竖向占用，尽量让全文完整显示
 const tipWidth = () => {
   const chars = fullIntro.value.length
   const preferred = chars > 300 ? TIP_WIDTH_LONG : chars > 120 ? 420 : TIP_WIDTH
@@ -175,7 +169,6 @@ const bind = () => {
   listening = true
 }
 
-// 卡片锚定模式下滚动/改窗口时跟着卡片走；跟随鼠标模式下指针位置已失效，直接收起
 const onViewportChange = () => {
   if (mode.value === 'card' && anchorEl) {
     cardRect = anchorEl.getBoundingClientRect()
@@ -185,7 +178,6 @@ const onViewportChange = () => {
   }
 }
 
-// 横向：默认在指针右侧，右侧不足且左侧放得下时翻到左侧
 const pointerLeft = () => {
   const width = tipWidth()
   const right = pointerX + TIP_GAP
@@ -198,7 +190,6 @@ const pointerLeft = () => {
   return clamp(hSide === 'right' ? right : left, TIP_EDGE, window.innerWidth - TIP_EDGE - width)
 }
 
-// 纵向：默认在指针下方，下方不足且上方放得下时翻到上方
 const pointerTop = () => {
   const height = tipHeight || 180
   const bottom = pointerY + TIP_GAP
@@ -211,7 +202,6 @@ const pointerTop = () => {
   return clamp(vSide === 'bottom' ? bottom : top, TIP_EDGE, window.innerHeight - TIP_EDGE - height)
 }
 
-// 键盘 focus：贴着卡片下沿或上沿展开，不跟随鼠标
 const cardLeft = () => clamp(cardRect.left, TIP_EDGE, window.innerWidth - TIP_EDGE - tipWidth())
 
 const cardTop = () => {
@@ -243,7 +233,6 @@ const scheduleUpdate = () => {
   })
 }
 
-// 清掉上一次行截断留下的内联样式，交还给默认的块级排版
 const resetTipClamp = () => {
   const el = tipEl.value
   if (!el) return
@@ -252,8 +241,7 @@ const resetTipClamp = () => {
   el.style.webkitLineClamp = ''
 }
 
-// 跟随鼠标时浮层不吃指针事件、无法滚动，因此按行高折算能完整放下的行数，
-// 放不下就按整行截断并省略，避免出现一条看得见却滚不动的滚动条
+// 先离屏测量可显示行数，再定位浮层，避免边缘抖动
 const fitFollowTip = () => {
   const el = tipEl.value
   if (!el || mode.value !== 'pointer') return
@@ -263,7 +251,6 @@ const fitFollowTip = () => {
   const padY = parseFloat(cs.paddingTop) + parseFloat(cs.paddingBottom)
   const borderY = parseFloat(cs.borderTopWidth) + parseFloat(cs.borderBottomWidth)
   const available = maxHeight - padY - borderY
-  // overflow: hidden 不影响 scrollHeight，这里拿到的仍是内容完整高度
   if (el.scrollHeight - padY <= available + 0.5) return
   const result = measureFittingLines(el, available)
   if (!result) return
@@ -272,7 +259,6 @@ const fitFollowTip = () => {
   el.style.webkitLineClamp = String(result.lines)
 }
 
-// 先渲染到视口外量出真实高度，再定位，避免首次出现在错误位置
 const open = async (nextMode, event) => {
   cancelHide()
   mode.value = nextMode
@@ -313,7 +299,6 @@ const showTip = (event) => {
   open('pointer', event)
 }
 
-// 只有键盘触发的 focus 才改为卡片锚定，鼠标点击造成的 focus 不抢位置
 const showCardTip = (event) => {
   if (!fullIntro.value) return
   if (!event?.target?.matches?.(':focus-visible')) return
@@ -323,7 +308,6 @@ const showCardTip = (event) => {
 
 const onPointerMove = (event) => {
   if (event.pointerType === 'touch') return
-  // 元素在静止的指针下被滚动出来时不会触发 mouseenter，pointermove 兜底打开
   if (!tipVisible.value) {
     open('pointer', event)
     return
@@ -338,7 +322,6 @@ onBeforeUnmount(hideTip)
 </script>
 
 <style scoped>
-/* 卡片外壳：与首页卡片共用圆角、描边与阴影 token */
 .linkcard {
   display: flex;
   align-items: flex-start;
@@ -365,8 +348,6 @@ onBeforeUnmount(hideTip)
   box-shadow: 0 12px 28px -20px color-mix(in srgb, var(--vp-c-brand-1) 45%, transparent);
 }
 
-/* 正文 a:hover 会命中卡片外壳并给内部文字补下划线，这里用更高特异性只取消卡片的下划线，
-   描边、阴影、位移等 hover 反馈保持不变 */
 .linkcard.linkcard:hover {
   text-decoration: none;
 }
@@ -376,7 +357,6 @@ onBeforeUnmount(hideTip)
   outline-offset: 2px;
 }
 
-/* 外链标识：放在标题行尾，仅 hover / focus 时淡入，不压住标题或封面 */
 .linkcard .description .title-row {
   display: flex;
   align-items: baseline;
@@ -405,7 +385,6 @@ onBeforeUnmount(hideTip)
   color: var(--vp-c-text-2);
 }
 
-/* 视觉隐藏，仅供读屏知道这是外部跳转 */
 .sr-only {
   position: absolute;
   width: 1px;
@@ -418,7 +397,6 @@ onBeforeUnmount(hideTip)
   border: 0;
 }
 
-/* 文案区：标题单行截断，描述最多两行 */
 .linkcard .description {
   flex: 1;
   min-width: 0;
@@ -448,13 +426,11 @@ onBeforeUnmount(hideTip)
   -webkit-line-clamp: 2;
   overflow: hidden;
   margin-top: 4px;
-  /* 简介统一用次级文字色：比 text-3 更易读，又低于标题所在的 text-1 */
   color: var(--vp-c-text-2);
   font-size: var(--blog-fs-md);
   line-height: var(--blog-lh-relaxed);
 }
 
-/* 图标：等比缩放，不裁切图形 */
 .linkcard img {
   flex: 0 0 auto;
   margin: 0;
@@ -466,7 +442,6 @@ onBeforeUnmount(hideTip)
   padding: 4px;
 }
 
-/* 书籍封面等大图：容器跟随图片比例，去掉内衬，避免图下空白 */
 .linkcard.block img {
   max-height: none;
   padding: 0;
@@ -475,7 +450,6 @@ onBeforeUnmount(hideTip)
 
 .linkcard.block .description .subtitle {
   -webkit-line-clamp: 5;
-  /* 固定 5 行高度，简介长短不一时卡片高度仍一致 */
   min-height: calc(5 * 1.65em);
   cursor: help;
 }
@@ -485,7 +459,6 @@ onBeforeUnmount(hideTip)
   outline-offset: 3px;
 }
 
-/* 完整简介浮层：Teleport 到 body，固定定位并按视口收口 */
 .linkcard-tooltip {
   position: fixed;
   z-index: 100;
@@ -504,15 +477,11 @@ onBeforeUnmount(hideTip)
   overscroll-behavior: contain;
 }
 
-/* 跟随鼠标时不吃指针事件，避免浮层截住指针让跟随中断；
-   也正因为不能滚动，overflow 改为 hidden，长文本由脚本按整行截断省略 */
 .linkcard-tooltip.is-follow {
   pointer-events: none;
   overflow: hidden;
 }
 
-/* 进出动画只动 opacity 与 transform：跟随鼠标时定位仍由 left/top 实时更新，
-   两套属性互不覆盖，所以移动指针不会抖动，也不会在旧位置留下残影 */
 .tip-pop-enter-active,
 .tip-pop-leave-active {
   transition:
@@ -525,7 +494,6 @@ onBeforeUnmount(hideTip)
   transition-duration: 110ms;
 }
 
-/* 淡出期间不再接收指针事件，避免残影挡住下面的内容 */
 .linkcard-tooltip.tip-pop-leave-active {
   pointer-events: none;
 }
