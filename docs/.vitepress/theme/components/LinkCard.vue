@@ -1,7 +1,7 @@
 <template>
   <a class="linkcard no-icon" draggable="false"
-     :href="option?.link" :target="group.external ? '_blank' : undefined"
-     :rel="group.external ? 'noopener noreferrer' : undefined"
+     :href="safeLink" :target="group?.external ? '_blank' : undefined"
+     :rel="group?.external ? 'noopener noreferrer' : undefined"
      :aria-describedby="tipVisible && fullIntro ? tooltipId : undefined"
      @pointerdown="onCardPointerDown" @click="onCardClick"
      @focus="showCardTip" @blur="hideTip">
@@ -10,7 +10,7 @@
     <p class="description">
       <span v-if="option?.text" class="title-row">
         <strong class="title">{{ option?.text }}</strong>
-        <svg v-if="group.external" class="external-mark" viewBox="0 0 16 16" width="14" height="14"
+        <svg v-if="group?.external" class="external-mark" viewBox="0 0 16 16" width="14" height="14"
              aria-hidden="true" focusable="false">
           <path d="M9 2h5v5M14 2 7.5 8.5" fill="none" stroke="currentColor" stroke-width="1.5"
                 stroke-linecap="round" stroke-linejoin="round"/>
@@ -20,13 +20,14 @@
       </span>
       <br>
       <span v-if="$slots.description" class="subtitle has-tooltip"
+            :class="{ 'has-book-detail': isBookDetail }"
             @mouseenter="showTip" @mouseleave="scheduleHide"
             @pointermove="onPointerMove">
         <slot name="description"></slot>
       </span>
       <span v-else class="subtitle">{{ option.description }}</span>
     </p>
-    <span v-if="group.external" class="sr-only">（外部链接，将在新窗口打开）</span>
+    <span v-if="group?.external" class="sr-only">（外部链接，将在新窗口打开）</span>
     <Teleport to="body">
       <Transition name="tip-pop">
         <div v-if="tipVisible && fullIntro" :id="tooltipId" ref="tipEl" class="linkcard-tooltip"
@@ -52,18 +53,25 @@ const fallback = ref(false)
 const iconUrl = computed(() => fallback.value
     ? defaultIconUrl
     : option?.icon || getSiteIcon(option?.link))
+const safeLink = computed(() => {
+  const raw = typeof option?.link === 'string' ? option.link.trim() : ''
+  if (!raw) return undefined
+  const scheme = raw.match(/^([a-z][a-z\d+.-]*):/i)?.[1]?.toLowerCase()
+  if (scheme && !['http', 'https', 'mailto', 'tel'].includes(scheme)) return undefined
+  return raw
+})
 const onIconError = () => {
   fallback.value = true
 }
 
 const isCover = computed(() => {
-  const height = parseFloat(option?.imgHeight ?? group.imgHeight)
+  const height = parseFloat(option?.imgHeight ?? group?.imgHeight)
   return Number.isFinite(height) && height > 64
 })
 
 const imageStyle = computed(() => {
-  const height = option?.imgHeight ?? group.imgHeight
-  const width = option?.imgWidth ?? group.imgWidth
+  const height = option?.imgHeight ?? group?.imgHeight
+  const width = option?.imgWidth ?? group?.imgWidth
   if (isCover.value) {
     return {
       height: height ?? '145px',
@@ -74,7 +82,7 @@ const imageStyle = computed(() => {
   return {
     height: height ?? '48px',
     minWidth: width ?? '48px',
-    maxWidth: option?.imgMaxWidth ?? group.imgMaxWidth ?? '64px'
+    maxWidth: option?.imgMaxWidth ?? group?.imgMaxWidth ?? '64px'
   }
 })
 
@@ -82,6 +90,8 @@ const fullIntro = computed(() => {
   const description = option?.description
   return description && typeof description === 'object' ? description.props?.intro ?? '' : ''
 })
+
+const isBookDetail = computed(() => option?.description?.name === 'BookDetail')
 
 let hadSelection = false
 
@@ -97,12 +107,13 @@ const onCardPointerDown = () => {
 
 // detail=0 是键盘激活；有选区时不触发跳转
 const onCardClick = (event) => {
+  const selection = hadSelection || hasTextSelection()
+  hadSelection = false
   if (event.detail === 0) return
-  if (hadSelection || hasTextSelection()) {
+  if (selection) {
     event.preventDefault()
     event.stopPropagation()
   }
-  hadSelection = false
 }
 
 const TIP_WIDTH = 360
@@ -131,7 +142,8 @@ let vSide = ''
 const tipWidth = () => {
   const chars = fullIntro.value.length
   const preferred = chars > 300 ? TIP_WIDTH_LONG : chars > 120 ? 420 : TIP_WIDTH
-  return Math.min(preferred, window.innerWidth - TIP_EDGE * 2)
+  const maxWidth = Math.max(TIP_EDGE * 2, window.innerWidth - TIP_EDGE * 2)
+  return Math.min(preferred, maxWidth)
 }
 const cancelHide = () => {
   if (hideTimer) {
@@ -172,7 +184,10 @@ const bind = () => {
 const onViewportChange = () => {
   if (mode.value === 'card' && anchorEl) {
     cardRect = anchorEl.getBoundingClientRect()
-    if (tipVisible.value) applyStyle()
+    if (tipVisible.value) {
+      measureTipHeight()
+      applyStyle()
+    }
   } else {
     hideTip()
   }
@@ -180,43 +195,52 @@ const onViewportChange = () => {
 
 const pointerLeft = () => {
   const width = tipWidth()
+  const maxLeft = Math.max(TIP_EDGE, window.innerWidth - TIP_EDGE - width)
   const right = pointerX + TIP_GAP
   const left = pointerX - TIP_GAP - width
-  const fitsRight = right + width <= window.innerWidth - TIP_EDGE
+  const fitsRight = right <= maxLeft
   const fitsLeft = left >= TIP_EDGE
   if (hSide === 'right' && !fitsRight && fitsLeft) hSide = 'left'
   else if (hSide === 'left' && !fitsLeft && fitsRight) hSide = 'right'
   else if (!hSide) hSide = fitsRight || !fitsLeft ? 'right' : 'left'
-  return clamp(hSide === 'right' ? right : left, TIP_EDGE, window.innerWidth - TIP_EDGE - width)
+  return clamp(hSide === 'right' ? right : left, TIP_EDGE, maxLeft)
 }
 
 const pointerTop = () => {
   const height = tipHeight || 180
+  const maxTop = Math.max(TIP_EDGE, window.innerHeight - TIP_EDGE - height)
   const bottom = pointerY + TIP_GAP
   const top = pointerY - TIP_GAP - height
-  const fitsBottom = bottom + height <= window.innerHeight - TIP_EDGE
+  const fitsBottom = bottom <= maxTop
   const fitsTop = top >= TIP_EDGE
   if (vSide === 'bottom' && !fitsBottom && fitsTop) vSide = 'top'
   else if (vSide === 'top' && !fitsTop && fitsBottom) vSide = 'bottom'
   else if (!vSide) vSide = fitsBottom || !fitsTop ? 'bottom' : 'top'
-  return clamp(vSide === 'bottom' ? bottom : top, TIP_EDGE, window.innerHeight - TIP_EDGE - height)
+  return clamp(vSide === 'bottom' ? bottom : top, TIP_EDGE, maxTop)
 }
 
-const cardLeft = () => clamp(cardRect.left, TIP_EDGE, window.innerWidth - TIP_EDGE - tipWidth())
+const cardLeft = () => {
+  const maxLeft = Math.max(TIP_EDGE, window.innerWidth - TIP_EDGE - tipWidth())
+  return clamp(cardRect.left, TIP_EDGE, maxLeft)
+}
 
 const cardTop = () => {
   const height = tipHeight || 180
+  const maxTop = Math.max(TIP_EDGE, window.innerHeight - TIP_EDGE - height)
   const bottom = cardRect.bottom + TIP_GAP
   const top = cardRect.top - TIP_GAP - height
   const below = window.innerHeight - TIP_EDGE - bottom
   const above = cardRect.top - TIP_GAP - TIP_EDGE
   const y = below >= height ? bottom : above >= height ? top : above > below ? top : bottom
-  return clamp(y, TIP_EDGE, window.innerHeight - TIP_EDGE - height)
+  return clamp(y, TIP_EDGE, maxTop)
+}
+
+const measureTipHeight = () => {
+  tipHeight = tipEl.value?.offsetHeight ?? 0
 }
 
 const applyStyle = () => {
   if (!tipVisible.value) return
-  if (tipEl.value) tipHeight = tipEl.value.offsetHeight
   const useCard = mode.value === 'card' && cardRect
   tipStyle.value = {
     left: `${useCard ? cardLeft() : pointerLeft()}px`,
@@ -251,7 +275,7 @@ const fitFollowTip = () => {
   const padY = parseFloat(cs.paddingTop) + parseFloat(cs.paddingBottom)
   const borderY = parseFloat(cs.borderTopWidth) + parseFloat(cs.borderBottomWidth)
   const available = maxHeight - padY - borderY
-  if (el.scrollHeight - padY <= available + 0.5) return
+  if (available <= 0 || el.scrollHeight - padY <= available + 0.5) return
   const result = measureFittingLines(el, available)
   if (!result) return
   el.style.display = '-webkit-box'
@@ -281,6 +305,7 @@ const open = async (nextMode, event) => {
   await nextTick()
   resetTipClamp()
   fitFollowTip()
+  measureTipHeight()
   applyStyle()
   bind()
 }
@@ -424,6 +449,7 @@ onBeforeUnmount(hideTip)
   display: -webkit-box;
   -webkit-box-orient: vertical;
   -webkit-line-clamp: 2;
+  line-clamp: 2;
   overflow: hidden;
   margin-top: 4px;
   color: var(--vp-c-text-2);
@@ -450,8 +476,16 @@ onBeforeUnmount(hideTip)
 
 .linkcard.block .description .subtitle {
   -webkit-line-clamp: 5;
+  line-clamp: 5;
   min-height: calc(5 * 1.65em);
   cursor: help;
+}
+
+.linkcard.block .description .subtitle.has-book-detail {
+  display: block;
+  -webkit-line-clamp: unset;
+  line-clamp: unset;
+  min-height: 0;
 }
 
 .linkcard.block .description .subtitle:focus-visible {

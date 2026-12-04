@@ -37,4 +37,14 @@ const {author, tag, intro} = defineProps(['author', 'tag', 'intro'])
 .badge-tag {
   background-color: var(--vp-badge-info-bg);
 }
+
+.book-intro {
+  --book-intro-lines: 4;
+  display: -webkit-box;
+  -webkit-box-orient: vertical;
+  -webkit-line-clamp: var(--book-intro-lines);
+  line-clamp: var(--book-intro-lines);
+  overflow: hidden;
+  overflow-wrap: anywhere;
+}
 </style>
