@@ -171,7 +171,7 @@ Redis 方案的优缺点：
 
 除了 Redis 之外，MongoDB ObjectId 经常也会被拿来当做分布式 ID 的解决方案。
 
-![mongodb-distributed-id](/images/软件开发/架构设计/分布式/分布式ID/mongodb-distributed-id.png)
+![mongodb distributed id](/images/软件开发/架构设计/分布式/分布式ID/mongodb-distributed-id.png)
 
 MongoDB ObjectId 一共需要 12 个字节存储：
 - 0~3：时间戳
