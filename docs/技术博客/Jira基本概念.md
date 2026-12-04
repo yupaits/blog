@@ -20,7 +20,8 @@ Jira中的项目是一组问题单（issue）的集合，项目可以根据组�
 ## Workflow（工作流）
 Jira中的工作流由一系列的状态（statuses）和变迁（transitions）构成，一个问题单在其生命周期中会经过这些状态和变迁。下图为例：
 
-![Jira工作流.webp](/images/技术博客/Jira基本概念/1658763302338-b97f881e-156f-41de-bf4d-ebb5bf7d943d.webp)
+![Jira工作流](/images/技术博客/Jira基本概念/1658763302338-b97f881e-156f-41de-bf4d-ebb5bf7d943d.webp)
+
 ## Issue（问题单）
 Jira的问题单非常灵活，页面可以定制，字段也可以定义。这里介绍一些内置的基本概念。
 ### Issue Type（问题单类型）

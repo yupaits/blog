@@ -163,7 +163,7 @@ R   读       数值表示为4
 W   写       数值表示为2
 X   可执行     数值表示为1
 ```
-![](http://images.cnitblog.com/blog/352072/201402/091549405142313.png#id=uzvK6&originHeight=167&originWidth=652&originalType=binary&ratio=1&rotation=0&showTitle=false&status=done&style=none&title=)
+![Linux文件权限](/images/技术博客/Linux常用指令/Linux文件权限.png)
 
 如图所示，jdk-7u21-linux-i586.tar.gz文件的权限为-rw-rw-r--
 

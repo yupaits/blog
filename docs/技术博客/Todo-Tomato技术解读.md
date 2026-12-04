@@ -4,7 +4,7 @@ Todo-Tomato 是一款融合待办事项管理和番茄工作法，用于高效�
 
 话不多说，先放上Todo-Tomato的界面截图。
 
-![Todo-Tomato界面.png](/images/技术博客/Todo-Tomato技术解读/1658762570277-e04dbaac-c53a-4da2-9669-f662e2ff6c76.png)
+![Todo Tomato界面](/images/技术博客/Todo-Tomato技术解读/1658762570277-e04dbaac-c53a-4da2-9669-f662e2ff6c76.png)
 
 本文的技术解读基于[Todo-Tomato v1.0.0版本](https://gitee.com/yupaits/todo-tomato/tree/v1.0.0/)。
 ## 技术选型
