@@ -8,6 +8,7 @@ import LinkCardGroup from './components/LinkCardGroup.vue'
 import Progress from './components/Progress.vue'
 import BookDetail from './components/BookDetail.vue'
 import TimelineItem from './components/TimelineItem.vue'
+import BilibiliVideos from './components/BilibiliVideos.vue'
 
 import '@bprogress/core/css'
 import './style/index.css'
@@ -32,5 +33,6 @@ export default {
         app.component('Progress', Progress)
         app.component('BookDetail', BookDetail)
         app.component('TimelineItem', TimelineItem)
+        app.component('BilibiliVideos', BilibiliVideos)
     }
 }

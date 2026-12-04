@@ -1,7 +1,6 @@
 // @ts-nocheck
 import fs from 'node:fs'
 import path from 'node:path'
-import markdownItVideo from '@vrcd-community/markdown-it-video'
 import taskList from 'markdown-it-task-checkbox'
 import {defineConfig} from 'vitepress'
 import nav from './config/nav'
@@ -319,22 +318,12 @@ export default defineConfig({
                 return `<figure class="vp-figure">${html}<figcaption>${caption}</figcaption></figure>`
             }
 
-            md.use(markdownItVideo, {
-                bilibili: {width: '100%', height: '387px'}
-            })
             const tableOpen = md.renderer.rules.table_open
             const tableClose = md.renderer.rules.table_close
             md.renderer.rules.table_open = (...args) =>
                 '<div class="vp-table-wrapper">' + (tableOpen ? tableOpen(...args) : '<table>')
             md.renderer.rules.table_close = (...args) =>
                 (tableClose ? tableClose(...args) : '</table>') + '</div>'
-
-            const renderVideo = md.renderer.rules.video
-            if (renderVideo) {
-                md.renderer.rules.video = (tokens, idx, options, env, self) =>
-                    renderVideo(tokens, idx, options, env, self)
-                        .replace(/\ssrc="([^"]+)"/, ' data-src="$1" loading="lazy"')
-            }
         }
     }
 })
