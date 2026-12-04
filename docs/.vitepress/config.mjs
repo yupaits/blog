@@ -281,6 +281,34 @@ export default defineConfig({
                 }
             })
 
+            md.core.ruler.push('image-caption-figure', state => {
+                for (let i = 0; i < state.tokens.length; i++) {
+                    const token = state.tokens[i]
+                    if (token.type !== 'inline') continue
+                    const children = token.children || []
+                    const meaningful = children.filter(child => {
+                        if (child.type === 'text') return child.content.trim().length > 0
+                        return child.type !== 'softbreak'
+                    })
+                    if (meaningful.length !== 1 || meaningful[0].type !== 'image') continue
+                    const open = state.tokens[i - 1]
+                    const close = state.tokens[i + 1]
+                    if (open?.type !== 'paragraph_open' || close?.type !== 'paragraph_close') continue
+                    const image = meaningful[0]
+                    const caption = (image.content || image.attrGet('title') || '').trim()
+                    if (!caption) continue
+                    open.meta = {...(open.meta || {}), figureCaption: caption}
+                    close.meta = {...(close.meta || {}), figureCaptionClose: true}
+                    image.meta = {...(image.meta || {}), figureCaption: caption}
+                }
+            })
+
+            const escapeHtml = value => String(value)
+                .replace(/&/g, '&amp;')
+                .replace(/</g, '&lt;')
+                .replace(/>/g, '&gt;')
+                .replace(/"/g, '&quot;')
+
             // 补 W/H 防 CLS，并按文章路径分组灯箱
             const imageRule = md.renderer.rules.image
             md.renderer.rules.image = (tokens, idx, options, env, self) => {
@@ -310,14 +338,24 @@ export default defineConfig({
                 const html = imageRule
                     ? imageRule(tokens, idx, options, env, self)
                     : self.renderToken(tokens, idx, options)
-                const title = token.attrGet('title')
-                if (!title) return html
-                const caption = title
-                    .replace(/&/g, '&amp;')
-                    .replace(/</g, '&lt;')
-                    .replace(/>/g, '&gt;')
-                    .replace(/"/g, '&quot;')
-                return `<figure class="vp-figure">${html}<figcaption>${caption}</figcaption></figure>`
+                const caption = token.meta?.figureCaption
+                if (!caption) return html
+                return `${html}<figcaption>${escapeHtml(caption)}</figcaption>`
+            }
+
+            const paragraphOpen = md.renderer.rules.paragraph_open
+            md.renderer.rules.paragraph_open = (tokens, idx, options, env, self) => {
+                if (tokens[idx].meta?.figureCaption) return '<figure class="vp-figure">'
+                return paragraphOpen
+                    ? paragraphOpen(tokens, idx, options, env, self)
+                    : self.renderToken(tokens, idx, options)
+            }
+            const paragraphClose = md.renderer.rules.paragraph_close
+            md.renderer.rules.paragraph_close = (tokens, idx, options, env, self) => {
+                if (tokens[idx].meta?.figureCaptionClose) return '</figure>'
+                return paragraphClose
+                    ? paragraphClose(tokens, idx, options, env, self)
+                    : self.renderToken(tokens, idx, options)
             }
 
             const tableOpen = md.renderer.rules.table_open
