@@ -1,6 +1,9 @@
 <template>
   <section class="page-meta" aria-label="文章信息">
     <a v-if="category" class="page-meta-category" :href="categoryLink">{{ category }}</a>
+    <span v-if="published" class="page-meta-item">
+      发表于 <time :datetime="published">{{ published }}</time>
+    </span>
     <span v-if="updated" class="page-meta-item">
       更新于 <time :datetime="updated">{{ updated }}</time>
     </span>
@@ -20,7 +23,14 @@ const route = useRoute()
 
 const category = computed(() => pathToCategory(route.path))
 const categoryLink = computed(() => categoryToLink(category.value))
-const updated = computed(() => formatTimestamp(page.value.lastUpdated))
+const published = computed(() => {
+  const raw = page.value.publishedAt || (page.value.frontmatter?.date ? new Date(page.value.frontmatter.date).getTime() : 0)
+  return formatTimestamp(raw)
+})
+const updated = computed(() => {
+  const value = formatTimestamp(page.value.lastUpdated)
+  return value && value !== published.value ? value : ''
+})
 
 const readingTime = computed(() => page.value.readingTime || {wordLabel: 0, minutes: 0})
 const wordcount = computed(() => readingTime.value.wordLabel)

@@ -7,6 +7,9 @@ import nav from './config/nav'
 import sidebar from './config/sidebar'
 import {safeDecode} from './theme/utils/safeDecode.mjs'
 import {countWords, formatWordCount} from './theme/utils/wordCount.mjs'
+import {readGitDateMaps, resolvePageDates} from './theme/utils/gitDates.mjs'
+
+const gitDates = readGitDateMaps()
 
 // 构建期优化图片清单，缺失时按原图路径回退
 let imageManifest = {}
@@ -215,9 +218,13 @@ export default defineConfig({
         }
     },
     transformPageData(pageData, ctx) {
-        if (!pageData.lastUpdated && pageData.frontmatter.date) {
-            pageData.lastUpdated = new Date(pageData.frontmatter.date).getTime()
-        }
+        const dates = resolvePageDates({
+            relativePath: pageData.relativePath,
+            frontmatterDate: pageData.frontmatter.date,
+            srcDir: ctx?.siteConfig?.srcDir || path.resolve('docs')
+        }, gitDates)
+        pageData.publishedAt = dates.publishedAt
+        pageData.lastUpdated = dates.lastUpdated
         const reading = collectReadingStats(pageData, ctx)
         if (reading) pageData.readingTime = reading
     },

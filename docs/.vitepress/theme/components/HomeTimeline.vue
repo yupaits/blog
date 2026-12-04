@@ -1,7 +1,7 @@
 <template>
   <section id="home-timeline" class="home-block">
     <h2 class="home-title">
-      <span>写作时间轴 <small>按内容更新聚合 · 共 {{ allTotal }} 篇</small></span>
+      <span>写作时间轴 <small>按发表时间聚合 · 共 {{ allTotal }} 篇</small></span>
       <button type="button" class="toggle-all" @click="toggleAll">
         {{ allExpanded ? '全部收起' : '全部展开' }}
       </button>
@@ -35,7 +35,7 @@
         筛选出 {{ total }} 篇
         <template v-if="total !== allTotal"> / 共 {{ allTotal }} 篇</template>
       </template>
-      <template v-else>按年份聚合，最近更新的排在前面</template>
+      <template v-else>按年份聚合，最近发表的排在前面</template>
     </p>
     <div v-if="displayYears.length" class="timeline">
       <div v-for="group in displayYears" :key="group.year" class="year-group home-card">

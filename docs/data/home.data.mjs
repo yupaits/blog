@@ -1,4 +1,3 @@
-import {execFileSync} from 'node:child_process'
 import fs from 'node:fs'
 import path from 'node:path'
 import {fileURLToPath} from 'node:url'
@@ -9,9 +8,9 @@ import {countWords} from '../.vitepress/theme/utils/wordCount.mjs'
 import {formatCnDate} from '../.vitepress/theme/utils/date.mjs'
 import {pathSegments, pathToCategory} from '../.vitepress/theme/utils/category.mjs'
 import {clamp} from '../.vitepress/theme/utils/math.mjs'
+import {readGitDateMaps, resolvePageDates} from '../.vitepress/theme/utils/gitDates.mjs'
 
 const srcDir = path.resolve(path.dirname(fileURLToPath(import.meta.url)), '..')
-const repoRoot = path.resolve(srcDir, '..')
 
 const categoryNames = new Set(CATEGORY_NAMES)
 
@@ -41,53 +40,7 @@ const FEATURED_CONFIG = {
     excerptLength: 72
 }
 
-// 跳过批量提交，避免导入时间污染新近度
-const BULK_COMMIT_THRESHOLD = 10
-
-const parseLog = (text) => {
-    const commits = []
-    let current = null
-    for (const line of text.split('\n')) {
-        if (line.startsWith('@@@')) {
-            current = {ts: Number(line.slice(3)), files: []}
-            commits.push(current)
-            continue
-        }
-        const value = line.trim().replace(/^"|"$/g, '')
-        if (current && value.startsWith('docs/') && value.endsWith('.md')) current.files.push(value)
-    }
-    return commits
-}
-
-const gitLog = (...args) => execFileSync('git', ['-c', 'core.quotepath=false', 'log', ...args], {
-    cwd: repoRoot,
-    encoding: 'utf8',
-    maxBuffer: 32 * 1024 * 1024
-})
-
-const readGitDates = () => {
-    const dates = new Map()
-    const last = new Map()
-    try {
-        const all = parseLog(gitLog('--pretty=format:@@@%ct', '--name-only', '--', 'docs'))
-        const adds = parseLog(gitLog('--diff-filter=A', '--pretty=format:@@@%ct', '--name-only', '--', 'docs'))
-        for (const commit of all) {
-            for (const file of commit.files) if (!last.has(file)) last.set(file, commit.ts)
-        }
-        for (let i = adds.length - 1; i >= 0; i--) {
-            for (const file of adds[i].files) if (!dates.has(file)) dates.set(file, adds[i].ts)
-        }
-        const small = new Map()
-        for (const commit of all) {
-            if (!commit.files.length || commit.files.length > BULK_COMMIT_THRESHOLD) continue
-            for (const file of commit.files) if (!small.has(file)) small.set(file, commit.ts)
-        }
-        for (const [file, timestamp] of small) dates.set(file, timestamp)
-    } catch {
-    }
-    return {dates, last}
-}
-const {dates: gitDates, last: lastCommitDates} = readGitDates()
+const gitDates = readGitDateMaps()
 
 const toRelativePath = (url) => {
     const clean = safeDecode(url).replace(/^\//, '')
@@ -140,15 +93,15 @@ const readMeta = (relativePath) => {
     return {title, words, excerpt}
 }
 
-const getDate = (page, relativePath) => {
-    if (page.frontmatter.date) return Math.floor(new Date(page.frontmatter.date).getTime() / 1000)
-    const key = `docs/${relativePath}`
-    const git = gitDates.get(key) ?? lastCommitDates.get(key)
-    if (git) return git
-    try {
-        return Math.floor(fs.statSync(path.resolve(srcDir, relativePath)).mtimeMs / 1000)
-    } catch {
-        return Math.floor(Date.now() / 1000)
+const getDates = (page, relativePath) => {
+    const dates = resolvePageDates({
+        relativePath,
+        frontmatterDate: page.frontmatter.date,
+        srcDir
+    }, gitDates)
+    return {
+        publishedAt: Math.floor(dates.publishedAt / 1000),
+        lastUpdated: Math.floor(dates.lastUpdated / 1000)
     }
 }
 
@@ -249,6 +202,7 @@ export default createContentLoader('**/*.md', {
             if (!categoryNames.has(category)) continue
             const relativePath = toRelativePath(url)
             const meta = readMeta(relativePath)
+            const dates = getDates(page, relativePath)
             const lastSegment = safeDecode(pathSegments(url).pop() ?? '') || '未命名'
             const weightRaw = page.frontmatter[FEATURED_CONFIG.frontmatter.weightField]
             posts.push({
@@ -256,7 +210,8 @@ export default createContentLoader('**/*.md', {
                 lastSegment,
                 url,
                 category,
-                date: getDate(page, relativePath),
+                date: dates.publishedAt,
+                lastUpdated: dates.lastUpdated,
                 words: meta.words,
                 excerpt: meta.excerpt,
                 weight: weightRaw === undefined ? NaN : Number(weightRaw),
@@ -295,7 +250,7 @@ export default createContentLoader('**/*.md', {
                 posts: posts.length,
                 words: posts.reduce((sum, post) => sum + post.words, 0),
                 years: years.length,
-                updated: posts[0]?.date ?? 0
+                updated: posts.reduce((latest, post) => Math.max(latest, post.lastUpdated), 0)
             },
             categories,
             years,
