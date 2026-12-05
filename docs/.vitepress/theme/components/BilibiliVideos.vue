@@ -56,7 +56,9 @@
             aria-label="关闭播放器"
             @click="closeVideo"
           >
-            ×
+            <svg class="bili-modal__close-icon" viewBox="0 0 24 24" aria-hidden="true">
+              <path d="M6 6l12 12M18 6L6 18"/>
+            </svg>
           </button>
         </header>
         <div class="bili-modal__player">
@@ -411,12 +413,20 @@ function playerUrl(video) {
   border-radius: 50%;
   background-color: var(--vp-c-bg-soft);
   color: var(--vp-c-text-2);
-  font-size: 24px;
-  line-height: 1;
   cursor: pointer;
   transition:
     background-color var(--blog-duration-fast, 150ms) var(--blog-ease, ease),
     color var(--blog-duration-fast, 150ms) var(--blog-ease, ease);
+}
+
+.bili-modal__close-icon {
+  width: 16px;
+  height: 16px;
+  fill: none;
+  stroke: currentColor;
+  stroke-width: 2;
+  stroke-linecap: round;
+  pointer-events: none;
 }
 
 .bili-modal__close:hover {
