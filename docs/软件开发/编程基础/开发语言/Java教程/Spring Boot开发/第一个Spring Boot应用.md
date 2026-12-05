@@ -78,7 +78,9 @@ spring:
 ```
 可见，YAML是一种层级格式，它和`.properties`很容易互相转换，它的优点是去掉了大量重复的前缀，并且更加易读。
 
-> 也可以使用application.properties作为配置文件，但不如YAML格式简单。
+::: tip
+也可以使用application.properties作为配置文件，但不如YAML格式简单。
+:::
 
 ### 使用环境变量
 

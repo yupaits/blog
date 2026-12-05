@@ -394,7 +394,9 @@ User login(String name, String pass) {
 ```
 所以，`PreparedStatement`比`Statement`更安全，而且更快。
 
-> 使用Java对数据库进行操作时，必须使用PreparedStatement，严禁任何通过参数拼字符串的代码！
+::: tip
+使用Java对数据库进行操作时，必须使用PreparedStatement，严禁任何通过参数拼字符串的代码！
+:::
 
 我们把上面使用`Statement`的代码改为使用`PreparedStatement`：
 ```java

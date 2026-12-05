@@ -617,7 +617,9 @@ $ curl -v -H 'Authorization: Basic dG9tJTQwZXhhbXBsZS5jb206dG9tY2F0' http://loca
 ```
 上述响应说明`AuthFilter`已生效。
 
-> 注意：Basic认证模式并不安全，本节只用来作为使用Filter的示例。
+::: tip
+注意：Basic认证模式并不安全，本节只用来作为使用Filter的示例。
+:::
 
 #### 小结
 
@@ -803,7 +805,9 @@ WebMvcConfigurer createWebMvcConfigurer(@Autowired HandlerInterceptor[] intercep
     };
 }
 ```
-> 如果拦截器没有生效，请检查是否忘了在WebMvcConfigurer中注册。
+::: tip
+如果拦截器没有生效，请检查是否忘了在WebMvcConfigurer中注册。
+:::
 
 #### 处理异常
 

@@ -1077,7 +1077,9 @@ try (Reader reader = new InputStreamReader(new FileInputStream("src/readme.txt")
 
 使用`try (resource)`结构时，当我们关闭`Reader`时，它会在内部自动调用`InputStream`的`close()`方法，所以，只需要关闭最外层的`Reader`对象即可。
 
-> 使用InputStreamReader，可以把一个InputStream转换成一个Reader。
+::: tip
+使用InputStreamReader，可以把一个InputStream转换成一个Reader。
+:::
 
 ### 小结
 

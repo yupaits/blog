@@ -629,7 +629,9 @@ public class Main {
 ```
 仔细观察结果的童鞋可以发现，`==`比较，较小的两个相同的`Integer`返回`true`，较大的两个相同的`Integer`返回`false`，这是因为`Integer`是不变类，编译器把`Integer x = 127;`自动变为`Integer x = Integer.valueOf(127);`，为了节省内存，`Integer.valueOf()`对于较小的数，始终返回相同的实例，因此，`==`比较“恰好”为`true`，但我们_绝不能_因为Java标准库的`Integer`内部有缓存优化就用`==`比较，必须用`equals()`方法比较两个`Integer`。
 
-> 按照语义编程，而不是针对特定的底层实现去“优化”。
+::: tip
+按照语义编程，而不是针对特定的底层实现去“优化”。
+:::
 
 因为`Integer.valueOf()`可能始终返回同一个`Integer`实例，因此，在我们自己创建`Integer`的时候，以下两种方法：
 
@@ -1049,7 +1051,9 @@ enum Weekday {
 ```
 这样就无需担心顺序的变化，新增枚举常量时，也需要指定一个`int`值。
 
-> 注意：枚举类的字段也可以是非final类型，即可以在运行期修改，但是不推荐这样做！
+::: tip
+注意：枚举类的字段也可以是非final类型，即可以在运行期修改，但是不推荐这样做！
+:::
 
 默认情况下，对枚举常量调用`toString()`会返回和`name()`一样的字符串。但是，`toString()`可以被覆写，而`name()`则不行。我们可以给`Weekday`添加`toString()`方法：
 ```java
@@ -1083,7 +1087,9 @@ enum Weekday {
 ```
 覆写`toString()`的目的是在输出时更有可读性。
 
-> 注意：判断枚举常量的名字，要始终使用name()方法，绝不能调用toString()！
+::: tip
+注意：判断枚举常量的名字，要始终使用name()方法，绝不能调用toString()！
+:::
 
 ### switch
 最后，枚举类可以应用在`switch`语句中。因为枚举类天生具有类型信息和有限个枚举常量，所以比`int`、`String`类型更适合用在`switch`语句中：
@@ -1412,7 +1418,9 @@ System.out.println(d1.compareTo(d2)); // 0
 ```
 必须使用`compareTo()`方法来比较，它根据两个值的大小分别返回负数、正数和`0`，分别表示小于、大于和等于。
 
-> 总是使用compareTo()比较两个BigDecimal的值，不要使用equals()！
+::: tip
+总是使用compareTo()比较两个BigDecimal的值，不要使用equals()！
+:::
 
 如果查看`BigDecimal`的源码，可以发现，实际上一个`BigDecimal`是通过一个`BigInteger`和一个`scale`来表示的，即`BigInteger`表示一个完整的整数，而`scale`表示小数位数：
 ```java
@@ -1565,7 +1573,9 @@ public class Main {
 
 在密码学中，安全的随机数非常重要。如果使用不安全的伪随机数，所有加密体系都将被攻破。因此，时刻牢记必须使用`SecureRandom`来产生安全的随机数。
 
-> 需要使用安全随机数的时候，必须使用SecureRandom，绝不能使用Random！
+::: tip
+需要使用安全随机数的时候，必须使用SecureRandom，绝不能使用Random！
+:::
 
 ### 小结
 
