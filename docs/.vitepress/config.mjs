@@ -278,6 +278,16 @@ export default defineConfig({
         config: (md) => {
             md.use(taskList)
 
+            for (const type of ['tip', 'info', 'warning', 'danger']) {
+                md.renderer.rules[`container_${type}_open`] = (tokens, idx, _options, env) => {
+                    const token = tokens[idx]
+                    const info = token.info.trim().slice(type.length).trim()
+                    const attrs = md.renderer.renderAttrs(token)
+                    const title = info ? md.renderInline(info, {references: env.references}) : ''
+                    return `<div class="${type} custom-block"${attrs}>${title ? `<p class="custom-block-title">${title}</p>\n` : ''}`
+                }
+            }
+
             md.core.ruler.push('adaptive-line-numbers', state => {
                 for (const token of state.tokens) {
                     if (token.type !== 'fence') continue

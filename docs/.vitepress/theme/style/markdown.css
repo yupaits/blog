@@ -207,8 +207,8 @@
   --vp-custom-block-info-bg: var(--blog-color-info-soft);
   --vp-custom-block-warning-bg: var(--blog-color-warning-soft);
   --vp-custom-block-danger-bg: var(--blog-color-danger-soft);
-  --vp-custom-block-font-size: var(--blog-fs-base);
-  --vp-custom-block-code-font-size: var(--blog-fs-md);
+  --vp-custom-block-font-size: var(--blog-fs-lg);
+  --vp-custom-block-code-font-size: var(--blog-fs-base);
 }
 
 .VPDoc .vp-doc .custom-block {
@@ -217,7 +217,7 @@
   border-left-width: 3px;
   border-radius: var(--blog-radius, 8px);
   background-color: var(--vp-c-bg-soft);
-  font-size: var(--blog-fs-base);
+  font-size: var(--blog-fs-lg);
   line-height: var(--blog-lh-relaxed);
 }
 
