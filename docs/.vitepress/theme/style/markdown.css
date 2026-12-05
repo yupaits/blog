@@ -1,14 +1,42 @@
 .VPDoc .vp-doc blockquote {
-  margin: 22px 0;
-  padding: 14px 18px;
-  border-left: 3px solid var(--blog-color-accent-border);
+  margin: 18px 0;
+  padding: 12px 16px;
+  border-left: 3px solid var(--blog-color-accent);
   border-radius: 0 var(--blog-radius, 8px) var(--blog-radius, 8px) 0;
-  background-color: var(--vp-c-bg-soft);
+  background: linear-gradient(
+    90deg,
+    color-mix(in srgb, var(--blog-color-accent) 8%, var(--vp-c-bg-soft)),
+    var(--vp-c-bg-soft) 45%
+  );
   color: var(--vp-c-text-2);
+  line-height: var(--blog-lh-relaxed);
 }
 
 .VPDoc .vp-doc blockquote > p {
   margin: 6px 0;
+}
+
+.VPDoc .vp-doc blockquote > :first-child {
+  margin-top: 0;
+}
+
+.VPDoc .vp-doc blockquote > :last-child {
+  margin-bottom: 0;
+}
+
+.VPDoc .vp-doc blockquote a {
+  color: var(--blog-color-link);
+  text-decoration-thickness: 1px;
+  text-underline-offset: 3px;
+}
+
+.VPDoc .vp-doc blockquote em {
+  color: var(--vp-c-text-1);
+}
+
+.VPDoc .vp-doc blockquote ul,
+.VPDoc .vp-doc blockquote ol {
+  padding-left: 20px;
 }
 
 .VPDoc .vp-doc :not(pre) > code {
@@ -377,6 +405,11 @@
 }
 
 @media (max-width: 639px) {
+  .VPDoc .vp-doc blockquote {
+    margin: 16px 0;
+    padding: 10px 14px;
+  }
+
   .VPDoc .vp-doc div[class*='language-'] {
     border-right: 0;
     border-left: 0;
