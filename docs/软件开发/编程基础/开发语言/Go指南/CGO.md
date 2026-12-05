@@ -2,7 +2,8 @@
 
 由于 go 需要 GC，对于一些性能要求更高的场景，go 可能不太适合处理，c 作为传统的系统编程语言性能是非常优秀的，而 cgo 可以将两者联系起来，相互调用，让 go 调用 c，将性能敏感的任务交给 c 去完成，go 负责处理上层逻辑，cgo 同样支持 c 调用 go，不过这种场景比较少见，也不太建议这么做。
 
-::: tip 文中代码演示的环境是 win10，命令行用的是`gitbash`，windows 用户建议提前安装好 mingw。
+::: tip
+文中代码演示的环境是 win10，命令行用的是`gitbash`，windows 用户建议提前安装好 mingw。
 :::
 
 关于 cgo，官方有一个简单的介绍：[C? Go? Cgo! - The Go Programming Language](https://go.dev/blog/cgo)，如果想要更详细的介绍，可以在标准库`cmd/cgo/doc.go`中获取更加详细的信息，或者也可以直接看文档[cgo command - cmd/cgo - Go Packages](https://pkg.go.dev/cmd/cgo)，两者内容是完全一样的。
