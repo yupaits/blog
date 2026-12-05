@@ -221,6 +221,24 @@
   line-height: var(--blog-lh-relaxed);
 }
 
+.VPDoc .vp-doc .custom-block ul,
+.VPDoc .vp-doc .custom-block ol {
+  margin-top: 8px;
+  margin-bottom: 8px;
+  padding-top: 0;
+  padding-bottom: 0;
+}
+
+.VPDoc .vp-doc .custom-block > ul:first-child,
+.VPDoc .vp-doc .custom-block > ol:first-child {
+  margin-top: 0;
+}
+
+.VPDoc .vp-doc .custom-block > ul:last-child,
+.VPDoc .vp-doc .custom-block > ol:last-child {
+  margin-bottom: 0;
+}
+
 .VPDoc .vp-doc .custom-block.tip {
   border-color: var(--blog-color-success);
 }
