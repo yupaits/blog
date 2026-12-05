@@ -128,7 +128,7 @@
 
 .vp-doc .timeline .label {
     flex: none;
-    font-size: var(--blog-fs-md);
+    font-size: var(--blog-fs-base);
     font-weight: var(--blog-fw-regular);
     line-height: inherit;
     letter-spacing: var(--blog-ls-wide);
@@ -140,7 +140,7 @@
     flex: 1 1 auto;
     min-width: 0;
     overflow-wrap: anywhere;
-    font-size: var(--blog-fs-md);
+    font-size: var(--blog-fs-base);
     font-weight: var(--blog-fw-regular);
     color: var(--vp-c-text-1);
 }
