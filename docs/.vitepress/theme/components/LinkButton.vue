@@ -23,6 +23,7 @@ import {computed} from 'vue'
 const props = defineProps(['value', 'link'])
 
 const iconSources = {
+  bilibili: '/icon/bilibili-logo.svg',
   gitea: '/icon/gitea.svg',
   github: '/icon/github.svg'
 }
@@ -52,6 +53,11 @@ a.link-btn {
   display: block;
   width: 16px;
   height: 16px;
+}
+
+.link-btn__icon--bilibili {
+  width: 32px;
+  height: auto;
 }
 
 html.dark .link-btn__icon--github {
