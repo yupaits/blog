@@ -141,6 +141,12 @@ body {
     --blog-color-accent-border: color-mix(in srgb, var(--blog-color-accent) 45%, var(--vp-c-divider));
     --blog-color-focus: #b8340b;
 
+    --blog-heatmap-0: color-mix(in srgb, var(--vp-c-text-3) 10%, var(--vp-c-bg-elv));
+    --blog-heatmap-1: color-mix(in srgb, var(--blog-color-accent) 18%, var(--vp-c-bg-elv));
+    --blog-heatmap-2: color-mix(in srgb, var(--blog-color-accent) 40%, var(--vp-c-bg-elv));
+    --blog-heatmap-3: color-mix(in srgb, var(--blog-color-accent) 66%, var(--vp-c-bg-elv));
+    --blog-heatmap-4: var(--blog-color-accent-strong);
+
     --blog-color-info: #0958d9;
     --blog-color-success: #237804;
     --blog-color-warning: #a85b00;
@@ -198,6 +204,12 @@ body {
     --blog-color-accent-soft: color-mix(in srgb, var(--blog-color-link) 18%, transparent);
     --blog-color-accent-border: color-mix(in srgb, var(--blog-color-accent) 55%, var(--vp-c-divider));
     --blog-color-focus: #ffab82;
+
+    --blog-heatmap-0: color-mix(in srgb, var(--vp-c-text-3) 12%, var(--vp-c-bg-elv));
+    --blog-heatmap-1: color-mix(in srgb, var(--blog-color-accent) 20%, var(--vp-c-bg-elv));
+    --blog-heatmap-2: color-mix(in srgb, var(--blog-color-accent) 42%, var(--vp-c-bg-elv));
+    --blog-heatmap-3: color-mix(in srgb, var(--blog-color-accent) 68%, var(--vp-c-bg-elv));
+    --blog-heatmap-4: var(--blog-color-accent-strong);
 
     --blog-color-info: #69b1ff;
     --blog-color-success: #73d13d;
