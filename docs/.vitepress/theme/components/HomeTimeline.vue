@@ -496,6 +496,7 @@ const formatDay = (seconds) => formatCnDate(seconds, 'M/DD')
   flex: 1;
   flex-direction: column;
   gap: var(--blog-space-2, 8px);
+  min-height: 0;
   min-width: 0;
   padding: var(--blog-space-3, 12px);
 }
@@ -511,7 +512,23 @@ const formatDay = (seconds) => formatCnDate(seconds, 'M/DD')
   display: grid;
   grid-template-columns: repeat(3, minmax(0, 1fr));
   align-content: start;
+  flex: 1;
   gap: 6px;
+  min-height: 0;
+  padding-right: 2px;
+  overflow-y: auto;
+  overscroll-behavior: contain;
+  scrollbar-width: thin;
+  scrollbar-color: var(--blog-scroll-thumb) transparent;
+}
+
+.year-filter .year-chips::-webkit-scrollbar {
+  width: 6px;
+}
+
+.year-filter .year-chips::-webkit-scrollbar-thumb {
+  border-radius: var(--blog-radius-pill, 999px);
+  background-color: var(--blog-scroll-thumb);
 }
 
 .year-filter .year-chips .chip {
