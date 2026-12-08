@@ -141,7 +141,7 @@ body {
     --blog-color-accent-border: color-mix(in srgb, var(--blog-color-accent) 45%, var(--vp-c-divider));
     --blog-color-focus: #b8340b;
 
-    --blog-heatmap-0: color-mix(in srgb, var(--vp-c-text-3) 10%, var(--vp-c-bg-elv));
+    --blog-heatmap-0: color-mix(in srgb, var(--vp-c-text-3) 18%, var(--vp-c-bg-elv));
     --blog-heatmap-1: color-mix(in srgb, var(--blog-color-accent) 18%, var(--vp-c-bg-elv));
     --blog-heatmap-2: color-mix(in srgb, var(--blog-color-accent) 40%, var(--vp-c-bg-elv));
     --blog-heatmap-3: color-mix(in srgb, var(--blog-color-accent) 66%, var(--vp-c-bg-elv));
