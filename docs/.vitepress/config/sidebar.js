@@ -53,6 +53,7 @@ const sidebar = {
     '/文章收录/': {
         base: '/文章收录/',
         items: [
+            { text: '密码学发生了什么事', link: '密码学发生了什么事' },
             { text: 'Anthropic 员工如何看待 AI', link: 'Anthropic 员工如何看待 AI' },
             { text: '最分心的一年', link: '最分心的一年' },
             { text: '机房来了，写字楼走了', link: '机房来了，写字楼走了' },
