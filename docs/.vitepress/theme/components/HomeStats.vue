@@ -198,13 +198,13 @@ const items = computed(() => [
   display: inline-flex;
   align-items: center;
   gap: 6px;
-  height: 28px;
-  padding: 0 10px;
+  min-height: 28px;
+  padding: 4px 10px;
   border: 1px solid var(--vp-c-divider);
   border-radius: var(--blog-radius-pill, 999px);
   background-color: var(--vp-c-bg);
   font-size: var(--blog-fs-sm);
-  line-height: 1;
+  line-height: var(--blog-lh-snug);
   color: var(--vp-c-text-2);
   cursor: pointer;
   transition: background-color var(--blog-duration-fast, 150ms) var(--blog-ease, ease),
@@ -303,8 +303,8 @@ const items = computed(() => [
   }
 
   .cat-pill {
-    height: 30px;
-    padding: 0 11px;
+    min-height: 30px;
+    padding: 4px 11px;
     font-size: var(--blog-fs-md);
   }
 }
