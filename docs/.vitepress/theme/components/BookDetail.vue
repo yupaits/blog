@@ -39,11 +39,10 @@ const {author, tag, intro} = defineProps(['author', 'tag', 'intro'])
 }
 
 .book-intro {
-  --book-intro-lines: 4;
   display: -webkit-box;
   -webkit-box-orient: vertical;
-  -webkit-line-clamp: var(--book-intro-lines);
-  line-clamp: var(--book-intro-lines);
+  -webkit-line-clamp: var(--book-intro-lines, 4);
+  line-clamp: var(--book-intro-lines, 4);
   overflow: hidden;
   overflow-wrap: anywhere;
 }

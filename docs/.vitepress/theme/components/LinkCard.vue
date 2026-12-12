@@ -1,5 +1,5 @@
 <template>
-  <a class="linkcard no-icon" draggable="false"
+  <a class="linkcard no-icon" :class="{ 'is-book': isBookDetail }" :style="bookStyle" draggable="false"
      :href="safeLink" :target="group?.external ? '_blank' : undefined"
      :rel="group?.external ? 'noopener noreferrer' : undefined"
      :aria-describedby="tipVisible && fullIntro ? tooltipId : undefined"
@@ -9,7 +9,7 @@
          loading="lazy" decoding="async" @error="onIconError" :style="imageStyle"/>
     <p class="description">
       <span v-if="option?.text" class="title-row">
-        <strong class="title">{{ option?.text }}</strong>
+        <strong ref="titleEl" class="title">{{ option?.text }}</strong>
         <svg v-if="group?.external" class="external-mark" viewBox="0 0 16 16" width="14" height="14"
              aria-hidden="true" focusable="false">
           <path d="M9 2h5v5M14 2 7.5 8.5" fill="none" stroke="currentColor" stroke-width="1.5"
@@ -41,7 +41,7 @@
 </template>
 
 <script setup>
-import {computed, nextTick, onBeforeUnmount, ref, useId} from 'vue';
+import {computed, nextTick, onBeforeUnmount, onMounted, ref, useId} from 'vue';
 import {getSiteIcon} from '../utils/siteIcons.mjs'
 import {clamp} from '../utils/math.mjs'
 import {measureFittingLines} from '../utils/lineClamp.mjs'
@@ -92,6 +92,33 @@ const fullIntro = computed(() => {
 })
 
 const isBookDetail = computed(() => option?.description?.name === 'BookDetail')
+
+const titleEl = ref(null)
+const introLines = ref(4)
+const bookStyle = computed(() => isBookDetail.value
+    ? {'--book-intro-lines': introLines.value}
+    : undefined)
+
+const syncBookIntroLines = () => {
+  if (!isBookDetail.value || !titleEl.value) return
+  const lineHeight = parseFloat(getComputedStyle(titleEl.value).lineHeight)
+  if (!lineHeight) return
+  const titleLines = Math.max(1, Math.round(titleEl.value.getBoundingClientRect().height / lineHeight))
+  introLines.value = Math.max(1, 5 - titleLines)
+}
+
+let titleObserver = null
+
+onMounted(async () => {
+  if (!isBookDetail.value) return
+  await nextTick()
+  syncBookIntroLines()
+  if (typeof ResizeObserver !== 'undefined' && titleEl.value) {
+    titleObserver = new ResizeObserver(syncBookIntroLines)
+    titleObserver.observe(titleEl.value)
+  }
+  document.fonts?.ready.then(syncBookIntroLines)
+})
 
 let hadSelection = false
 
@@ -343,7 +370,10 @@ const onPointerMove = (event) => {
   scheduleUpdate()
 }
 
-onBeforeUnmount(hideTip)
+onBeforeUnmount(() => {
+  hideTip()
+  titleObserver?.disconnect()
+})
 </script>
 
 <style scoped>
@@ -443,6 +473,13 @@ onBeforeUnmount(hideTip)
   line-height: var(--blog-lh-snug);
   white-space: nowrap;
   text-overflow: ellipsis;
+}
+
+.linkcard.is-book .description .title {
+  overflow: visible;
+  white-space: normal;
+  overflow-wrap: anywhere;
+  text-overflow: clip;
 }
 
 .linkcard .description .subtitle {
