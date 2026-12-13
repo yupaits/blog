@@ -139,7 +139,7 @@ const keyword = ref('')
 const yearFilter = ref('')
 const dayFilter = ref('')
 const expanded = ref(new Set(props.years.slice(0, 2).map(group => group.year)))
-const weekdayLabels = ['一', '二', '三', '四', '五', '六', '日']
+const weekdayLabels = ['日', '一', '二', '三', '四', '五', '六']
 const todayKey = ref('')
 
 onMounted(() => {

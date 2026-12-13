@@ -33,7 +33,7 @@ export const dayNumberToDateKey = (dayNumber) => {
 }
 
 export const startOfWeek = (dayNumber) => {
-  const weekday = (new Date(dayNumber * MS_PER_DAY).getUTCDay() + 6) % 7
+  const weekday = new Date(dayNumber * MS_PER_DAY).getUTCDay()
   return dayNumber - weekday
 }
 
