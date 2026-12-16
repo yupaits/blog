@@ -9,6 +9,16 @@ const THEMES = [
   {key: 'holiday', label: '节'}
 ]
 
+const THEME_ICONS = {
+  auto: '<path d="M4 12a8 8 0 0 1 14-5M20 12a8 8 0 0 1-14 5"/><path d="M18 4v4h-4M6 20v-4h4"/>',
+  spring: '<path d="M20 4C11 4 5 8 4 15c4-3 8-4 12-3-4 1-7 3-9 6 8 1 13-4 13-14Z"/>',
+  summer: '<circle cx="12" cy="12" r="4"/><path d="M12 2v2M12 20v2M4.9 4.9l1.4 1.4M17.7 17.7l1.4 1.4M2 12h2M20 12h2M4.9 19.1l1.4-1.4M17.7 6.3l1.4-1.4"/>',
+  autumn: '<path d="M12 3l2 4 4-2-2 5 4 1-4 2 2 5-5-2-1 4-2-4-5 2 2-5-4-2 4-1-2-5 4 2 2-4Z"/>',
+  winter: '<path d="M12 2v20M2 12h20M5 5l14 14M19 5 5 19"/><path d="M9 4l3 3 3-3M9 20l3-3 3 3M4 9l3 3-3 3M20 9l-3 3 3 3"/>',
+  night: '<path d="M20 15A8 8 0 0 1 9 4a8 8 0 1 0 11 11Z"/>',
+  holiday: '<rect x="3" y="9" width="18" height="11" rx="1"/><path d="M3 13h18M12 9v11M12 9c-3 0-5-1-5-3s3-2 5 3Zm0 0c3 0 5-1 5-3s-3-2-5 3Z"/>'
+}
+
 const HOLIDAYS = {
   '01-01': '元旦安康',
   '05-01': '劳动节快乐',
@@ -32,7 +42,6 @@ const els = {
   result: $('result'),
   status: $('status'),
   themeToggle: $('theme-toggle'),
-  themeLabel: $('theme-label'),
   dialog: $('dialog'),
   question: $('question'),
   answer: $('answer'),
@@ -40,7 +49,8 @@ const els = {
   cancel: $('cancel')
 }
 
-let themeChoice = localStorage.getItem('movecar-theme') || 'auto'
+let themeChoice = 'auto'
+try { localStorage.removeItem('movecar-theme') } catch {}
 let challengeToken = ''
 let lastFocused = null
 
@@ -78,7 +88,8 @@ const applyTheme = () => {
   const resolved = resolveTheme()
   document.documentElement.dataset.theme = resolved
   const label = THEMES.find((item) => item.key === resolved)?.label || resolved
-  els.themeLabel.textContent = themeChoice === 'auto' ? `自动 · ${label}` : label
+  els.themeToggle.innerHTML = `<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">${THEME_ICONS[resolved] || THEME_ICONS.auto}</svg>`
+  els.themeToggle.setAttribute('aria-label', `当前主题：${label}，点击切换`)
 }
 
 const applyGreeting = () => {
@@ -233,7 +244,6 @@ const verifyAnswer = async () => {
 els.themeToggle.addEventListener('click', () => {
   const index = THEMES.findIndex((item) => item.key === themeChoice)
   themeChoice = THEMES[(index + 1) % THEMES.length].key
-  localStorage.setItem('movecar-theme', themeChoice)
   applyTheme()
 })
 

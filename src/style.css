@@ -152,6 +152,20 @@ body {
   cursor: pointer;
 }
 
+.theme-toggle {
+  width: 40px;
+  padding: 0;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.theme-toggle svg {
+  width: 20px;
+  height: 20px;
+  color: var(--accent);
+}
+
 .card {
   flex: 1;
   display: flex;
