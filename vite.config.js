@@ -1,5 +1,5 @@
 import {defineConfig, loadEnv} from 'vite'
-import contact from './netlify/functions/contact.mjs'
+import contact from './cloud-functions/api/contact.js'
 
 const readBody = async (req) => {
   const chunks = []
@@ -13,16 +13,20 @@ export default defineConfig(({mode}) => {
 
   return {
     plugins: [{
-      name: 'netlify-functions-dev',
+      name: 'contact-api-dev',
       configureServer(server) {
-        server.middlewares.use('/.netlify/functions/contact', async (req, res) => {
+        server.middlewares.use('/api/contact', async (req, res) => {
           const body = req.method === 'POST' ? await readBody(req) : undefined
-          const request = new Request(`http://localhost/.netlify/functions/contact${req.url}`, {
+          const request = new Request(`http://localhost/api/contact${req.url}`, {
             method: req.method,
             headers: req.headers,
             body
           })
-          const response = await contact(request)
+          const response = await contact({
+            request,
+            env: process.env,
+            clientIp: req.socket?.remoteAddress || 'local'
+          })
           res.statusCode = response.status
           response.headers.forEach((value, key) => res.setHeader(key, value))
           res.end(await response.text())

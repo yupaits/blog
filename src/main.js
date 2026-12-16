@@ -1,4 +1,4 @@
-const API = '/.netlify/functions/contact'
+const API = '/api/contact'
 const THEMES = [
   {key: 'auto', label: '自动'},
   {key: 'spring', label: '春'},

@@ -3,12 +3,6 @@
   "buildCommand": "npm run build",
   "outputDirectory": "dist",
   "nodeVersion": "22.21.1",
-  "rewrites": [
-    {
-      "source": "/.netlify/functions/contact",
-      "destination": "/api/contact"
-    }
-  ],
   "headers": [
     {
       "source": "/assets/*",
@@ -57,15 +51,6 @@
     },
     {
       "source": "/api/contact",
-      "headers": [
-        {
-          "key": "Cache-Control",
-          "value": "no-store"
-        }
-      ]
-    },
-    {
-      "source": "/.netlify/functions/contact",
       "headers": [
         {
           "key": "Cache-Control",
