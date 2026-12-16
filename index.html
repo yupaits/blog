@@ -20,20 +20,22 @@
 
     <main class="card">
       <p id="greeting" class="greeting" aria-live="polite">您好</p>
-      <h1 class="headline"><span id="surname">车主</span><span class="headline-dot">·</span>挪车联系</h1>
-      <p id="message" class="message">若需挪车，请轻触下方按钮联系车主。</p>
+      <h1 class="headline">需要挪车？</h1>
+      <p class="subhead">这是 <span id="surname">车主</span> 的联系方式</p>
+      <p id="message" class="message">请简单验证后联系车主，通话时说明车牌与位置。</p>
       <div id="phone-mask" class="phone-mask"></div>
-      <button id="reveal" class="primary" type="button">查看联系方式</button>
+      <button id="reveal" class="primary" type="button">获取车主电话</button>
+      <p class="privacy-note">为保护隐私，号码不会直接显示在页面上</p>
       <div id="result" class="result" hidden></div>
       <p id="status" class="status" role="status" aria-live="polite"></p>
     </main>
 
-    <footer class="footer">礼貌挪车，温暖相遇</footer>
+    <footer class="footer">感谢您的理解，路上顺利</footer>
   </div>
 
   <div id="dialog" class="dialog" hidden>
     <div class="dialog-card" role="dialog" aria-modal="true" aria-labelledby="dialog-title">
-      <h2 id="dialog-title">请确认您是真人</h2>
+      <h2 id="dialog-title">简单验证后查看号码</h2>
       <p id="question" class="question"></p>
       <input id="answer" class="answer" type="number" inputmode="numeric" autocomplete="off" placeholder="请输入答案" />
       <div class="dialog-actions">

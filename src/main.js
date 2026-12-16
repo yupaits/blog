@@ -28,6 +28,7 @@ const els = {
   message: $('message'),
   mask: $('phone-mask'),
   reveal: $('reveal'),
+  privacyNote: document.querySelector('.privacy-note'),
   result: $('result'),
   status: $('status'),
   themeToggle: $('theme-toggle'),
@@ -41,6 +42,7 @@ const els = {
 
 let themeChoice = localStorage.getItem('movecar-theme') || 'auto'
 let challengeToken = ''
+let lastFocused = null
 
 const timeGreeting = (hour) => {
   if (hour < 5) return '夜深了'
@@ -83,8 +85,8 @@ const applyGreeting = () => {
   const now = new Date()
   const holiday = holidayName(now)
   els.greeting.textContent = holiday
-    ? `${holiday}，愿您一路顺心。`
-    : `${timeGreeting(now.getHours())}，愿您今天顺遂。`
+    ? `${holiday}，打扰您了。`
+    : `${timeGreeting(now.getHours())}，如有不便请联系车主。`
 }
 
 const setStatus = (text, isError = false) => {
@@ -98,7 +100,7 @@ const loadConfig = async () => {
     if (!response.ok) throw new Error(String(response.status))
     const config = await response.json()
     els.surname.textContent = config.surname || '车主'
-    els.message.textContent = config.message || '若需挪车，请轻触下方按钮联系车主。'
+    els.message.textContent = config.message || '请简单验证后联系车主，通话时说明车牌与位置。'
     els.mask.textContent = config.phoneMask || '联系方式已妥善保护'
   } catch {
     els.mask.textContent = '联系方式暂时不可用'
@@ -112,10 +114,17 @@ const askChallenge = async () => {
   if (!response.ok) throw new Error(String(response.status))
   const data = await response.json()
   challengeToken = data.token
-  els.question.textContent = `${data.question}`
+  lastFocused = document.activeElement
+  els.question.textContent = `请计算：${data.question}`
   els.answer.value = ''
   els.dialog.hidden = false
   els.answer.focus()
+}
+
+const closeDialog = () => {
+  els.dialog.hidden = true
+  challengeToken = ''
+  lastFocused?.focus?.()
 }
 
 const row = (label, value, href) => {
@@ -161,7 +170,20 @@ const copy = async (value, button) => {
 
 const renderContact = (data) => {
   els.result.replaceChildren()
-  if (data.phone) els.result.append(row('电话', data.phone, `tel:${data.phone.replace(/\s|-/g, '')}`))
+  if (data.phone) {
+    const call = document.createElement('a')
+    call.className = 'call-button'
+    call.href = `tel:${data.phone.replace(/\s|-/g, '')}`
+    call.textContent = `拨打 ${data.phone}`
+    const copyButton = document.createElement('button')
+    copyButton.type = 'button'
+    copyButton.textContent = '复制号码'
+    copyButton.addEventListener('click', () => copy(data.phone, copyButton))
+    const phoneRow = document.createElement('div')
+    phoneRow.className = 'result-row'
+    phoneRow.append(call, copyButton)
+    els.result.append(phoneRow)
+  }
   if (data.wechat) els.result.append(row('微信', data.wechat))
   if (data.email) els.result.append(row('邮箱', data.email, `mailto:${data.email}`))
   els.result.hidden = els.result.childElementCount === 0
@@ -184,9 +206,10 @@ const verifyAnswer = async () => {
     const data = await response.json()
     if (!response.ok) throw new Error(data.error || String(response.status))
     renderContact(data)
-    els.dialog.hidden = true
-    challengeToken = ''
-    setStatus('已为您取出联系方式，感谢您的礼貌挪车。')
+    closeDialog()
+    els.reveal.hidden = true
+    els.privacyNote.hidden = true
+    setStatus('请说明车牌与位置，感谢您的理解。')
   } catch (error) {
     setStatus(error.message === '验证未通过' ? '答案不正确，请再试一次。' : '暂时无法获取，请稍后重试。', true)
     els.answer.value = ''
@@ -216,14 +239,16 @@ els.reveal.addEventListener('click', async () => {
 })
 
 els.cancel.addEventListener('click', () => {
-  els.dialog.hidden = true
-  challengeToken = ''
+  closeDialog()
   setStatus('')
 })
 
 els.verify.addEventListener('click', verifyAnswer)
 els.answer.addEventListener('keydown', (event) => {
   if (event.key === 'Enter') verifyAnswer()
+})
+document.addEventListener('keydown', (event) => {
+  if (event.key === 'Escape' && !els.dialog.hidden) closeDialog()
 })
 
 applyTheme()

@@ -47,7 +47,7 @@ const checkRateLimit = (ip) => {
 const publicConfig = () => ({
   surname: process.env.MOVECAR_SURNAME || '车主',
   phoneMask: maskPhone(process.env.MOVECAR_PHONE),
-  message: process.env.MOVECAR_MESSAGE || '若需挪车，请轻触下方按钮联系车主。'
+  message: process.env.MOVECAR_MESSAGE || '请简单验证后联系车主，通话时说明车牌与位置。'
 })
 
 const createChallenge = async (secret) => {
