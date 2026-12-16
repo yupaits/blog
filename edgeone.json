@@ -1,6 +1,6 @@
 {
-  "installCommand": "corepack enable && corepack prepare pnpm@12.18.0 --activate && pnpm install --frozen-lockfile",
-  "buildCommand": "pnpm run check:links && pnpm run check:assets && pnpm run docs:build && pnpm run check:bundle",
+  "installCommand": "export COREPACK_ENABLE_DOWNLOAD_PROMPT=0 && corepack install && corepack pnpm --version && corepack pnpm install --frozen-lockfile",
+  "buildCommand": "export COREPACK_ENABLE_DOWNLOAD_PROMPT=0 && corepack pnpm run check:links && corepack pnpm run check:assets && corepack pnpm run docs:build && corepack pnpm run check:bundle",
   "outputDirectory": "docs/.vitepress/dist",
   "nodeVersion": "24.11.0",
   "headers": [
