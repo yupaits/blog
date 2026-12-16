@@ -13,15 +13,10 @@ docs/public/images-opt/
 test/
 
 node_modules/
+dist/
 docs/.vitepress/cache/
 docs/.vitepress/dist/
 docs/.vitepress/temp/
 
 .vscode/
-.idea/
-.openidea/
-
-docs/.vitepress/.temp/
-.workbuddy/
-.trae/
-.screenshots/
+.env
