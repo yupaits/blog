@@ -237,6 +237,15 @@ body {
   font-size: 15px;
 }
 
+.reveal-button {
+  min-height: 62px;
+  font-size: 20px;
+  font-weight: 700;
+  letter-spacing: 0.04em;
+  background: linear-gradient(135deg, var(--accent), color-mix(in srgb, var(--accent) 78%, #000));
+  box-shadow: 0 12px 24px -12px color-mix(in srgb, var(--accent) 60%, transparent);
+}
+
 .primary:disabled,
 .ghost:disabled,
 .theme-toggle:disabled {

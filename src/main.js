@@ -101,9 +101,11 @@ const loadConfig = async () => {
     const config = await response.json()
     els.surname.textContent = config.surname || '车主'
     els.message.textContent = config.message || '请简单验证后联系车主，通话时说明车牌与位置。'
-    els.mask.textContent = config.phoneMask || '联系方式已妥善保护'
+    els.mask.textContent = config.phoneMask || ''
+    els.mask.hidden = !config.phoneMask
   } catch {
     els.mask.textContent = '联系方式暂时不可用'
+    els.mask.hidden = false
     setStatus('加载失败，请稍后重试。', true)
     els.reveal.disabled = true
   }
