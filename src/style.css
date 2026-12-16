@@ -6,6 +6,7 @@
   --muted: #7c7064;
   --card: #fffaf1;
   --accent: #b4532a;
+  --accent-deep: #8f3a17;
   --accent-soft: #f8e5d8;
   --border: #e6d8c7;
   --shadow: 0 18px 45px -28px rgba(84, 52, 28, 0.55);
@@ -19,6 +20,7 @@ html[data-theme="spring"] {
   --muted: #607064;
   --card: #fbfef8;
   --accent: #3f7d58;
+  --accent-deep: #2e6042;
   --accent-soft: #e1f0e5;
   --border: #d7e6d8;
   --shadow: 0 18px 45px -28px rgba(44, 92, 60, 0.5);
@@ -32,6 +34,7 @@ html[data-theme="summer"] {
   --muted: #5c7684;
   --card: #f8fdff;
   --accent: #187a9c;
+  --accent-deep: #0f5876;
   --accent-soft: #d9eef5;
   --border: #cfe4ec;
   --shadow: 0 18px 45px -28px rgba(19, 93, 120, 0.5);
@@ -45,6 +48,7 @@ html[data-theme="autumn"] {
   --muted: #7a6654;
   --card: #fffaf2;
   --accent: #a4561f;
+  --accent-deep: #7d3a10;
   --accent-soft: #f6e4cf;
   --border: #e7d5bd;
   --shadow: 0 18px 45px -28px rgba(120, 68, 24, 0.5);
@@ -58,6 +62,7 @@ html[data-theme="winter"] {
   --muted: #657887;
   --card: #fbfdff;
   --accent: #3b6ea5;
+  --accent-deep: #28517d;
   --accent-soft: #e3edf7;
   --border: #d7e3ee;
   --shadow: 0 18px 45px -28px rgba(40, 77, 115, 0.5);
@@ -72,6 +77,7 @@ html[data-theme="night"] {
   --muted: #9aabbd;
   --card: #1c2430;
   --accent: #ffb877;
+  --accent-deep: #e08845;
   --accent-soft: #3a2d23;
   --border: #33404f;
   --shadow: 0 18px 45px -28px rgba(0, 0, 0, 0.8);
@@ -85,6 +91,7 @@ html[data-theme="holiday"] {
   --muted: #8a5a50;
   --card: #fffaf6;
   --accent: #b42318;
+  --accent-deep: #8c1a12;
   --accent-soft: #f9ded7;
   --border: #ecc7bd;
   --shadow: 0 18px 45px -28px rgba(150, 34, 22, 0.5);
@@ -113,6 +120,7 @@ body {
   background: var(--decor), var(--bg);
   color: var(--fg);
   -webkit-font-smoothing: antialiased;
+  text-rendering: optimizeLegibility;
   transition: background-color 240ms ease, color 240ms ease;
 }
 
@@ -202,6 +210,7 @@ body::after {
   background: linear-gradient(160deg, color-mix(in srgb, var(--card) 94%, var(--accent) 6%), var(--card) 46%);
   box-shadow: var(--shadow), inset 0 1px 0 color-mix(in srgb, #fff 60%, transparent);
   overflow: hidden;
+  animation: cardIn 560ms cubic-bezier(0.2, 0.8, 0.2, 1) both;
 }
 
 .card::before,
@@ -227,12 +236,22 @@ body::after {
   height: 210px;
   border: 1px solid color-mix(in srgb, var(--accent) 14%, transparent);
   border-radius: 50%;
+  box-shadow: 0 0 0 26px color-mix(in srgb, var(--accent) 5%, transparent);
 }
 
 .card > :not(.theme-toggle) {
   position: relative;
   z-index: 1;
+  animation: rise 460ms cubic-bezier(0.2, 0.8, 0.2, 1) both;
 }
+
+.card > :nth-child(3) { animation-delay: 60ms; }
+.card > :nth-child(4) { animation-delay: 100ms; }
+.card > :nth-child(5) { animation-delay: 140ms; }
+.card > :nth-child(6) { animation-delay: 180ms; }
+.card > :nth-child(7) { animation-delay: 220ms; }
+.card > :nth-child(8) { animation-delay: 260ms; }
+.card > :nth-child(9) { animation-delay: 300ms; }
 
 .greeting {
   margin: 0;
@@ -261,6 +280,7 @@ body::after {
   font-weight: 600;
   line-height: 1.18;
   letter-spacing: 0.01em;
+  text-wrap: balance;
 }
 
 .headline::after {
@@ -296,6 +316,7 @@ body::after {
   color: var(--muted);
   font-size: 15px;
   line-height: 1.8;
+  text-wrap: pretty;
 }
 
 .privacy-note {
@@ -316,6 +337,7 @@ body::after {
   font-size: 22px;
   font-weight: 600;
   letter-spacing: 0.14em;
+  font-variant-numeric: tabular-nums;
   text-align: center;
 }
 
@@ -349,7 +371,7 @@ body::after {
   font-size: 20px;
   font-weight: 700;
   letter-spacing: 0.06em;
-  background: linear-gradient(135deg, var(--accent), color-mix(in srgb, var(--accent) 72%, #000));
+  background: linear-gradient(135deg, var(--accent), var(--accent-deep));
   box-shadow:
     inset 0 1px 0 color-mix(in srgb, #fff 28%, transparent),
     0 16px 28px -14px color-mix(in srgb, var(--accent) 62%, transparent);
@@ -507,6 +529,7 @@ input:focus-visible {
   padding: 20px;
   background: rgba(18, 20, 24, 0.48);
   backdrop-filter: blur(4px);
+  animation: fadeIn 180ms ease both;
 }
 
 .dialog-card {
@@ -519,6 +542,7 @@ input:focus-visible {
   background: linear-gradient(160deg, color-mix(in srgb, var(--card) 94%, var(--accent) 6%), var(--card) 46%);
   box-shadow: var(--shadow), inset 0 1px 0 color-mix(in srgb, #fff 50%, transparent);
   overflow: hidden;
+  animation: dialogIn 280ms cubic-bezier(0.2, 0.8, 0.2, 1) both;
 }
 
 .dialog-card::before {
@@ -532,14 +556,23 @@ input:focus-visible {
 }
 
 .dialog-card h2 {
-  margin: 0 0 12px;
-  font-size: 19px;
+  margin: 0 0 14px;
+  font-family: ui-serif, "Songti SC", "STSong", "Noto Serif SC", serif;
+  font-size: 21px;
+  font-weight: 600;
 }
 
 .question {
-  margin: 0 0 16px;
-  color: var(--muted);
+  display: inline-block;
+  margin: 0 0 18px;
+  padding: 8px 14px;
+  border-radius: 12px;
+  background: var(--accent-soft);
+  color: var(--accent);
   font-size: 16px;
+  font-weight: 600;
+  letter-spacing: 0.06em;
+  font-variant-numeric: tabular-nums;
 }
 
 .answer {
@@ -553,6 +586,12 @@ input:focus-visible {
   font: inherit;
   font-size: 18px;
   text-align: center;
+  transition: border-color 160ms ease, box-shadow 160ms ease;
+}
+
+.answer:focus {
+  border-color: var(--accent);
+  box-shadow: 0 0 0 3px color-mix(in srgb, var(--accent) 14%, transparent);
 }
 
 .dialog-actions {
@@ -565,8 +604,50 @@ input:focus-visible {
   flex: 1;
 }
 
+@keyframes cardIn {
+  from {
+    opacity: 0;
+    transform: translateY(16px) scale(0.985);
+  }
+  to {
+    opacity: 1;
+    transform: none;
+  }
+}
+
+@keyframes rise {
+  from {
+    opacity: 0;
+    transform: translateY(10px);
+  }
+  to {
+    opacity: 1;
+    transform: none;
+  }
+}
+
+@keyframes fadeIn {
+  from { opacity: 0; }
+  to { opacity: 1; }
+}
+
+@keyframes dialogIn {
+  from {
+    opacity: 0;
+    transform: translateY(12px) scale(0.96);
+  }
+  to {
+    opacity: 1;
+    transform: none;
+  }
+}
+
 @media (prefers-reduced-motion: reduce) {
-  * {
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
     transition-duration: 0.01ms !important;
   }
 }
