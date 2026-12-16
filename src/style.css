@@ -307,6 +307,37 @@ input:focus-visible {
   color: var(--card);
 }
 
+.contact-pill {
+  flex: 1;
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  min-width: 0;
+  padding: 9px 14px;
+  border: 1px solid var(--border);
+  border-radius: 999px;
+  background: var(--accent-soft);
+  font-size: 15px;
+}
+
+.contact-label {
+  flex: none;
+  color: var(--accent);
+  font-weight: 600;
+}
+
+.contact-value {
+  min-width: 0;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+  color: var(--fg);
+}
+
+.contact-pill a {
+  color: var(--fg);
+}
+
 .result-row button {
   flex: 0 0 88px;
   width: 88px;

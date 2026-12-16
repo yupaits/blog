@@ -133,19 +133,28 @@ const row = (label, value, href) => {
   const item = document.createElement('div')
   item.className = 'result-row'
 
+  const pill = document.createElement('span')
+  pill.className = 'contact-pill'
+
+  const labelEl = document.createElement('span')
+  labelEl.className = 'contact-label'
+  labelEl.textContent = label
+
   const text = document.createElement(href ? 'a' : 'span')
+  text.className = 'contact-value'
   text.textContent = value
   if (href) {
     text.href = href
     if (href.startsWith('mailto:')) text.rel = 'noopener'
   }
+  pill.append(labelEl, text)
 
   const copyButton = document.createElement('button')
   copyButton.type = 'button'
   copyButton.textContent = '复制'
   copyButton.addEventListener('click', () => copy(value, copyButton))
 
-  item.append(text, copyButton)
+  item.append(pill, copyButton)
   return item
 }
 
