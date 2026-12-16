@@ -5,4 +5,7 @@
   <path d="M22 31l2.8-7a3 3 0 0 1 2.8-2h10.8a3 3 0 0 1 2.8 2L42 31" fill="#b4532a"/>
   <circle cx="22" cy="48" r="4.5" fill="#b4532a"/>
   <circle cx="42" cy="48" r="4.5" fill="#b4532a"/>
+  <rect x="45" y="9" width="12" height="21" rx="3.2" fill="#fff"/>
+  <rect x="47.2" y="13" width="7.6" height="12" rx="1" fill="#b4532a"/>
+  <circle cx="51" cy="26.5" r="1.2" fill="#b4532a"/>
 </svg>
