@@ -8,6 +8,7 @@
   --card: #fffaf1;
   --accent: #b4532a;
   --accent-deep: #8f3a17;
+  --on-accent: #ffffff;
   --accent-soft: #f8e5d8;
   --border: #e6d8c7;
   --shadow: 0 18px 45px -28px rgba(84, 52, 28, 0.55);
@@ -22,6 +23,7 @@ html[data-theme="spring"] {
   --card: #fbfef8;
   --accent: #3f7d58;
   --accent-deep: #2e6042;
+  --on-accent: #ffffff;
   --accent-soft: #e1f0e5;
   --border: #d7e6d8;
   --shadow: 0 18px 45px -28px rgba(44, 92, 60, 0.5);
@@ -36,6 +38,7 @@ html[data-theme="summer"] {
   --card: #f8fdff;
   --accent: #187a9c;
   --accent-deep: #0f5876;
+  --on-accent: #ffffff;
   --accent-soft: #d9eef5;
   --border: #cfe4ec;
   --shadow: 0 18px 45px -28px rgba(19, 93, 120, 0.5);
@@ -50,6 +53,7 @@ html[data-theme="autumn"] {
   --card: #fffaf2;
   --accent: #a4561f;
   --accent-deep: #7d3a10;
+  --on-accent: #ffffff;
   --accent-soft: #f6e4cf;
   --border: #e7d5bd;
   --shadow: 0 18px 45px -28px rgba(120, 68, 24, 0.5);
@@ -64,6 +68,7 @@ html[data-theme="winter"] {
   --card: #fbfdff;
   --accent: #3b6ea5;
   --accent-deep: #28517d;
+  --on-accent: #ffffff;
   --accent-soft: #e3edf7;
   --border: #d7e3ee;
   --shadow: 0 18px 45px -28px rgba(40, 77, 115, 0.5);
@@ -79,6 +84,7 @@ html[data-theme="night"] {
   --card: #1c2430;
   --accent: #ffb877;
   --accent-deep: #e08845;
+  --on-accent: #2b1608;
   --accent-soft: #3a2d23;
   --border: #33404f;
   --shadow: 0 18px 45px -28px rgba(0, 0, 0, 0.8);
@@ -93,6 +99,7 @@ html[data-theme="holiday"] {
   --card: #fffaf6;
   --accent: #b42318;
   --accent-deep: #8c1a12;
+  --on-accent: #ffffff;
   --accent-soft: #f9ded7;
   --border: #ecc7bd;
   --shadow: 0 18px 45px -28px rgba(150, 34, 22, 0.5);
@@ -447,18 +454,21 @@ input:focus-visible,
   display: flex;
   align-items: center;
   justify-content: center;
-  min-height: 54px;
+  min-height: 60px;
   padding: 0 18px;
-  border-radius: 14px;
-  background: var(--accent);
-  color: var(--card);
-  font-size: 17px;
-  font-weight: 600;
+  border-radius: 16px;
+  background: linear-gradient(135deg, var(--accent), var(--accent-deep));
+  color: var(--on-accent);
+  box-shadow: 0 12px 24px -12px color-mix(in srgb, var(--accent) 65%, transparent);
+  font-size: clamp(18px, 5vw, 21px);
+  font-weight: 700;
+  letter-spacing: 0.02em;
   text-decoration: none;
 }
 
 .call-button:active {
   filter: brightness(0.94);
+  transform: scale(0.99);
 }
 
 .result-row {
@@ -478,10 +488,8 @@ input:focus-visible,
 .result-row .call-button {
   flex: 1;
   min-width: 0;
+  color: var(--on-accent);
   white-space: nowrap;
-  font-size: 15px;
-  background: var(--accent);
-  color: var(--card);
 }
 
 .contact-pill {
