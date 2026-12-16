@@ -133,7 +133,7 @@ const loadConfig = async () => {
     const ownerLabel = config.ownerLabel || '车主'
     els.surname.textContent = ownerLabel
     document.title = `需要挪车？联系${ownerLabel}`
-    els.message.textContent = config.message || '请简单验证后联系车主，通话时说明车牌与位置。'
+    els.message.textContent = config.message || '请先完成简单验证，再联系车主。通话时请说明车牌与停车位置。'
     els.mask.textContent = config.phoneMask || ''
     els.mask.hidden = !config.phoneMask
     els.reveal.disabled = false

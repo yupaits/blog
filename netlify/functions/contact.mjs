@@ -54,7 +54,7 @@ const ownerLabel = () => {
 const publicConfig = () => ({
   ownerLabel: ownerLabel(),
   phoneMask: maskPhone(process.env.MOVECAR_PHONE),
-  message: process.env.MOVECAR_MESSAGE || '请简单验证后联系车主，通话时说明车牌与位置。'
+  message: process.env.MOVECAR_MESSAGE || '请先完成简单验证，再联系车主。通话时请说明车牌与停车位置。'
 })
 
 const createChallenge = async (secret) => {
