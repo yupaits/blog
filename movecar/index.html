@@ -1,0 +1,48 @@
+<!doctype html>
+<html lang="zh-CN" data-theme="auto">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+  <meta name="theme-color" content="#f6efe4" />
+  <meta name="robots" content="noindex, nofollow" />
+  <meta name="format-detection" content="telephone=no" />
+  <title>挪车联系</title>
+  <link rel="stylesheet" href="/src/style.css" />
+</head>
+<body>
+  <div class="page">
+    <header class="topbar">
+      <span class="brand">挪车联系</span>
+      <button id="theme-toggle" class="theme-toggle" type="button" aria-label="切换主题">
+        <span id="theme-label">自动</span>
+      </button>
+    </header>
+
+    <main class="card">
+      <p id="greeting" class="greeting" aria-live="polite">您好</p>
+      <h1 class="headline"><span id="surname">车主</span><span class="headline-dot">·</span>挪车联系</h1>
+      <p id="message" class="message">若需挪车，请轻触下方按钮联系车主。</p>
+      <div id="phone-mask" class="phone-mask"></div>
+      <button id="reveal" class="primary" type="button">查看联系方式</button>
+      <div id="result" class="result" hidden></div>
+      <p id="status" class="status" role="status" aria-live="polite"></p>
+    </main>
+
+    <footer class="footer">礼貌挪车，温暖相遇</footer>
+  </div>
+
+  <div id="dialog" class="dialog" hidden>
+    <div class="dialog-card" role="dialog" aria-modal="true" aria-labelledby="dialog-title">
+      <h2 id="dialog-title">请确认您是真人</h2>
+      <p id="question" class="question"></p>
+      <input id="answer" class="answer" type="number" inputmode="numeric" autocomplete="off" placeholder="请输入答案" />
+      <div class="dialog-actions">
+        <button id="cancel" class="ghost" type="button">取消</button>
+        <button id="verify" class="primary small" type="button">确认</button>
+      </div>
+    </div>
+  </div>
+
+  <script type="module" src="/src/main.js"></script>
+</body>
+</html>
