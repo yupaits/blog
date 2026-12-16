@@ -540,7 +540,7 @@ input:focus-visible,
   background: var(--card);
   color: var(--accent);
   font: inherit;
-  font-size: 14px;
+  font-size: 13px;
   text-align: center;
   cursor: pointer;
   transition: border-color 160ms ease, color 160ms ease;
