@@ -6,7 +6,7 @@ import {fileURLToPath} from 'node:url'
 const utilsDir = path.dirname(fileURLToPath(import.meta.url))
 const repoRoot = path.resolve(utilsDir, '../../../..')
 const defaultSrcDir = path.join(repoRoot, 'docs')
-const snapshotPath = path.join(utilsDir, '../page-dates.json')
+const snapshotPath = path.join(utilsDir, '../../page-dates.json')
 const gitOptions = {
     cwd: repoRoot,
     encoding: 'utf8',
