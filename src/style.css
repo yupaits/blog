@@ -125,20 +125,6 @@ body {
   gap: 24px;
 }
 
-.topbar {
-  display: flex;
-  align-items: center;
-  justify-content: space-between;
-  gap: 12px;
-}
-
-.brand {
-  font-size: 15px;
-  font-weight: 600;
-  letter-spacing: 0.08em;
-  color: var(--muted);
-}
-
 .theme-toggle,
 .ghost {
   min-height: 40px;
@@ -153,6 +139,10 @@ body {
 }
 
 .theme-toggle {
+  position: absolute;
+  top: 18px;
+  right: 18px;
+  z-index: 1;
   width: 40px;
   padding: 0;
   display: inline-flex;
@@ -167,6 +157,7 @@ body {
 }
 
 .card {
+  position: relative;
   flex: 1;
   display: flex;
   flex-direction: column;
@@ -181,6 +172,7 @@ body {
 
 .greeting {
   margin: 0;
+  padding-right: 48px;
   color: var(--accent);
   font-size: 15px;
   font-weight: 600;
