@@ -6,6 +6,7 @@ import {fileURLToPath} from 'node:url'
 const utilsDir = path.dirname(fileURLToPath(import.meta.url))
 const repoRoot = path.resolve(utilsDir, '../../../..')
 const defaultSrcDir = path.join(repoRoot, 'docs')
+const snapshotPath = path.join(utilsDir, '../page-dates.json')
 const gitOptions = {
     cwd: repoRoot,
     encoding: 'utf8',
@@ -28,6 +29,32 @@ const parseLog = (text) => {
 }
 
 const gitLog = (...args) => execFileSync('git', ['-c', 'core.quotepath=false', 'log', ...args], gitOptions)
+const gitExec = (...args) => execFileSync('git', args, gitOptions)
+
+const isShallowRepo = () => {
+    try {
+        return gitExec('rev-parse', '--is-shallow-repository').trim() === 'true'
+    } catch {
+        return false
+    }
+}
+
+const shallowRepo = isShallowRepo()
+
+const readMap = (value) => new Map(
+    Object.entries(value || {})
+        .map(([key, timestamp]) => [key, Number(timestamp)])
+        .filter(([, timestamp]) => Number.isFinite(timestamp))
+)
+
+const readSnapshot = () => {
+    try {
+        const raw = JSON.parse(fs.readFileSync(snapshotPath, 'utf8'))
+        return {first: readMap(raw.first), last: readMap(raw.last)}
+    } catch {
+        return {first: new Map(), last: new Map()}
+    }
+}
 
 let cachedMaps = null
 const fallbackFirst = new Map()
@@ -35,13 +62,22 @@ const fallbackLast = new Map()
 
 export const readGitDateMaps = () => {
     if (cachedMaps) return cachedMaps
-    const first = new Map()
-    const last = new Map()
+
+    const snapshot = readSnapshot()
+    if (shallowRepo) {
+        cachedMaps = snapshot
+        return cachedMaps
+    }
+
+    const first = new Map(snapshot.first)
+    const last = new Map(snapshot.last)
     try {
         const all = parseLog(gitLog('--pretty=format:@@@%ct', '--name-only', '--', 'docs'))
         const adds = parseLog(gitLog('--diff-filter=A', '--pretty=format:@@@%ct', '--name-only', '--', 'docs'))
         for (const commit of all) {
-            for (const file of commit.files) if (!last.has(file)) last.set(file, commit.ts * 1000)
+            for (const file of commit.files) {
+                last.set(file, Math.max(last.get(file) || 0, commit.ts * 1000))
+            }
         }
         for (let i = adds.length - 1; i >= 0; i--) {
             for (const file of adds[i].files) if (!first.has(file)) first.set(file, adds[i].ts * 1000)
@@ -55,15 +91,17 @@ export const readGitDateMaps = () => {
 const gitFallback = (key, kind, cache) => {
     if (cache.has(key)) return cache.get(key)
     let timestamp = 0
-    try {
-        const args = kind === 'first'
-            ? ['--follow', '--format=%ct', '--', key]
-            : ['-1', '--follow', '--format=%ct', '--', key]
-        const lines = gitLog(...args).trim().split('\n').filter(Boolean)
-        const value = kind === 'first' ? lines[lines.length - 1] : lines[0]
-        const seconds = Number(value)
-        if (Number.isFinite(seconds)) timestamp = seconds * 1000
-    } catch {
+    if (!shallowRepo) {
+        try {
+            const args = kind === 'first'
+                ? ['--follow', '--format=%ct', '--', key]
+                : ['-1', '--follow', '--format=%ct', '--', key]
+            const lines = gitLog(...args).trim().split('\n').filter(Boolean)
+            const value = kind === 'first' ? lines[lines.length - 1] : lines[0]
+            const seconds = Number(value)
+            if (Number.isFinite(seconds)) timestamp = seconds * 1000
+        } catch {
+        }
     }
     cache.set(key, timestamp)
     return timestamp
