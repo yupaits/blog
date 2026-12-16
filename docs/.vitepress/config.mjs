@@ -80,6 +80,11 @@ export default defineConfig({
         ],
     ],
     cleanUrls: true,
+    vite: {
+        resolve: {
+            preserveSymlinks: true
+        }
+    },
     sitemap: {
         hostname: 'https://yupaits.top'
     },
