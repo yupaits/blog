@@ -497,13 +497,6 @@ input:focus-visible,
   font-weight: 600;
 }
 
-.contact-value-wrap {
-  position: relative;
-  flex: 1;
-  display: flex;
-  min-width: 0;
-}
-
 .contact-value-scroll {
   flex: 1;
   min-width: 0;
@@ -518,24 +511,6 @@ input:focus-visible,
 
 .contact-value-scroll::-webkit-scrollbar {
   display: none;
-}
-
-.contact-value-fade {
-  position: absolute;
-  top: 0;
-  right: 0;
-  bottom: 0;
-  display: none;
-  align-items: center;
-  padding-left: 16px;
-  background: linear-gradient(90deg, transparent, var(--accent-soft) 55%);
-  color: var(--accent);
-  font-weight: 700;
-  pointer-events: none;
-}
-
-.contact-value-wrap.is-clipped .contact-value-fade {
-  display: flex;
 }
 
 .contact-value {

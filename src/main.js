@@ -166,17 +166,6 @@ const closeDialog = () => {
   lastFocused?.focus?.()
 }
 
-const syncValueOverflow = (wrap) => {
-  const scroll = wrap.querySelector('.contact-value-scroll')
-  const clipped = scroll.scrollWidth > scroll.clientWidth + 1
-  const atEnd = scroll.scrollLeft + scroll.clientWidth >= scroll.scrollWidth - 1
-  wrap.classList.toggle('is-clipped', clipped && !atEnd)
-}
-
-const syncAllValueOverflow = () => {
-  document.querySelectorAll('.contact-value-wrap').forEach(syncValueOverflow)
-}
-
 const row = (label, value, href) => {
   const item = document.createElement('div')
   item.className = 'result-row'
@@ -187,9 +176,6 @@ const row = (label, value, href) => {
   const labelEl = document.createElement('span')
   labelEl.className = 'contact-label'
   labelEl.textContent = label
-
-  const wrap = document.createElement('span')
-  wrap.className = 'contact-value-wrap'
 
   const scroll = document.createElement('span')
   scroll.className = 'contact-value-scroll'
@@ -203,15 +189,7 @@ const row = (label, value, href) => {
     if (href.startsWith('mailto:')) text.rel = 'noopener'
   }
   scroll.append(text)
-  scroll.addEventListener('scroll', () => syncValueOverflow(wrap), {passive: true})
-
-  const fade = document.createElement('span')
-  fade.className = 'contact-value-fade'
-  fade.setAttribute('aria-hidden', 'true')
-  fade.textContent = '…'
-
-  wrap.append(scroll, fade)
-  pill.append(labelEl, wrap)
+  pill.append(labelEl, scroll)
 
   const copyButton = document.createElement('button')
   copyButton.type = 'button'
@@ -269,7 +247,6 @@ const renderContact = (data) => {
   if (data.wechat) els.result.append(row('微信', data.wechat))
   if (data.email) els.result.append(row('邮箱', data.email, `mailto:${data.email}`))
   els.result.hidden = els.result.childElementCount === 0
-  requestAnimationFrame(syncAllValueOverflow)
 }
 
 const verifyAnswer = async () => {
@@ -361,8 +338,6 @@ document.addEventListener('keydown', (event) => {
   event.preventDefault()
   focusables[next].focus()
 })
-
-window.addEventListener('resize', syncAllValueOverflow)
 
 applyTheme()
 applyGreeting()

@@ -9,20 +9,14 @@
       <stop stop-color="#fffdf8"/>
       <stop offset="1" stop-color="#ffe7d2"/>
     </linearGradient>
-    <linearGradient id="screen" x1="47" y1="13" x2="55" y2="25" gradientUnits="userSpaceOnUse">
-      <stop stop-color="#3f7d58"/>
-      <stop offset="1" stop-color="#187a9c"/>
-    </linearGradient>
   </defs>
   <rect width="64" height="64" rx="16" fill="url(#bg)"/>
-  <circle cx="13" cy="13" r="6" fill="#ffd166" opacity="0.9"/>
-  <circle cx="54" cy="53" r="5" fill="#5fd0b4" opacity="0.9"/>
   <path d="M17 34l4.2-10.5a7 7 0 0 1 6.5-4.5h8.6a7 7 0 0 1 6.5 4.5L47 34" fill="none" stroke="#fffaf2" stroke-width="4" stroke-linecap="round" stroke-linejoin="round"/>
   <path d="M14 33h36v11a4 4 0 0 1-4 4H18a4 4 0 0 1-4-4V33Z" fill="url(#car)"/>
-  <path d="M22 31l2.8-7a3 3 0 0 1 2.8-2h10.8a3 3 0 0 1 2.8 2L42 31" fill="#3f7d58"/>
-  <circle cx="22" cy="48" r="4.5" fill="#8f3a17"/>
-  <circle cx="42" cy="48" r="4.5" fill="#8f3a17"/>
-  <rect x="45" y="9" width="12" height="21" rx="3.2" fill="#fffaf2"/>
-  <rect x="47.2" y="13" width="7.6" height="12" rx="1" fill="url(#screen)"/>
-  <circle cx="51" cy="26.5" r="1.2" fill="#ffd166"/>
+  <path d="M22 31l2.8-7a3 3 0 0 1 2.8-2h10.8a3 3 0 0 1 2.8 2L42 31" fill="#245f6b"/>
+  <circle cx="22" cy="48" r="4.5" fill="#7a3318"/>
+  <circle cx="42" cy="48" r="4.5" fill="#7a3318"/>
+  <rect x="46" y="7" width="13.5" height="23" rx="3.5" fill="#245f6b"/>
+  <rect x="48" y="10.5" width="9.5" height="14.5" rx="1.6" fill="#fff8ee"/>
+  <path d="M50 9.2h5.5" stroke="#fff8ee" stroke-width="1.2" stroke-linecap="round"/>
 </svg>
