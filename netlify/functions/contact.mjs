@@ -24,7 +24,7 @@ const json = (data, status = 200, headers = {}) => new Response(JSON.stringify(d
 const maskPhone = (phone) => {
   const digits = String(phone || '').replace(/\D/g, '')
   if (digits.length < 7) return ''
-  return `${digits.slice(0, 3)}****${digits.slice(-4)}`
+  return `${'*'.repeat(digits.length - 2)}${digits.slice(-2)}`
 }
 
 const revealLog = new Map()
