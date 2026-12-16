@@ -44,8 +44,15 @@ const checkRateLimit = (ip) => {
   return true
 }
 
+const ownerLabel = () => {
+  const gender = String(process.env.MOVECAR_GENDER || '').trim().toLowerCase()
+  const title = ['female', 'woman', '女士', '女'].includes(gender) ? '女士'
+    : ['male', 'man', '先生', '男'].includes(gender) ? '先生' : ''
+  return `${process.env.MOVECAR_SURNAME || '车主'}${title}`
+}
+
 const publicConfig = () => ({
-  surname: process.env.MOVECAR_SURNAME || '车主',
+  ownerLabel: ownerLabel(),
   phoneMask: maskPhone(process.env.MOVECAR_PHONE),
   message: process.env.MOVECAR_MESSAGE || '请简单验证后联系车主，通话时说明车牌与位置。'
 })

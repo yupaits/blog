@@ -99,7 +99,7 @@ const loadConfig = async () => {
     const response = await fetch(API)
     if (!response.ok) throw new Error(String(response.status))
     const config = await response.json()
-    els.surname.textContent = config.surname || '车主'
+    els.surname.textContent = config.ownerLabel || '车主'
     els.message.textContent = config.message || '请简单验证后联系车主，通话时说明车牌与位置。'
     els.mask.textContent = config.phoneMask || ''
     els.mask.hidden = !config.phoneMask
