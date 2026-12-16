@@ -1,27 +1,5 @@
-# ---> Vue
-# gitignore template for Vue.js projects
-#
-# Recommended template: Node.gitignore
-
-# TODO: where does this rule come from?
-docs/_book
-
-# 构建期生成的压缩图片与清单（原图不动）
-docs/public/images-opt/
-
-# TODO: where does this rule come from?
-test/
-
 node_modules/
-docs/.vitepress/cache/
-docs/.vitepress/dist/
-docs/.vitepress/temp/
-
-.vscode/
-.idea/
-.openidea/
-
-docs/.vitepress/.temp/
-.workbuddy/
-.trae/
-.screenshots/
+dist/
+.env
+.env.*
+!.env.example
