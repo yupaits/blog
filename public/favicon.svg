@@ -5,18 +5,16 @@
       <stop offset="0.55" stop-color="#df6a43"/>
       <stop offset="1" stop-color="#b4532a"/>
     </linearGradient>
-    <linearGradient id="car" x1="14" y1="19" x2="50" y2="52" gradientUnits="userSpaceOnUse">
-      <stop stop-color="#fffdf8"/>
-      <stop offset="1" stop-color="#ffe7d2"/>
-    </linearGradient>
   </defs>
   <rect width="64" height="64" rx="16" fill="url(#bg)"/>
-  <path d="M17 34l4.2-10.5a7 7 0 0 1 6.5-4.5h8.6a7 7 0 0 1 6.5 4.5L47 34" fill="none" stroke="#fffaf2" stroke-width="4" stroke-linecap="round" stroke-linejoin="round"/>
-  <path d="M14 33h36v11a4 4 0 0 1-4 4H18a4 4 0 0 1-4-4V33Z" fill="url(#car)"/>
-  <path d="M22 31l2.8-7a3 3 0 0 1 2.8-2h10.8a3 3 0 0 1 2.8 2L42 31" fill="#245f6b"/>
-  <circle cx="22" cy="48" r="4.5" fill="#7a3318"/>
-  <circle cx="42" cy="48" r="4.5" fill="#7a3318"/>
-  <rect x="46" y="7" width="13.5" height="23" rx="3.5" fill="#245f6b"/>
-  <rect x="48" y="10.5" width="9.5" height="14.5" rx="1.6" fill="#fff8ee"/>
-  <path d="M50 9.2h5.5" stroke="#fff8ee" stroke-width="1.2" stroke-linecap="round"/>
+  <path d="M18 29l3.6-10.2A7 7 0 0 1 28.2 14h3.6a7 7 0 0 1 6.6 4.8L42 29Z" fill="#fff8ee"/>
+  <path d="M21.6 28l3-8.4a3 3 0 0 1 2.8-2h5.2a3 3 0 0 1 2.8 2l3 8.4Z" fill="#245f6b"/>
+  <rect x="11" y="27" width="36" height="20" rx="8" fill="#fff8ee"/>
+  <rect x="15" y="33" width="7" height="4.5" rx="2.2" fill="#ffd166"/>
+  <rect x="36" y="33" width="7" height="4.5" rx="2.2" fill="#ffd166"/>
+  <circle cx="18" cy="47" r="4.5" fill="#7a3318"/>
+  <circle cx="40" cy="47" r="4.5" fill="#7a3318"/>
+  <rect x="47" y="7" width="13" height="23" rx="3.5" fill="#245f6b"/>
+  <rect x="49" y="10.5" width="9" height="14.5" rx="1.6" fill="#fff8ee"/>
+  <path d="M50.8 9.2h5.4" stroke="#fff8ee" stroke-width="1.2" stroke-linecap="round"/>
 </svg>
