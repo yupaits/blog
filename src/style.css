@@ -275,11 +275,10 @@ body::after {
 
 .headline {
   margin: 2px 0 0;
-  font-family: ui-serif, "Songti SC", "STSong", "Noto Serif SC", serif;
-  font-size: clamp(32px, 10vw, 42px);
-  font-weight: 600;
-  line-height: 1.18;
-  letter-spacing: 0.01em;
+  font-size: clamp(32px, 10vw, 40px);
+  font-weight: 700;
+  line-height: 1.2;
+  letter-spacing: -0.02em;
   text-wrap: balance;
 }
 
@@ -325,6 +324,14 @@ body::after {
   font-size: 12px;
   line-height: 1.5;
   text-align: center;
+}
+
+.privacy-note svg {
+  width: 13px;
+  height: 13px;
+  margin-right: 6px;
+  vertical-align: -2px;
+  color: var(--accent);
 }
 
 .phone-mask {
@@ -382,6 +389,36 @@ body::after {
 .theme-toggle:disabled {
   opacity: 0.6;
   cursor: not-allowed;
+}
+
+.primary.is-loading {
+  position: relative;
+  padding-left: 52px;
+}
+
+.primary.is-loading::before {
+  content: "";
+  position: absolute;
+  left: 23px;
+  top: 50%;
+  width: 16px;
+  height: 16px;
+  margin-top: -8px;
+  border: 2px solid currentColor;
+  border-right-color: transparent;
+  border-radius: 50%;
+  animation: spin 720ms linear infinite;
+}
+
+.primary.small.is-loading {
+  padding-left: 44px;
+}
+
+.primary.small.is-loading::before {
+  left: 16px;
+  width: 14px;
+  height: 14px;
+  margin-top: -7px;
 }
 
 button:focus-visible,
@@ -484,6 +521,12 @@ input:focus-visible {
   font-size: 14px;
   text-align: center;
   cursor: pointer;
+  transition: border-color 160ms ease, color 160ms ease;
+}
+
+.result-row button.is-copied {
+  border-color: color-mix(in srgb, var(--accent) 55%, var(--border));
+  color: var(--accent);
 }
 
 .status {
@@ -496,6 +539,33 @@ input:focus-visible {
 
 .status.error {
   color: var(--accent);
+}
+
+.status.success::before {
+  content: "✓";
+  display: inline-block;
+  width: 16px;
+  height: 16px;
+  margin-right: 8px;
+  border-radius: 50%;
+  background: var(--accent-soft);
+  color: var(--accent);
+  font-size: 11px;
+  line-height: 16px;
+  text-align: center;
+}
+
+.retry {
+  align-self: center;
+  min-height: 34px;
+  padding: 0 16px;
+  border: 1px solid color-mix(in srgb, var(--accent) 40%, var(--border));
+  border-radius: 999px;
+  background: var(--card);
+  color: var(--accent);
+  font: inherit;
+  font-size: 13px;
+  cursor: pointer;
 }
 
 .footer {
@@ -555,11 +625,15 @@ input:focus-visible {
   background: linear-gradient(90deg, transparent, color-mix(in srgb, var(--accent) 50%, transparent), transparent);
 }
 
+.dialog-card.is-shake {
+  animation: shake 320ms ease;
+}
+
 .dialog-card h2 {
   margin: 0 0 14px;
-  font-family: ui-serif, "Songti SC", "STSong", "Noto Serif SC", serif;
-  font-size: 21px;
-  font-weight: 600;
+  font-size: 20px;
+  font-weight: 700;
+  letter-spacing: -0.01em;
 }
 
 .question {
@@ -640,6 +714,17 @@ input:focus-visible {
     opacity: 1;
     transform: none;
   }
+}
+
+@keyframes spin {
+  to { transform: rotate(360deg); }
+}
+
+@keyframes shake {
+  0%, 100% { transform: translateX(0); }
+  25% { transform: translateX(-6px); }
+  50% { transform: translateX(6px); }
+  75% { transform: translateX(-3px); }
 }
 
 @media (prefers-reduced-motion: reduce) {

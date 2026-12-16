@@ -19,9 +19,16 @@
       <p id="message" class="message">请简单验证后联系车主，通话时说明车牌与位置。</p>
       <div id="phone-mask" class="phone-mask"></div>
       <button id="reveal" class="primary reveal-button" type="button">立即获取车主电话</button>
-      <p class="privacy-note">为保护隐私，号码不会直接显示在页面上</p>
+      <p class="privacy-note">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+          <path d="M12 3 5 6v5c0 4.4 3 8.4 7 10 4-1.6 7-5.6 7-10V6l-7-3Z"/>
+          <path d="m9 12 2 2 4-4"/>
+        </svg>
+        为保护隐私，号码不会直接显示在页面上
+      </p>
       <div id="result" class="result" hidden></div>
       <p id="status" class="status" role="status" aria-live="polite"></p>
+      <button id="retry" class="retry" type="button" hidden>重新加载</button>
       <p class="footer">感谢您的理解，路上顺利</p>
     </main>
   </div>
@@ -30,7 +37,7 @@
     <div class="dialog-card" role="dialog" aria-modal="true" aria-labelledby="dialog-title">
       <h2 id="dialog-title">简单验证后查看号码</h2>
       <p id="question" class="question"></p>
-      <input id="answer" class="answer" type="number" inputmode="numeric" autocomplete="off" placeholder="请输入答案" />
+      <input id="answer" class="answer" type="number" inputmode="numeric" autocomplete="off" maxlength="3" placeholder="请输入答案" />
       <div class="dialog-actions">
         <button id="cancel" class="ghost" type="button">取消</button>
         <button id="verify" class="primary small" type="button">确认</button>

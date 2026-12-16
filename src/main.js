@@ -41,8 +41,10 @@ const els = {
   privacyNote: document.querySelector('.privacy-note'),
   result: $('result'),
   status: $('status'),
+  retry: $('retry'),
   themeToggle: $('theme-toggle'),
   dialog: $('dialog'),
+  dialogCard: document.querySelector('.dialog-card'),
   question: $('question'),
   answer: $('answer'),
   verify: $('verify'),
@@ -100,12 +102,30 @@ const applyGreeting = () => {
     : `${timeGreeting(now.getHours())}，如有不便请联系车主。`
 }
 
-const setStatus = (text, isError = false) => {
+const setStatus = (text, type = 'info') => {
   els.status.textContent = text
-  els.status.classList.toggle('error', isError)
+  els.status.classList.toggle('error', type === 'error')
+  els.status.classList.toggle('success', type === 'success')
+}
+
+const setLoading = (button, loading, text) => {
+  button.classList.toggle('is-loading', loading)
+  button.setAttribute('aria-busy', String(loading))
+  if (text) button.dataset.idleText = text
+  button.textContent = loading ? '处理中…' : (button.dataset.idleText || text)
+}
+
+const shakeDialog = () => {
+  els.dialogCard.classList.remove('is-shake')
+  void els.dialogCard.offsetWidth
+  els.dialogCard.classList.add('is-shake')
 }
 
 const loadConfig = async () => {
+  els.retry.hidden = true
+  els.reveal.disabled = true
+  els.mask.hidden = true
+  setLoading(els.reveal, true, '立即获取车主电话')
   try {
     const response = await fetch(API)
     if (!response.ok) throw new Error(String(response.status))
@@ -114,11 +134,16 @@ const loadConfig = async () => {
     els.message.textContent = config.message || '请简单验证后联系车主，通话时说明车牌与位置。'
     els.mask.textContent = config.phoneMask || ''
     els.mask.hidden = !config.phoneMask
+    els.reveal.disabled = false
+    setStatus('')
   } catch {
     els.mask.textContent = '联系方式暂时不可用'
     els.mask.hidden = false
-    setStatus('加载失败，请稍后重试。', true)
+    setStatus('加载失败，请稍后重试。', 'error')
+    els.retry.hidden = false
     els.reveal.disabled = true
+  } finally {
+    setLoading(els.reveal, false)
   }
 }
 
@@ -132,6 +157,7 @@ const askChallenge = async () => {
   els.answer.value = ''
   els.dialog.hidden = false
   els.answer.focus()
+  els.answer.select()
 }
 
 const closeDialog = () => {
@@ -170,6 +196,8 @@ const row = (label, value, href) => {
 }
 
 const copy = async (value, button) => {
+  const idle = button.dataset.idleText || button.textContent
+  button.dataset.idleText = idle
   try {
     if (navigator.clipboard?.writeText) {
       await navigator.clipboard.writeText(value)
@@ -184,10 +212,14 @@ const copy = async (value, button) => {
       input.remove()
     }
     button.textContent = '已复制'
+    button.classList.add('is-copied')
   } catch {
     button.textContent = '请长按复制'
   }
-  setTimeout(() => { button.textContent = '复制' }, 1600)
+  setTimeout(() => {
+    button.textContent = idle
+    button.classList.remove('is-copied')
+  }, 1600)
 }
 
 const renderContact = (data) => {
@@ -200,6 +232,7 @@ const renderContact = (data) => {
     const copyButton = document.createElement('button')
     copyButton.type = 'button'
     copyButton.textContent = '复制号码'
+    copyButton.dataset.idleText = '复制号码'
     copyButton.addEventListener('click', () => copy(data.phone, copyButton))
     const phoneRow = document.createElement('div')
     phoneRow.className = 'result-row'
@@ -213,11 +246,14 @@ const renderContact = (data) => {
 
 const verifyAnswer = async () => {
   if (!challengeToken || !els.answer.value.trim()) {
-    setStatus('请先填写答案。', true)
+    setStatus('请先填写答案。', 'error')
+    shakeDialog()
+    els.answer.focus()
     return
   }
 
   els.verify.disabled = true
+  setLoading(els.verify, true, '确认')
   setStatus('')
   try {
     const response = await fetch(API, {
@@ -228,16 +264,21 @@ const verifyAnswer = async () => {
     const data = await response.json()
     if (!response.ok) throw new Error(data.error || String(response.status))
     renderContact(data)
-    closeDialog()
     els.reveal.hidden = true
     els.privacyNote.hidden = true
-    setStatus('请说明车牌与位置，感谢您的理解。')
+    lastFocused = null
+    closeDialog()
+    els.result.querySelector('.call-button')?.focus?.()
+    setStatus('请说明车牌与位置，感谢您的理解。', 'success')
   } catch (error) {
-    setStatus(error.message === '验证未通过' ? '答案不正确，请再试一次。' : '暂时无法获取，请稍后重试。', true)
+    setStatus(error.message === '验证未通过' ? '答案不正确，请再试一次。' : '暂时无法获取，请稍后重试。', 'error')
+    shakeDialog()
     els.answer.value = ''
     els.answer.focus()
+    els.answer.select()
   } finally {
     els.verify.disabled = false
+    setLoading(els.verify, false)
   }
 }
 
@@ -249,15 +290,19 @@ els.themeToggle.addEventListener('click', () => {
 
 els.reveal.addEventListener('click', async () => {
   els.reveal.disabled = true
+  setLoading(els.reveal, true)
   setStatus('')
   try {
     await askChallenge()
   } catch {
-    setStatus('验证加载失败，请稍后重试。', true)
+    setStatus('验证加载失败，请稍后重试。', 'error')
   } finally {
     els.reveal.disabled = false
+    setLoading(els.reveal, false)
   }
 })
+
+els.retry.addEventListener('click', loadConfig)
 
 els.cancel.addEventListener('click', () => {
   closeDialog()
@@ -269,7 +314,24 @@ els.answer.addEventListener('keydown', (event) => {
   if (event.key === 'Enter') verifyAnswer()
 })
 document.addEventListener('keydown', (event) => {
-  if (event.key === 'Escape' && !els.dialog.hidden) closeDialog()
+  if (els.dialog.hidden) return
+  if (event.key === 'Escape') {
+    closeDialog()
+    return
+  }
+  if (event.key !== 'Tab') return
+  const focusables = [els.answer, els.cancel, els.verify]
+  const index = focusables.indexOf(document.activeElement)
+  if (index === -1) {
+    event.preventDefault()
+    els.answer.focus()
+    return
+  }
+  const next = event.shiftKey
+    ? (index - 1 + focusables.length) % focusables.length
+    : (index + 1) % focusables.length
+  event.preventDefault()
+  focusables[next].focus()
 })
 
 applyTheme()
