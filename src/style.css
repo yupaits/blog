@@ -275,9 +275,9 @@ body::after {
 
 .headline {
   margin: 2px 0 0;
-  font-family: "ZCOOL XiaoWei Headline", "Songti SC", "STSong", serif;
+  font-family: "Noto Serif SC Headline", "Songti SC", "STSong", serif;
   font-size: clamp(32px, 10vw, 40px);
-  font-weight: 400;
+  font-weight: 600;
   line-height: 1.2;
   letter-spacing: 0.02em;
   text-wrap: balance;
