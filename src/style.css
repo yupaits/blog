@@ -1,5 +1,6 @@
 :root {
   font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", "PingFang SC", "Hiragino Sans GB", "Microsoft YaHei", "Noto Sans CJK SC", "Source Han Sans SC", sans-serif;
+  --font-serif: "Noto Serif SC Headline", "Songti SC", "STSong", serif;
   color-scheme: light;
   --bg: #f6efe4;
   --fg: #2f2a24;
@@ -257,6 +258,7 @@ body::after {
   margin: 0;
   padding-right: 48px;
   color: var(--accent);
+  font-family: var(--font-serif);
   font-size: 14px;
   font-weight: 600;
   letter-spacing: 0.1em;
@@ -275,7 +277,7 @@ body::after {
 
 .headline {
   margin: 2px 0 0;
-  font-family: "Noto Serif SC Headline", "Songti SC", "STSong", serif;
+  font-family: var(--font-serif);
   font-size: clamp(32px, 10vw, 40px);
   font-weight: 600;
   line-height: 1.2;
@@ -297,6 +299,7 @@ body::after {
 .subhead {
   margin: -2px 0 0;
   color: var(--fg);
+  font-family: var(--font-serif);
   font-size: 16px;
   font-weight: 600;
   letter-spacing: 0.01em;
@@ -592,7 +595,9 @@ input:focus-visible,
   padding-top: 14px;
   text-align: center;
   color: var(--muted);
+  font-family: var(--font-serif);
   font-size: 12px;
+  font-weight: 600;
   letter-spacing: 0.16em;
 }
 
@@ -650,9 +655,10 @@ input:focus-visible,
 
 .dialog-card h2 {
   margin: 0 0 14px;
+  font-family: var(--font-serif);
   font-size: 20px;
-  font-weight: 700;
-  letter-spacing: -0.01em;
+  font-weight: 600;
+  letter-spacing: 0;
 }
 
 .question {
