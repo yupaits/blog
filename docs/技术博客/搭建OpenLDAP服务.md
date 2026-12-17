@@ -6,7 +6,9 @@ date: 2020-02-04 19:21:28
 
 > 引用自 [我花了一个五一终于搞懂了OpenLDAP](https://segmentfault.com/a/1190000014683418)
 
-> 轻型目录访问协议（英文：Lightweight Directory Access Protocol，缩写：LDAP）是一个开放的，中立的，工业标准的应用协议，通过IP协议提供访问控制和维护分布式信息的目录信息。
+::: info
+轻型目录访问协议（英文：Lightweight Directory Access Protocol，缩写：LDAP）是一个开放的，中立的，工业标准的应用协议，通过IP协议提供访问控制和维护分布式信息的目录信息。
+:::
 
 大部分企业级工具都支持LDAP协议，我们可以搭建OpenLDAP服务使得这些企业级工具共享同一套用户名和密码来进行认证授权。
 ## 安装OpenLDAP

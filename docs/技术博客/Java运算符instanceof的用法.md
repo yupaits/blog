@@ -10,12 +10,9 @@ Java 中的 instanceof 运算符用来在运行时指出对象是否是特定类
 result = object instanceof class
 ```
 参数：
-
-result - boolean 类型
-
-object - 必选项，任意对象实例
-
-class - 任意已定义的对象类
+- result - boolean 类型
+- object - 必选项，任意对象实例
+- class - 任意已定义的对象类
 
 说明：
 

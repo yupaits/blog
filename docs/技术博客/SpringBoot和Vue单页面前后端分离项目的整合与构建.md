@@ -299,19 +299,13 @@ date: 2020-02-04 19:21:28
 </project>
 ```
 该方法的大致流程如下：
-
-1）在ultimate-spider下执行`mvn clean install`；
-
-2）spider-web使用`frontend-maven-plugin`插件进行构建并生成`target/dist`目录；
-
-3）spider-server使用`spring-boot-maven-plugin`插件构建基于Spring Boot的可执行jar文件；
-
-4）spider-server使用`maven-resources-plugin`插件将spider-web下的`target/dist`复制到`resources/public`，`resources/public`作为资源文件会被打进Spring Boot的可执行jar文件中；
-
-5）执行基于Spring Boot的可执行jar之后，访问`/`会默认跳转到`public`目录下的`index.html`。
+1. 在ultimate-spider下执行`mvn clean install`；
+2. spider-web使用`frontend-maven-plugin`插件进行构建并生成`target/dist`目录；
+3. spider-server使用`spring-boot-maven-plugin`插件构建基于Spring Boot的可执行jar文件；
+4. spider-server使用`maven-resources-plugin`插件将spider-web下的`target/dist`复制到`resources/public`，`resources/public`作为资源文件会被打进Spring Boot的可执行jar文件中；
+5. 执行基于Spring Boot的可执行jar之后，访问`/`会默认跳转到`public`目录下的`index.html`。
 
 该方法的核心就在于基于maven构建的配置文件pom.xml，这里对pom.xml里的几个关键配置项进行说明。
-
 1.  spider-web采用了maven的前端应用构建插件`frontend-maven-plugin`实现了基于npm的SPA项目的构建，这里是该插件的[GitHub地址](https://github.com/eirslett/frontend-maven-plugin)。 
 2.  ultimate-spider中`<modules>`标签中必须是前端SPA模块spider-web在前，后台服务模块spider-server在后。 
 3.  在执行`npm run build`构建之前必须执行`npm install`下载依赖项。 

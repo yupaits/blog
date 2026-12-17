@@ -4,7 +4,7 @@ date: 2020-02-04 19:21:28
 
 # Linux常用指令
 
-引用自：[【Linux】Linux中常用操作命令](http://www.cnblogs.com/laov/p/3541414.html#Linux)
+> 引用自：[【Linux】Linux中常用操作命令](http://www.cnblogs.com/laov/p/3541414.html#Linux)
 
 本文列举了一些Linux下比较常用的操作命令，方便日常查看和使用。
 ## 常用指令
@@ -154,7 +154,7 @@ su - user       切换用户，加载配置文件/etc/profile ，加载bash_prof
 ```bash
 sudo chown [-R] owner[:group] {File|Directory}
 ```
-例如：还以jdk-7u21-linux-i586.tar.gz为例，属于用户hadoop，组hadoop
+例如：还以`jdk-7u21-linux-i586.tar.gz`为例，属于用户hadoop，组hadoop
 
 要想切换此文件所属的用户及组。可以使用命令。
 ```bash
@@ -169,9 +169,9 @@ X   可执行     数值表示为1
 ```
 ![Linux文件权限](/images/技术博客/Linux常用指令/Linux文件权限.png)
 
-如图所示，jdk-7u21-linux-i586.tar.gz文件的权限为-rw-rw-r--
+如图所示，`jdk-7u21-linux-i586.tar.gz`文件的权限为`-rw-rw-r--`
 
--rw-rw-r--一共十个字符，分成四段。
+`-rw-rw-r--`一共十个字符，分成四段。
 
 第一个字符“-”表示普通文件；这个位置还可能会出现“l”链接；“d”表示目录
 

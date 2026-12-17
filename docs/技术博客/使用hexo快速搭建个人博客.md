@@ -4,7 +4,9 @@ date: 2016-11-24 17:13:43
 
 # 使用hexo快速搭建个人博客
 
+::: tip
 摘要：本文主要介绍使用 **hexo博客框架** + **GitHub托管代码** + **GitHub Pages** 搭建个人博客网站。
+:::
 
 由于各种原因，博主一直都有搭建个人博客的想法。在使用hexo之前，博主曾尝试过使用SpringBoot + JQuery编写了一个包含博客功能的[网站](https://github.com/YupaiTS/footprints)，由于这种运行于Java环境的项目正式部署到线上比较麻烦，所以就舍弃了。
 
@@ -169,14 +171,16 @@ cd ~/.ssh
 ssh-keygen -t rsa -C "Email地址"
 ```
 之后会看到如下信息：
-> Generating public/private rsa key pair.
-
+```bash
+Generating public/private rsa key pair.
 Enter file in which to save the key (/Users/your_user_directory/.ssh/id_rsa):<回车就好>
+```
 
 回车之后会要求输入密码。
-> Enter passphrase (empty for no passphrase):<输入加密串>
-
+```bash
+Enter passphrase (empty for no passphrase):<输入加密串>
 Enter same passphrase again:<再次输入加密串>
+```
 
 如果输入的密码为空，在提交代码时系统不会弹出要求输入密码的弹框。
 

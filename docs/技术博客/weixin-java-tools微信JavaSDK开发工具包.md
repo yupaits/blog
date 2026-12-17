@@ -8,11 +8,15 @@ date: 2020-02-04 19:21:28
 
 [weixin-java-tools](https://github.com/Wechat-Group/weixin-java-tools) 是一款开源的微信 Java SDK 工具，对微信接口封装的比较全，简单配置即可使用，正式版的更新频率是两个月，是 Java 开发微信项目的利器。此文主要介绍使用过程中遇到的的一些 wiki 中没有详细介绍的地方。
 ## CP_如何调用未支持的接口
-> [CP_如何调用未支持的接口](https://github.com/wechat-group/weixin-java-tools/wiki/CP_%E5%A6%82%E4%BD%95%E8%B0%83%E7%94%A8%E6%9C%AA%E6%94%AF%E6%8C%81%E7%9A%84%E6%8E%A5%E5%8F%A3)
+::: tip
+[CP_如何调用未支持的接口](https://github.com/wechat-group/weixin-java-tools/wiki/CP_%E5%A6%82%E4%BD%95%E8%B0%83%E7%94%A8%E6%9C%AA%E6%94%AF%E6%8C%81%E7%9A%84%E6%8E%A5%E5%8F%A3)
+:::
 
 使用 `wxCpService.get(url, queryParam)` 和 `wxCpService.post(url, postData)` 方法时 url 和 queryParam 不用附带 accessToken 参数，因为该参数在实际调用微信接口时已经封装在 url 的 queryParam 里了。post 方法中的 postData 是 stringify 处理之后的 JSON 字符串 而不是 JSON 对象。
 ## MP_js_api
-> [MP_js_api](https://github.com/Wechat-Group/weixin-java-tools/wiki/MP_js_api)
+::: tip
+[MP_js_api](https://github.com/Wechat-Group/weixin-java-tools/wiki/MP_js_api)
+:::
 
 微信企业号服务获取JS-SDK需要的证书信息可以调用 `wxCpService.createJsapiSignature(url)`，其中 url 必须是调用 JS-SDK 页面的全路径（包括?后的 queryString）中第一个#之前的字符串。例如当前的页面全路径是 `http://www.yupaits.com/hello?text=world&next=config#wechat`，则 url 应该是 `http://www.yupaits.com/hello?text=world&next=config`。
 

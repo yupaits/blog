@@ -7,7 +7,9 @@
 guava-retrying 是一个线程安全的 Java 重试类库，提供了一种通用方法去处理任意需要重试的代码，可以方便灵活地控制重试次数、重试时机、重试频率、停止时机等，并具有异常处理功能。
 
 GitHub地址：https://github.com/rholder/guava-retrying 
-> 有意思的是，这个项目最初源于 Jean-Baptiste Nizet 在 guava 仓库下的评论。
+::: tip
+有意思的是，这个项目最初源于 Jean-Baptiste Nizet 在 guava 仓库下的评论。
+:::
 
 ## guava-retrying 入门
 下面通过一个场景帮助大家快速入门 guava-retrying，再具体讲解其更多用法。

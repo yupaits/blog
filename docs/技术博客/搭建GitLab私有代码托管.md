@@ -60,7 +60,9 @@ sudo gitlab-ctl reconfigure
 
 4.  配置访问机器的 host，如 `192.168.1.100 git.[hostname].com`。最后，在浏览器中打开网址 `http://git.[hostname].com` 进行登录访问。 
 ## 汉化
-> 汉化教程参考[https://gitlab.com/xhang/gitlab](https://gitlab.com/xhang/gitlab)
+::: tip
+汉化教程参考[https://gitlab.com/xhang/gitlab](https://gitlab.com/xhang/gitlab)
+:::
 
 1.  确认当前安装版本 
 ```bash

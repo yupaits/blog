@@ -6,7 +6,9 @@ date: 2020-02-04 19:21:28
 
 ## GitLab-CI环境搭建
 ### 运行GitLab Runner容器
-> 参考[Run GitLab Runner in a container - Docker image installation and configuration](https://docs.gitlab.com/runner/install/docker.html#docker-image-installation-and-configuration)
+::: tip
+参考[Run GitLab Runner in a container - Docker image installation and configuration](https://docs.gitlab.com/runner/install/docker.html#docker-image-installation-and-configuration)
+:::
 
 执行下述命令运行gitlab-runner容器。
 ```bash
@@ -16,7 +18,9 @@ docker run -d --name gitlab-runner --restart always \
   gitlab/gitlab-runner:latest
 ```
 ### 注册GitLab Runner
-> 参考[Registering Runners](https://docs.gitlab.com/runner/register/index.html#gnu-linux)
+::: tip
+参考[Registering Runners](https://docs.gitlab.com/runner/register/index.html#gnu-linux)
+:::
 
 使用 `docker exec -it gitlab-runner /bin/bash` 命令进入 gitlab-runner 容器命令行环境。
 
