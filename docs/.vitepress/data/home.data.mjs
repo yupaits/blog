@@ -2,15 +2,15 @@ import fs from 'node:fs'
 import path from 'node:path'
 import {fileURLToPath} from 'node:url'
 import {createContentLoader} from 'vitepress'
-import {CATEGORY_NAMES} from '../.vitepress/config/nav.js'
-import {safeDecode} from '../.vitepress/theme/utils/safeDecode.mjs'
-import {countWords} from '../.vitepress/theme/utils/wordCount.mjs'
-import {formatCnDate} from '../.vitepress/theme/utils/date.mjs'
-import {pathSegments, pathToCategory} from '../.vitepress/theme/utils/category.mjs'
-import {clamp} from '../.vitepress/theme/utils/math.mjs'
-import {readGitDateMaps, resolvePageDates} from '../.vitepress/theme/utils/gitDates.mjs'
+import {CATEGORY_NAMES} from '../config/nav.js'
+import {safeDecode} from '../theme/utils/safeDecode.mjs'
+import {countWords} from '../theme/utils/wordCount.mjs'
+import {formatCnDate} from '../theme/utils/date.mjs'
+import {pathSegments, pathToCategory} from '../theme/utils/category.mjs'
+import {clamp} from '../theme/utils/math.mjs'
+import {readGitDateMaps, resolvePageDates} from '../theme/utils/gitDates.mjs'
 
-const srcDir = path.resolve(path.dirname(fileURLToPath(import.meta.url)), '..')
+const srcDir = path.resolve(path.dirname(fileURLToPath(import.meta.url)), '../..')
 
 const categoryNames = new Set(CATEGORY_NAMES)
 

@@ -10,7 +10,7 @@
 
 <script setup>
 import {onBeforeUnmount, onMounted, ref} from 'vue'
-import {data} from '../../../data/home.data.mjs'
+import {data} from '../../data/home.data.mjs'
 import HomeFeatured from './HomeFeatured.vue'
 import HomeStats from './HomeStats.vue'
 import HomeTimeline from './HomeTimeline.vue'
