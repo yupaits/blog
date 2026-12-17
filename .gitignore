@@ -13,6 +13,8 @@ docs/public/images-opt/
 test/
 
 node_modules/
+# 本地 MD 预览用的目录联接，指向 docs/public/images（不入库）
+/images
 dist/
 docs/.vitepress/cache/
 docs/.vitepress/dist/
