@@ -93,6 +93,7 @@ export default defineConfig({
         logo: '/favicon.svg',
         nav,
         sidebar,
+        icp: '鄂ICP备2026077014号-1',
 
         socialLinks: [
             {icon: 'github', link: 'https://github.com/yupaits'},

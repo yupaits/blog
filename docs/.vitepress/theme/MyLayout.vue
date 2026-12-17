@@ -23,6 +23,10 @@
       <PageShare v-if="hasComment"/>
       <BackToTop/>
     </template>
+
+    <template #layout-bottom>
+      <SiteBeian/>
+    </template>
   </Layout>
   <Transition name="copy-notice">
     <div v-if="copyNotice" class="copy-notice" role="status">已附加原文链接</div>
@@ -40,6 +44,7 @@ import {fitTablesSoon, initTableFit} from './table-fit.js'
 import PageCopyRight from './components/PageCopyright.vue'
 import PageMetadata from './components/PageMetadata.vue'
 import PageShare from './components/PageShare.vue'
+import SiteBeian from './components/SiteBeian.vue'
 
 const GiscusComment = defineAsyncComponent(() => import('./components/GiscusComment.vue'))
 
