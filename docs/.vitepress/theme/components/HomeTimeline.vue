@@ -547,10 +547,14 @@ const formatDay = (seconds) => formatCnDate(seconds, 'M/DD')
 .heatmap {
   --heatmap-cell: 12px;
   --heatmap-gap: 3px;
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  gap: 14px;
   width: max-content;
   min-width: 856px;
   max-width: 100%;
-  padding: var(--blog-space-3, 12px) var(--blog-space-4, 16px);
+  padding: var(--blog-space-4, 16px);
 }
 
 .heatmap-head {
@@ -559,19 +563,20 @@ const formatDay = (seconds) => formatCnDate(seconds, 'M/DD')
   justify-content: space-between;
   flex-wrap: wrap;
   gap: var(--blog-space-2, 8px);
-  margin-bottom: var(--blog-space-2, 8px);
+  padding-bottom: var(--blog-space-2, 8px);
+  border-bottom: 1px solid var(--vp-c-divider);
 }
 
 .heatmap-title {
-  font-size: var(--blog-fs-md);
-  font-weight: var(--blog-fw-semibold);
+  font-size: var(--blog-fs-xl);
+  font-weight: var(--blog-fw-bold);
   line-height: var(--blog-lh-snug);
   color: var(--vp-c-text-1);
 }
 
 .heatmap-title small {
-  margin-left: var(--blog-space-2, 8px);
-  font-size: var(--blog-fs-xs);
+  margin-left: var(--blog-space-3, 12px);
+  font-size: var(--blog-fs-sm);
   font-weight: var(--blog-fw-regular);
   color: var(--vp-c-text-3);
 }
@@ -579,8 +584,8 @@ const formatDay = (seconds) => formatCnDate(seconds, 'M/DD')
 .heatmap-legend {
   display: flex;
   align-items: center;
-  gap: 4px;
-  font-size: var(--blog-fs-xs);
+  gap: 5px;
+  font-size: var(--blog-fs-sm);
   color: var(--vp-c-text-3);
 }
 
@@ -590,7 +595,7 @@ const formatDay = (seconds) => formatCnDate(seconds, 'M/DD')
 
 .heatmap-scroll {
   overflow-x: auto;
-  padding-bottom: 4px;
+  padding: 4px 0 10px;
   scrollbar-width: thin;
   scrollbar-color: var(--blog-scroll-thumb) transparent;
 }
@@ -608,7 +613,7 @@ const formatDay = (seconds) => formatCnDate(seconds, 'M/DD')
   display: grid;
   grid-template-columns: 16px max-content;
   column-gap: 6px;
-  row-gap: 4px;
+  row-gap: 5px;
   min-width: max-content;
 }
 
@@ -619,9 +624,9 @@ const formatDay = (seconds) => formatCnDate(seconds, 'M/DD')
   grid-template-columns: repeat(var(--heatmap-weeks), var(--heatmap-cell));
   gap: var(--heatmap-gap);
   align-items: end;
-  height: 14px;
-  font-size: var(--blog-fs-xs);
-  line-height: 14px;
+  height: 16px;
+  font-size: var(--blog-fs-sm);
+  line-height: 16px;
   color: var(--vp-c-text-3);
 }
 
@@ -635,7 +640,7 @@ const formatDay = (seconds) => formatCnDate(seconds, 'M/DD')
   display: grid;
   grid-template-rows: repeat(7, var(--heatmap-cell));
   gap: var(--heatmap-gap);
-  font-size: 10px;
+  font-size: var(--blog-fs-xs);
   line-height: var(--heatmap-cell);
   text-align: center;
   color: var(--vp-c-text-3);
@@ -904,8 +909,9 @@ const formatDay = (seconds) => formatCnDate(seconds, 'M/DD')
   .heatmap {
     --heatmap-cell: 10px;
     --heatmap-gap: 2px;
+    gap: var(--blog-space-2, 8px);
     min-width: 0;
-    padding: 10px 12px;
+    padding: 12px;
   }
 
   .heatmap-grid {
@@ -915,6 +921,10 @@ const formatDay = (seconds) => formatCnDate(seconds, 'M/DD')
 
   .heatmap-head {
     align-items: flex-start;
+  }
+
+  .heatmap-title {
+    font-size: var(--blog-fs-lg);
   }
 
   .heatmap-title small {
