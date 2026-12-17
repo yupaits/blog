@@ -1,4 +1,4 @@
-import {normalizePlate} from './plate.mjs'
+import {getPlateType, normalizePlate} from './plate.mjs'
 
 const API = '/api/contact'
 const PLATE_PARAM = 'plate'
@@ -41,6 +41,9 @@ const els = {
   surname: $('surname'),
   contactPanel: $('contact-panel'),
   plateDisplay: $('plate-display'),
+  plateNumber: $('plate-number'),
+  plateTag: $('plate-tag'),
+  plateFallback: $('plate-fallback'),
   reveal: $('reveal'),
   privacyNote: document.querySelector('.privacy-note'),
   result: $('result'),
@@ -146,8 +149,13 @@ const showOwner = (config) => {
   els.result.replaceChildren()
   els.reveal.hidden = false
   els.privacyNote.hidden = false
-  els.plateDisplay.textContent = config.plate || ''
-  els.plateDisplay.hidden = !config.plate
+  const plate = normalizePlate(config.plate)
+  const plateType = getPlateType(plate)
+  els.plateNumber.textContent = plate
+  els.plateDisplay.dataset.plateType = plateType
+  els.plateTag.hidden = plateType !== 'green'
+  els.plateFallback.hidden = !(plateRequired && config.matched === false)
+  els.plateDisplay.hidden = !plate
   els.reveal.disabled = false
 }
 
@@ -155,6 +163,7 @@ const loadConfig = async () => {
   els.retry.hidden = true
   els.reveal.disabled = true
   els.plateDisplay.hidden = true
+  els.plateFallback.hidden = true
   setLoading(els.reveal, true, '立即获取车主电话')
   currentPlate = readPlateParam()
   try {
@@ -167,11 +176,10 @@ const loadConfig = async () => {
     // 用服务端解析出的车主车牌作为后续验证依据：命中即用命中车牌，兜底则用默认车牌
     currentPlate = normalizePlate(config.plate)
     if (currentPlate) writePlateParam(currentPlate)
-    setStatus(plateRequired && config.matched === false
-      ? '未匹配到车牌，当前显示默认车主信息。'
-      : '')
+    setStatus('')
   } catch {
     els.plateDisplay.hidden = true
+    els.plateFallback.hidden = true
     els.subhead.hidden = false
     els.contactPanel.hidden = false
     setStatus('加载失败，请稍后重试。', 'error')

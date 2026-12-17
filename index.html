@@ -19,7 +19,11 @@
       <h1 class="headline">需要挪车？</h1>
       <p class="subhead">这是 <span id="surname" class="owner-label">车主</span> 的联系方式</p>
       <div id="contact-panel" class="contact-panel">
-        <div id="plate-display" class="plate-display"></div>
+        <div id="plate-display" class="plate-display">
+          <span id="plate-number" class="plate-number"></span>
+          <span id="plate-tag" class="plate-tag" hidden>新能源</span>
+        </div>
+        <p id="plate-fallback" class="plate-fallback" role="status" aria-live="polite" hidden>未匹配到车牌，当前显示默认车主信息</p>
         <button id="reveal" class="primary reveal-button" type="button">立即获取车主电话</button>
         <p class="privacy-note">
           <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
@@ -33,6 +37,7 @@
       <p id="status" class="status" role="status" aria-live="polite"></p>
       <button id="retry" class="retry" type="button" hidden>重新加载</button>
       <p class="footer">感谢您的理解，路上顺利</p>
+      <div class="ambient-art" aria-hidden="true"></div>
     </main>
   </div>
 
