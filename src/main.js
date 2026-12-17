@@ -43,7 +43,7 @@ const els = {
   plateDisplay: $('plate-display'),
   plateNumber: $('plate-number'),
   plateTag: $('plate-tag'),
-  plateFallback: $('plate-fallback'),
+  accessDenied: $('access-denied'),
   reveal: $('reveal'),
   privacyNote: document.querySelector('.privacy-note'),
   result: $('result'),
@@ -63,7 +63,6 @@ try { localStorage.removeItem('movecar-theme') } catch {}
 let challengeToken = ''
 let lastFocused = null
 let currentPlate = ''
-let plateRequired = false
 
 const timeGreeting = (hour) => {
   if (hour < 5) return '夜深了'
@@ -140,30 +139,45 @@ const writePlateParam = (plate) => {
 }
 
 const showOwner = (config) => {
+  const matched = config.matched === true
+  els.result.hidden = true
+  els.result.replaceChildren()
+  els.accessDenied.hidden = matched
+  els.subhead.hidden = !matched
+  els.contactPanel.hidden = !matched
+  els.reveal.hidden = !matched
+  els.privacyNote.hidden = !matched
+
+  if (!matched) {
+    els.plateNumber.textContent = ''
+    els.plateTag.hidden = true
+    delete els.plateDisplay.dataset.plateType
+    els.plateDisplay.hidden = true
+    els.reveal.disabled = true
+    document.title = '需要挪车？'
+    return
+  }
+
   const ownerLabel = config.ownerLabel || '车主'
   els.surname.textContent = ownerLabel
   document.title = `需要挪车？联系${ownerLabel}`
-  els.subhead.hidden = false
-  els.contactPanel.hidden = false
-  els.result.hidden = true
-  els.result.replaceChildren()
-  els.reveal.hidden = false
-  els.privacyNote.hidden = false
   const plate = normalizePlate(config.plate)
   const plateType = getPlateType(plate)
   els.plateNumber.textContent = plate
   els.plateDisplay.dataset.plateType = plateType
   els.plateTag.hidden = plateType !== 'green'
-  els.plateFallback.hidden = !(plateRequired && config.matched === false)
   els.plateDisplay.hidden = !plate
   els.reveal.disabled = false
 }
 
 const loadConfig = async () => {
   els.retry.hidden = true
+  els.accessDenied.hidden = true
+  els.subhead.hidden = true
+  els.contactPanel.hidden = true
+  els.reveal.hidden = true
   els.reveal.disabled = true
   els.plateDisplay.hidden = true
-  els.plateFallback.hidden = true
   setLoading(els.reveal, true, '立即获取车主电话')
   currentPlate = readPlateParam()
   try {
@@ -171,17 +185,17 @@ const loadConfig = async () => {
     const response = await fetch(`${API}${query}`)
     if (!response.ok) throw new Error(String(response.status))
     const config = await response.json()
-    plateRequired = config.plateRequired === true
     showOwner(config)
-    // 用服务端解析出的车主车牌作为后续验证依据：命中即用命中车牌，兜底则用默认车牌
+    // 用服务端返回的匹配车牌作为后续验证依据
     currentPlate = normalizePlate(config.plate)
     if (currentPlate) writePlateParam(currentPlate)
     setStatus('')
   } catch {
     els.plateDisplay.hidden = true
-    els.plateFallback.hidden = true
-    els.subhead.hidden = false
-    els.contactPanel.hidden = false
+    els.accessDenied.hidden = true
+    els.subhead.hidden = true
+    els.contactPanel.hidden = true
+    els.reveal.hidden = true
     setStatus('加载失败，请稍后重试。', 'error')
     els.retry.hidden = false
     els.reveal.disabled = true

@@ -494,11 +494,16 @@ body::after {
   --plate-badge-fg: #ffffff;
 }
 
-.plate-fallback {
-  margin: -8px 0 0;
+.access-denied {
+  margin: 2px 0 0;
+  padding: 18px 16px;
+  border: 1px solid var(--border);
+  border-radius: 16px;
+  background: color-mix(in srgb, var(--card) 92%, var(--accent) 8%);
   color: var(--muted);
-  font-size: 12px;
-  line-height: 1.5;
+  font-family: var(--font-serif);
+  font-size: 15px;
+  line-height: 1.8;
   text-align: center;
 }
 

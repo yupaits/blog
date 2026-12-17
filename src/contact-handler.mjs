@@ -25,50 +25,32 @@ const json = (data, status = 200, headers = {}) => new Response(JSON.stringify(d
 
 const NO_STORE = {'cache-control': 'no-store'}
 
-// 每个车主的联系方式只存在于服务端配置中
+// 每个车主的联系方式只存在于服务端配置中；只有车牌精确匹配才提供服务
 const readOwners = (env) => {
-  let configured = null
+  const lookup = new Map()
   try {
     const raw = env.MOVECAR_OWNERS
     if (typeof raw === 'string' && raw.trim()) {
       const parsed = JSON.parse(raw)
-      if (Array.isArray(parsed)) configured = parsed.filter((item) => item && typeof item === 'object')
+      if (Array.isArray(parsed)) {
+        for (const item of parsed) {
+          if (!item || typeof item !== 'object') continue
+          const plate = normalizePlate(item.plate)
+          if (!plate || lookup.has(plate)) continue
+          lookup.set(plate, {
+            plate,
+            surname: String(item.surname || '车主'),
+            gender: String(item.gender || ''),
+            phone: String(item.phone || ''),
+            wechat: String(item.wechat || ''),
+            email: String(item.email || '')
+          })
+        }
+      }
     }
   } catch {
   }
-
-  const legacy = () => ({
-    plate: '',
-    surname: env.MOVECAR_SURNAME || '车主',
-    gender: env.MOVECAR_GENDER || '',
-    phone: env.MOVECAR_PHONE || '',
-    wechat: env.MOVECAR_WECHAT || '',
-    email: env.MOVECAR_EMAIL || ''
-  })
-
-  if (configured && configured.length) {
-    const lookup = new Map()
-    for (const item of configured) {
-      const plate = normalizePlate(item.plate)
-      if (!plate || lookup.has(plate)) continue
-      lookup.set(plate, {
-        plate,
-        surname: String(item.surname || '车主'),
-        gender: String(item.gender || ''),
-        phone: String(item.phone || ''),
-        wechat: String(item.wechat || ''),
-        email: String(item.email || '')
-      })
-    }
-    if (lookup.size) {
-      // 默认车主：优先用 MOVECAR_DEFAULT_PLATE 指定，否则取第一位配置的车主
-      const preferred = normalizePlate(env.MOVECAR_DEFAULT_PLATE)
-      const fallback = (preferred && lookup.get(preferred)) || lookup.values().next().value
-      return {plateRequired: true, lookup, fallback}
-    }
-  }
-
-  return {plateRequired: false, lookup: new Map(), fallback: legacy()}
+  return {lookup}
 }
 
 const ownerLabel = (owner) => {
@@ -79,19 +61,17 @@ const ownerLabel = (owner) => {
 }
 
 const resolveOwner = (config, plateRaw) => {
-  if (!config.plateRequired) return {owner: config.fallback, matched: true}
   const plate = normalizePlate(plateRaw)
   const owner = plate ? config.lookup.get(plate) : null
-  return owner ? {owner, matched: true} : {owner: config.fallback, matched: false}
+  return owner ? {owner, matched: true} : {owner: null, matched: false}
 }
 
 const publicConfig = (config, plateRaw) => {
   const {owner, matched} = resolveOwner(config, plateRaw)
   return {
-    plateRequired: config.plateRequired,
     matched,
-    plate: owner.plate,
-    ownerLabel: ownerLabel(owner)
+    plate: owner?.plate || '',
+    ownerLabel: owner ? ownerLabel(owner) : ''
   }
 }
 
@@ -157,6 +137,7 @@ export default async (request, env = {}, clientIp = '') => {
     const secret = env.MOVECAR_CHALLENGE_SECRET
     if (!secret) return json({error: '服务尚未配置验证密钥'}, 500, NO_STORE)
     const {owner} = resolveOwner(config, plateRaw)
+    if (!owner) return json({error: '车牌未匹配，无法提供查询服务'}, 403, NO_STORE)
     const challenge = await createChallenge(secret, owner.plate)
     return json(challenge, 200, NO_STORE)
   }
@@ -179,8 +160,8 @@ export default async (request, env = {}, clientIp = '') => {
     const data = await verifyChallenge(body?.token, body?.answer, secret)
     if (!data) return json({error: '验证未通过'}, 400, NO_STORE)
 
-    const owner = config.plateRequired ? config.lookup.get(data.plate) : config.fallback
-    if (!owner) return json({error: '车主信息已变更，请重新获取'}, 409, NO_STORE)
+    const owner = config.lookup.get(data.plate)
+    if (!owner) return json({error: '车牌未匹配，无法提供查询服务'}, 403, NO_STORE)
 
     const ip = clientIp || request.headers.get('x-nf-client-connection-ip') || 'local'
     if (!checkRateLimit(ip, env)) {
