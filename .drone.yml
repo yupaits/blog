@@ -12,14 +12,14 @@ steps:
       - "gitea.yupaits.top:192.168.2.3"
     commands:
       # 全量克隆保留 git 历史：lastUpdated 依赖提交时间
-      - git clone https://gitea.yupaits.top/yupaits/blog-md.git .
+      - git clone https://gitea.yupaits.top/yupaits/sites.git .
 
-  # CI 构建镜像 yupaits/blog-md-ci:node24 由 runner 宿主机预置，流水线不再构建。
+  # CI 构建镜像 yupaits/notes-ci:node24 由 runner 宿主机预置，流水线不再构建。
   # 镜像定义见 docker/ci/Dockerfile；Dockerfile 变更后需在宿主机手动重建：
-  #   docker build -f docker/ci/Dockerfile -t yupaits/blog-md-ci:node24 docker/ci
+  #   docker build -f docker/ci/Dockerfile -t yupaits/notes-ci:node24 docker/ci
   # pull: never 表示只使用 runner 本地已有镜像，不访问 registry。
   - name: pnpm构建
-    image: yupaits/blog-md-ci:node24
+    image: yupaits/notes-ci:node24
     depends_on:
       - 拉取代码
     pull: never
