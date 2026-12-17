@@ -253,6 +253,13 @@ body::after {
   animation: rise 460ms cubic-bezier(0.2, 0.8, 0.2, 1) both;
 }
 
+/* 联系方式区作为 .card 的直接子项占据整宽；内部保持与卡片一致的纵向排布 */
+.contact-panel {
+  display: flex;
+  flex-direction: column;
+  gap: 16px;
+}
+
 .card > :nth-child(3) { animation-delay: 60ms; }
 .card > :nth-child(4) { animation-delay: 100ms; }
 .card > :nth-child(5) { animation-delay: 140ms; }
@@ -321,14 +328,6 @@ body::after {
   text-underline-offset: 5px;
 }
 
-.message {
-  margin: 0;
-  color: var(--muted);
-  font-size: 15px;
-  line-height: 1.8;
-  text-wrap: pretty;
-}
-
 .privacy-note {
   margin: -6px 0 0;
   color: var(--muted);
@@ -345,7 +344,7 @@ body::after {
   color: var(--accent);
 }
 
-.phone-mask {
+.plate-display {
   padding: 15px 16px;
   border: 1px solid color-mix(in srgb, var(--accent) 18%, transparent);
   border-radius: 16px;

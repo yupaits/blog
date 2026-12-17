@@ -18,16 +18,17 @@
       <p id="greeting" class="greeting" aria-live="polite">您好</p>
       <h1 class="headline">需要挪车？</h1>
       <p class="subhead">这是 <span id="surname" class="owner-label">车主</span> 的联系方式</p>
-      <p id="message" class="message">请先完成简单验证，再联系车主。通话时请说明车牌与停车位置。</p>
-      <div id="phone-mask" class="phone-mask"></div>
-      <button id="reveal" class="primary reveal-button" type="button">立即获取车主电话</button>
-      <p class="privacy-note">
-        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
-          <path d="M12 3 5 6v5c0 4.4 3 8.4 7 10 4-1.6 7-5.6 7-10V6l-7-3Z"/>
-          <path d="m9 12 2 2 4-4"/>
-        </svg>
-        为保护隐私，号码不会直接显示在页面上
-      </p>
+      <div id="contact-panel" class="contact-panel">
+        <div id="plate-display" class="plate-display"></div>
+        <button id="reveal" class="primary reveal-button" type="button">立即获取车主电话</button>
+        <p class="privacy-note">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <path d="M12 3 5 6v5c0 4.4 3 8.4 7 10 4-1.6 7-5.6 7-10V6l-7-3Z"/>
+            <path d="m9 12 2 2 4-4"/>
+          </svg>
+          为保护隐私，号码不会直接显示在页面上
+        </p>
+      </div>
       <div id="result" class="result" hidden></div>
       <p id="status" class="status" role="status" aria-live="polite"></p>
       <button id="retry" class="retry" type="button" hidden>重新加载</button>

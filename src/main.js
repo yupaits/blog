@@ -1,4 +1,7 @@
+import {normalizePlate} from './plate.mjs'
+
 const API = '/api/contact'
+const PLATE_PARAM = 'plate'
 const THEMES = [
   {key: 'auto', label: '自动'},
   {key: 'spring', label: '春'},
@@ -34,9 +37,10 @@ const HOLIDAYS = {
 const $ = (id) => document.getElementById(id)
 const els = {
   greeting: $('greeting'),
+  subhead: document.querySelector('.subhead'),
   surname: $('surname'),
-  message: $('message'),
-  mask: $('phone-mask'),
+  contactPanel: $('contact-panel'),
+  plateDisplay: $('plate-display'),
   reveal: $('reveal'),
   privacyNote: document.querySelector('.privacy-note'),
   result: $('result'),
@@ -55,6 +59,8 @@ let themeChoice = 'auto'
 try { localStorage.removeItem('movecar-theme') } catch {}
 let challengeToken = ''
 let lastFocused = null
+let currentPlate = ''
+let plateRequired = false
 
 const timeGreeting = (hour) => {
   if (hour < 5) return '夜深了'
@@ -121,26 +127,53 @@ const shakeDialog = () => {
   els.dialogCard.classList.add('is-shake')
 }
 
+const readPlateParam = () => normalizePlate(new URLSearchParams(location.search).get(PLATE_PARAM) || '')
+
+const writePlateParam = (plate) => {
+  const url = new URL(location.href)
+  if (plate) url.searchParams.set(PLATE_PARAM, plate)
+  else url.searchParams.delete(PLATE_PARAM)
+  history.replaceState(null, '', url)
+}
+
+const showOwner = (config) => {
+  const ownerLabel = config.ownerLabel || '车主'
+  els.surname.textContent = ownerLabel
+  document.title = `需要挪车？联系${ownerLabel}`
+  els.subhead.hidden = false
+  els.contactPanel.hidden = false
+  els.result.hidden = true
+  els.result.replaceChildren()
+  els.reveal.hidden = false
+  els.privacyNote.hidden = false
+  els.plateDisplay.textContent = config.plate || ''
+  els.plateDisplay.hidden = !config.plate
+  els.reveal.disabled = false
+}
+
 const loadConfig = async () => {
   els.retry.hidden = true
   els.reveal.disabled = true
-  els.mask.hidden = true
+  els.plateDisplay.hidden = true
   setLoading(els.reveal, true, '立即获取车主电话')
+  currentPlate = readPlateParam()
   try {
-    const response = await fetch(API)
+    const query = currentPlate ? `?${PLATE_PARAM}=${encodeURIComponent(currentPlate)}` : ''
+    const response = await fetch(`${API}${query}`)
     if (!response.ok) throw new Error(String(response.status))
     const config = await response.json()
-    const ownerLabel = config.ownerLabel || '车主'
-    els.surname.textContent = ownerLabel
-    document.title = `需要挪车？联系${ownerLabel}`
-    els.message.textContent = config.message || '请先完成简单验证，再联系车主。通话时请说明车牌与停车位置。'
-    els.mask.textContent = config.phoneMask || ''
-    els.mask.hidden = !config.phoneMask
-    els.reveal.disabled = false
-    setStatus('')
+    plateRequired = config.plateRequired === true
+    showOwner(config)
+    // 用服务端解析出的车主车牌作为后续验证依据：命中即用命中车牌，兜底则用默认车牌
+    currentPlate = normalizePlate(config.plate)
+    if (currentPlate) writePlateParam(currentPlate)
+    setStatus(plateRequired && config.matched === false
+      ? '未匹配到车牌，当前显示默认车主信息。'
+      : '')
   } catch {
-    els.mask.textContent = '联系方式暂时不可用'
-    els.mask.hidden = false
+    els.plateDisplay.hidden = true
+    els.subhead.hidden = false
+    els.contactPanel.hidden = false
     setStatus('加载失败，请稍后重试。', 'error')
     els.retry.hidden = false
     els.reveal.disabled = true
@@ -150,7 +183,8 @@ const loadConfig = async () => {
 }
 
 const askChallenge = async () => {
-  const response = await fetch(`${API}?challenge=1`, {cache: 'no-store'})
+  const query = currentPlate ? `?challenge=1&${PLATE_PARAM}=${encodeURIComponent(currentPlate)}` : '?challenge=1'
+  const response = await fetch(`${API}${query}`, {cache: 'no-store'})
   if (!response.ok) throw new Error(String(response.status))
   const data = await response.json()
   challengeToken = data.token

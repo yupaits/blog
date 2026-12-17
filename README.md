@@ -2,26 +2,62 @@
 
 面向移动端扫码访问的独立静态站点。页面源码与构建产物中不包含真实联系方式，真实号码只保存在 EdgeOne 服务端环境变量中，由云函数按需返回。
 
+## 多车主与车牌匹配
+
+一个二维码可服务多位车主：二维码链接带上车牌参数，页面按车牌匹配对应车主并展示其称呼与车牌号。
+
+- 车牌参数：`/?plate=京A12345`（也可用 `plate=京A·12345` 等写法）。
+- 匹配前统一规范化：全角转半角、字母转大写、去掉空格及 `-` `—` `_` `·` `•` `.` 分隔符。
+- 命中的车主：页面显示其称呼和车牌号，验证通过后返回该车主的联系方式。
+- 未带车牌或车牌未命中：使用**默认车主**的信息兜底（默认车牌见 `MOVECAR_DEFAULT_PLATE`，未配置则取 `MOVECAR_OWNERS` 第一位），页面提示当前为默认车主信息，不再要求扫码人手动输入车牌。
+- 验证前显示的车牌即本次实际采用的车主车牌（命中或兜底）。
+- 验证票据会绑定实际采用的车牌，跨车主复用票据会失效。
+
+真实联系方式始终只在服务端，静态产物里没有任何号码。
+
 ## 隐私边界
 
 - 静态产物只有页面结构与样式，没有任何真实电话、微信或邮箱。
-- 公开接口只返回车主称呼（姓氏 + 先生/女士）、由号码派生出的掩码（如 `138******00`）和提示语。
+- 公开接口只返回匹配车主的称呼（姓氏 + 先生/女士）和车牌号，不含任何真实联系方式。
 - 访客点击“查看联系方式”后，需要完成一次简单的人机验证；验证通过后由 `/api/contact` 返回真实字段。
-- 验证票据使用 HMAC 签名并带过期时间，接口按 IP 做基础限流。
+- 验证票据使用 HMAC 签名并带过期时间，票据内绑定车牌，接口按 IP 做基础限流。
 - 这能防止爬静态页面、查看源码和批量抓取。它不能阻止专门编写脚本逐题作答的定向抓取；如需更强保护，可在函数里接入 Cloudflare Turnstile/hCaptcha，或改用运营商隐私号。
 
 ## 环境变量
 
 复制 `.env.example` 为 `.env` 后填写。所有变量都是服务端变量，**不要加 `VITE_` 前缀**。
 
+### 车主配置
+
 | 变量 | 说明 |
 | --- | --- |
-| `MOVECAR_SURNAME` | 车主姓氏，可公开显示 |
-| `MOVECAR_GENDER` | `male`/`female`（也接受 `先生`/`女士`、`男`/`女`），拼接到姓氏后；留空则只显示姓氏 |
-| `MOVECAR_PHONE` | 真实手机号，仅服务端保存 |
-| `MOVECAR_WECHAT` | 微信号，可选 |
-| `MOVECAR_EMAIL` | 邮箱，可选 |
-| `MOVECAR_MESSAGE` | 页面提示语，可选 |
+| `MOVECAR_OWNERS` | JSON 数组，每项代表一位车主；`plate` 必填，其余可选 |
+| `MOVECAR_DEFAULT_PLATE` | 默认车主车牌，URL 未带车牌或未命中时兜底；不填则取 `MOVECAR_OWNERS` 第一位 |
+
+单项字段：
+
+| 字段 | 说明 |
+| --- | --- |
+| `plate` | 车牌号，匹配时会规范化；必填且不可重复 |
+| `surname` | 称呼，缺省 `车主` |
+| `gender` | `male`/`female`（也接受 `先生`/`女士`、`男`/`女`），留空则只显示姓氏 |
+| `phone` | 真实手机号，仅服务端保存 |
+| `wechat` | 微信号，可选 |
+| `email` | 邮箱，可选 |
+
+示例：
+
+```json
+[
+  {"plate":"京A12345","surname":"王","gender":"male","phone":"13800000000"},
+  {"plate":"沪B66666","surname":"李","gender":"female","phone":"13900000000"}
+]
+```
+
+### 通用
+
+| 变量 | 说明 |
+| --- | --- |
 | `MOVECAR_CHALLENGE_SECRET` | 验证票据签名密钥，必填，建议使用随机长字符串 |
 | `MOVECAR_RATE_LIMIT` | 每个 IP 在窗口期内最多查询次数，默认 `5` |
 | `MOVECAR_RATE_WINDOW_MS` | 限流窗口毫秒数，默认 `600000` |
@@ -36,11 +72,13 @@ npm install
 npm run dev
 ```
 
+访问 `http://localhost:5173/?plate=京A12345` 可直接查看匹配车主的页面；不带参数或参数未命中时会显示默认车主的信息。
+
 `vite.config.js` 在本地开发时挂载了与 EdgeOne 云函数同路径的 `/api/contact` 中间件，便于直接调试验证流程。生产环境由 EdgeOne Cloud Functions 接管。
 
 ## 主题与问候语
 
-默认按规则自动选择主题：节假日优先，其次夜间（19:00–06:00），再按月份分春夏秋冬。点击右上角按钮可在自动、春、夏、秋、冬、夜、节之间循环切换，选择会保存在 `localStorage`。问候语按本地时间和节假日生成，每分钟刷新一次。
+默认按规则自动选择主题：节假日优先，其次夜间（19:00–06:00），再按月份分春夏秋冬。点击右上角按钮可在自动、春、夏、秋、冬、夜、节之间循环切换。问候语按本地时间和节假日生成，每分钟刷新一次。
 
 ## EdgeOne Makers 部署
 
@@ -54,6 +92,6 @@ npm run dev
 - 云函数入口：`cloud-functions/api/contact.js`，对应路由 `/api/contact`
 - 函数运行时：EdgeOne Node.js v20；真实环境变量只配置到生产环境
 
-`src/contact-handler.mjs` 是核心逻辑；`cloud-functions/api/contact.js` 负责适配 EdgeOne 的 `context.request`、`context.env` 和 `context.clientIp`。
+`src/contact-handler.mjs` 是核心逻辑；`cloud-functions/api/contact.js` 负责适配 EdgeOne 的 `context.request`、`context.env` 和 `context.clientIp`。`src/plate.mjs` 提供前后端一致的车牌规范化规则。
 
 页面设置了 `noindex, nofollow`，避免搜索引擎收录。
