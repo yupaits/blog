@@ -1,3 +1,7 @@
+---
+date: 2020-02-04 19:21:28
+---
+
 # flatten-maven-plugin插件配置说明
 
 > 引用自：[使用flatten-maven-plugin对发布的POM进行精简](https://my.oschina.net/liyuj/blog/874929)

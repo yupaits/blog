@@ -1,3 +1,7 @@
+---
+date: 2018-05-01 16:33:48
+---
+
 # 搭建GitLab私有代码托管
 
 引用自：[GitLab官方安装教程](https://about.gitlab.com/installation/#centos-7)，[快速安装 GitLab 并汉化](http://www.jianshu.com/p/7a0d6917e009)

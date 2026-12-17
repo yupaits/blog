@@ -1,3 +1,7 @@
+---
+date: 2020-02-04 09:41:37
+---
+
 # Tech与Team — Leader 的自我修养
 
 > 原文地址：[https://kymjs.com/manager/2019/07/13/01](https://kymjs.com/manager/2019/07/13/01/)

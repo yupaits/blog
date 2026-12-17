@@ -1,3 +1,7 @@
+---
+date: 2020-02-04 19:21:28
+---
+
 # Linux常用指令
 
 引用自：[【Linux】Linux中常用操作命令](http://www.cnblogs.com/laov/p/3541414.html#Linux)

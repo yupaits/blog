@@ -1,3 +1,7 @@
+---
+date: 2020-02-04 19:21:28
+---
+
 # 通过开启swap分区解决小内存阿里云服务器的运行瓶颈
 
 > 引用自：[ECS Linux开启swap（虚拟内存）](https://blog.csdn.net/u012203437/article/details/49737365)

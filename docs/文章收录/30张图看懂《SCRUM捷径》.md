@@ -1,3 +1,7 @@
+---
+date: 2020-06-02 02:09:50
+---
+
 # 30张图看懂《SCRUM捷径》
 
 > 原文地址：[30张图看懂《SCRUM捷径》](https://mp.weixin.qq.com/s/U2aS74A9BP5RSzDB3fFmJw)

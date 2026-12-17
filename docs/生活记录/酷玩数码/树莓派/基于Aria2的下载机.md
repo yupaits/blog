@@ -1,3 +1,7 @@
+---
+date: 2020-02-04 09:41:37
+---
+
 # 基于Aria2的下载机
 
 > 参考：[树莓派3B+ 远程下载服务器（Aria2）](https://blog.csdn.net/kxwinxp/article/details/80288006)

@@ -1,3 +1,7 @@
+---
+date: 2020-02-04 19:21:28
+---
+
 # 阿里云Linux服务器格式化和挂载数据盘
 
 引用自：[Linux 格式化和挂载数据盘](https://help.aliyun.com/document_detail/25426.html)

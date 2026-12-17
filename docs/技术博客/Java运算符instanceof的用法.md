@@ -1,3 +1,7 @@
+---
+date: 2020-02-04 19:21:28
+---
+
 # Java运算符instanceof的用法
 
 Java 中的 instanceof 运算符用来在运行时指出对象是否是特定类的一个实例。本文简要介绍下 instanceof 运算符的用法和注意事项。

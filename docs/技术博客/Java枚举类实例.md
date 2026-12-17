@@ -1,3 +1,7 @@
+---
+date: 2020-02-04 19:21:28
+---
+
 # Java枚举类实例
 
 引用自：[Java 语言中 Enum 类型的使用介绍](http://www.ibm.com/developerworks/cn/java/j-lo-enum/index.html)

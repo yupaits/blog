@@ -1,3 +1,7 @@
+---
+date: 2020-02-04 19:21:28
+---
+
 # 发布jar包到Maven中央仓库
 
 > 引用自[发布jar包到maven中央仓库](https://monkeywie.github.io/2018/07/23/publish-jar-to-maven/)

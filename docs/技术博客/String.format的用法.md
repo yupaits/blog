@@ -1,3 +1,7 @@
+---
+date: 2020-02-04 19:21:28
+---
+
 # String.format的用法
 
 > 引用自 [Java中String.format的使用](http://www.open-open.com/lib/view/open1388316512922.html)

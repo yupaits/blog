@@ -1,3 +1,7 @@
+---
+date: 2020-02-05 10:09:01
+---
+
 # 资深技术Leader曹乐：如何成为技术大牛
 
 > 原文地址：[资深技术Leader曹乐：如何成为技术大牛](https://mp.weixin.qq.com/s/QaBTm_9AJC01Isr3LLR3aw)

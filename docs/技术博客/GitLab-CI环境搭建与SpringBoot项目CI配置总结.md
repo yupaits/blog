@@ -1,3 +1,7 @@
+---
+date: 2020-02-04 19:21:28
+---
+
 # GitLab-CI环境搭建与SpringBoot项目CI配置总结
 
 ## GitLab-CI环境搭建
