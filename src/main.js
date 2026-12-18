@@ -242,11 +242,9 @@ const renderContact = (data) => {
 
   const phoneRow = document.createElement('div')
   phoneRow.className = 'contact-phone'
-  const phoneLabel = document.createElement('span')
-  phoneLabel.textContent = '车主手机号'
   const phoneValue = document.createElement('strong')
   phoneValue.textContent = phone
-  phoneRow.append(phoneLabel, phoneValue)
+  phoneRow.append(phoneValue)
 
   const actions = document.createElement('div')
   actions.className = 'contact-actions'

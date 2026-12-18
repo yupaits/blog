@@ -624,17 +624,10 @@ input:focus-visible {
 .contact-phone {
   display: flex;
   align-items: center;
-  justify-content: space-between;
-  gap: 10px;
+  justify-content: center;
   padding: 10px 14px;
   border-radius: 12px;
   background: var(--accent-soft);
-}
-
-.contact-phone span {
-  color: var(--muted);
-  font-size: 13px;
-  line-height: 1.2;
 }
 
 .contact-phone strong {
