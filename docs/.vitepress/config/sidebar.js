@@ -619,17 +619,9 @@ const sidebar = {
     },
 }
 
-for (const key in sidebar) {
-    if (!Object.hasOwn(sidebar, key)) continue;
-    const cate = sidebar[key];
-    if (cate.base === '/技术博客/') {
-        cate.items.forEach(item => {
-            item.text = `📝${item.text}`
-        })
-    } else if (cate.base === '/文章收录/') {
-        cate.items.forEach(item => {
-            item.text = `📑${item.text}`
-        })
-    }
+for (const category of Object.values(sidebar)) {
+    if (category.base !== '/技术博客/' && category.base !== '/文章收录/') continue
+    for (const item of category.items) item.text = `• ${item.text}`
 }
+
 export default sidebar
