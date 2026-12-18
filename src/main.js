@@ -224,87 +224,50 @@ const closeDialog = () => {
   lastFocused?.focus?.()
 }
 
-const row = (label, value, href) => {
-  const item = document.createElement('div')
-  item.className = 'result-row'
-
-  const pill = document.createElement('span')
-  pill.className = 'contact-pill'
-
-  const labelEl = document.createElement('span')
-  labelEl.className = 'contact-label'
-  labelEl.textContent = label
-
-  const scroll = document.createElement('span')
-  scroll.className = 'contact-value-scroll'
-  scroll.tabIndex = 0
-
-  const text = document.createElement(href ? 'a' : 'span')
-  text.className = 'contact-value'
-  text.textContent = value
-  if (href) {
-    text.href = href
-    if (href.startsWith('mailto:')) text.rel = 'noopener'
-  }
-  scroll.append(text)
-  pill.append(labelEl, scroll)
-
-  const copyButton = document.createElement('button')
-  copyButton.type = 'button'
-  copyButton.textContent = '复制'
-  copyButton.addEventListener('click', () => copy(value, copyButton))
-
-  item.append(pill, copyButton)
-  return item
-}
-
-const copy = async (value, button) => {
-  const idle = button.dataset.idleText || button.textContent
-  button.dataset.idleText = idle
-  try {
-    if (navigator.clipboard?.writeText) {
-      await navigator.clipboard.writeText(value)
-    } else {
-      const input = document.createElement('textarea')
-      input.value = value
-      input.style.position = 'fixed'
-      input.style.opacity = '0'
-      document.body.append(input)
-      input.select()
-      document.execCommand('copy')
-      input.remove()
-    }
-    button.textContent = '已复制'
-    button.classList.add('is-copied')
-  } catch {
-    button.textContent = '请长按复制'
-  }
-  setTimeout(() => {
-    button.textContent = idle
-    button.classList.remove('is-copied')
-  }, 1600)
+const smsUri = (phone, body) => {
+  const number = String(phone || '').replace(/[^\d+]/g, '')
+  const isIOS = /iPad|iPhone|iPod/.test(navigator.userAgent)
+    || (navigator.platform === 'MacIntel' && navigator.maxTouchPoints > 1)
+  const separator = isIOS ? '&body=' : '?body='
+  return `sms:${number}${separator}${encodeURIComponent(body)}`
 }
 
 const renderContact = (data) => {
   els.result.replaceChildren()
-  if (data.phone) {
-    const call = document.createElement('a')
-    call.className = 'call-button'
-    call.href = `tel:${data.phone.replace(/\s|-/g, '')}`
-    call.textContent = `拨打 ${data.phone}`
-    const copyButton = document.createElement('button')
-    copyButton.type = 'button'
-    copyButton.textContent = '复制号码'
-    copyButton.dataset.idleText = '复制号码'
-    copyButton.addEventListener('click', () => copy(data.phone, copyButton))
-    const phoneRow = document.createElement('div')
-    phoneRow.className = 'result-row'
-    phoneRow.append(call, copyButton)
-    els.result.append(phoneRow)
+  const phone = String(data.phone || '').trim()
+  if (!phone) {
+    els.result.hidden = true
+    return
   }
-  if (data.wechat) els.result.append(row('微信', data.wechat))
-  if (data.email) els.result.append(row('邮箱', data.email, `mailto:${data.email}`))
-  els.result.hidden = els.result.childElementCount === 0
+
+  const phoneRow = document.createElement('div')
+  phoneRow.className = 'contact-phone'
+  const phoneLabel = document.createElement('span')
+  phoneLabel.textContent = '车主手机号'
+  const phoneValue = document.createElement('strong')
+  phoneValue.textContent = phone
+  phoneRow.append(phoneLabel, phoneValue)
+
+  const actions = document.createElement('div')
+  actions.className = 'contact-actions'
+
+  const call = document.createElement('a')
+  call.className = 'call-button'
+  call.href = `tel:${phone.replace(/[^\d+]/g, '')}`
+  call.textContent = '拨打电话'
+
+  const plate = String(data.plate || '').trim()
+  const message = plate
+    ? `您好，您的车辆（${plate}）需要挪车，麻烦您协助处理，谢谢！`
+    : '您好，您的车辆需要挪车，麻烦您协助处理，谢谢！'
+  const sms = document.createElement('a')
+  sms.className = 'sms-button'
+  sms.href = smsUri(phone, message)
+  sms.textContent = '发送短信'
+
+  actions.append(call, sms)
+  els.result.append(phoneRow, actions)
+  els.result.hidden = false
 }
 
 const verifyAnswer = async () => {

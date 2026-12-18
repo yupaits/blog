@@ -41,9 +41,7 @@ const readOwners = (env) => {
             plate,
             surname: String(item.surname || '车主'),
             gender: String(item.gender || ''),
-            phone: String(item.phone || ''),
-            wechat: String(item.wechat || ''),
-            email: String(item.email || '')
+            phone: String(item.phone || '')
           })
         }
       }
@@ -171,9 +169,7 @@ export default async (request, env = {}, clientIp = '') => {
     return json({
       plate: owner.plate,
       ownerLabel: ownerLabel(owner),
-      phone: owner.phone,
-      wechat: owner.wechat,
-      email: owner.email
+      phone: owner.phone
     }, 200, NO_STORE)
   }
 
