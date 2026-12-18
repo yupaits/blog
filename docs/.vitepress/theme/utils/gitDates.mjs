@@ -6,6 +6,7 @@ import {fileURLToPath} from 'node:url'
 const utilsDir = path.dirname(fileURLToPath(import.meta.url))
 const repoRoot = path.resolve(utilsDir, '../../../..')
 const defaultSrcDir = path.join(repoRoot, 'docs')
+const snapshotPath = path.join(utilsDir, '../../data/page-dates.json')
 const gitOptions = {
     cwd: repoRoot,
     encoding: 'utf8',
@@ -37,17 +38,37 @@ const parseLog = (text) => {
 
 const gitLog = (...args) => execFileSync('git', ['-c', 'core.quotepath=false', 'log', ...args], gitOptions)
 
+const readMap = (value) => new Map(
+    Object.entries(value || {})
+        .map(([key, timestamp]) => [key, Number(timestamp)])
+        .filter(([, timestamp]) => Number.isFinite(timestamp))
+)
+
+const readSnapshot = () => {
+    try {
+        const raw = JSON.parse(fs.readFileSync(snapshotPath, 'utf8'))
+        return {first: readMap(raw.first), last: readMap(raw.last)}
+    } catch {
+        return {first: new Map(), last: new Map()}
+    }
+}
+
 let cachedMaps = null
 
 export const readGitDateMaps = () => {
     if (cachedMaps) return cachedMaps
+    const snapshot = readSnapshot()
+    const first = new Map(snapshot.first)
+    const last = new Map(snapshot.last)
 
     try {
-        cachedMaps = parseLog(gitLog('--pretty=format:@@@%ct', '--name-only', '--', 'docs'))
+        const gitMaps = parseLog(gitLog('--pretty=format:@@@%ct', '--name-only', '--', 'docs'))
+        for (const [file, timestamp] of gitMaps.first) if (!first.has(file)) first.set(file, timestamp)
+        for (const [file, timestamp] of gitMaps.last) last.set(file, Math.max(last.get(file) || 0, timestamp))
     } catch {
-        cachedMaps = {first: new Map(), last: new Map()}
     }
 
+    cachedMaps = {first, last}
     return cachedMaps
 }
 
